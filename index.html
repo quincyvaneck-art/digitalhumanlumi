@@ -128,36 +128,20 @@
 
     .portrait-canvas {
       position: relative;
-      height: 380px;
-      background: linear-gradient(180deg, #f2efeb 0%, #e7e2dc 100%);
+      height: 410px;
+      background: #ebe8e3;
       border-bottom: 1px solid var(--line);
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
       overflow: hidden;
     }
 
-    .portrait-motion {
+    #lumiCanvas {
       width: 100%;
       height: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      animation: subtleIdle 5s ease-in-out infinite;
-    }
-
-    .portrait-motion.speaking {
-      animation: subtleSpeak 0.45s ease-in-out infinite alternate;
-    }
-
-    @keyframes subtleIdle {
-      0%, 100% { transform: scale(1) translateY(0); }
-      50% { transform: scale(1.015) translateY(-2px); }
-    }
-
-    @keyframes subtleSpeak {
-      0% { transform: scale(1.01) translateY(-1px); }
-      100% { transform: scale(1.025) translateY(-3px); }
+      object-fit: cover;
+      display: block;
     }
 
     .voice-bar-overlay {
@@ -206,7 +190,7 @@
     }
 
     .eq-bars.active span {
-      animation: eqMove 0.5s infinite ease-in-out alternate;
+      animation: eqMove 0.45s infinite ease-in-out alternate;
     }
     .eq-bars.active span:nth-child(2) { animation-delay: 0.1s; }
     .eq-bars.active span:nth-child(3) { animation-delay: 0.22s; }
@@ -223,7 +207,7 @@
       padding: 18px 22px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
       background: var(--bg);
       flex: 1;
     }
@@ -249,8 +233,8 @@
     }
 
     .swatch {
-      width: 25px;
-      height: 25px;
+      width: 26px;
+      height: 26px;
       border-radius: 50% !important;
       border: 1px solid rgba(0,0,0,0.22);
       cursor: pointer;
@@ -276,7 +260,7 @@
       background: var(--bg);
       border: none;
       border-right: 1px solid var(--line);
-      padding: 8px 6px;
+      padding: 9px 6px;
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.11em;
@@ -307,7 +291,7 @@
       color: var(--ink);
     }
 
-    /* RECHTERKOLOM: ZARA LOOKBOOK & CONVERSATION */
+    /* RECHTERKOLOM: ZARA COLLECTIE VAKJES & CHAT */
     .content-pane {
       display: flex;
       flex-direction: column;
@@ -447,7 +431,7 @@
       border-color: var(--ink);
     }
 
-    /* BUDGET VS HIGH-END MERKKAARTEN IN CHAT */
+    /* BUDGET VS HIGH-END MERKKAARTEN */
     .brand-tiers {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -465,9 +449,7 @@
       padding: 14px 16px;
     }
 
-    .tier-card.luxe {
-      border-color: var(--ink);
-    }
+    .tier-card.luxe { border-color: var(--ink); }
 
     .tier-tag {
       font-size: 9.5px;
@@ -478,9 +460,7 @@
       margin-bottom: 4px;
     }
 
-    .tier-card.luxe .tier-tag {
-      color: var(--ink);
-    }
+    .tier-card.luxe .tier-tag { color: var(--ink); }
 
     .tier-title {
       font-family: 'Bodoni Moda', serif;
@@ -497,18 +477,14 @@
       color: #222222;
     }
 
-    .tier-list li {
-      margin-bottom: 5px;
-    }
+    .tier-list li { margin-bottom: 5px; }
 
     .step-list {
       padding-left: 18px;
       margin: 10px 0;
     }
 
-    .step-list li {
-      margin-bottom: 7px;
-    }
+    .step-list li { margin-bottom: 7px; }
 
     .citation-line {
       margin-top: 12px;
@@ -609,7 +585,6 @@
 </head>
 <body>
 
-  <!-- TOP HEADER -->
   <header class="zara-topbar">
     <div class="zara-logo">LUMI</div>
     <div class="topbar-meta">
@@ -620,135 +595,9 @@
   </header>
 
   <div class="editorial-grid">
-    <!-- LINKERKOLOM: VOLLEDIG AANPASBARE DIGITAL HUMAN -->
     <aside class="atelier-pane">
       <div class="portrait-canvas">
-        <div class="portrait-motion" id="portraitMotion">
-          <svg id="humanSvg" viewBox="0 0 360 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="skinLight" cx="44%" cy="35%" r="65%">
-                <stop id="skinStop1" offset="0%" stop-color="#f6d2bc"/>
-                <stop id="skinStop2" offset="62%" stop-color="#e3ad8d"/>
-                <stop id="skinStop3" offset="100%" stop-color="#c48766"/>
-              </radialGradient>
-
-              <linearGradient id="blazerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#1e1e1e"/>
-                <stop offset="100%" stop-color="#0d0d0d"/>
-              </linearGradient>
-
-              <filter id="softDrop" x="-15%" y="-15%" width="130%" height="130%">
-                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.14"/>
-              </filter>
-            </defs>
-
-            <!-- ACHTERHAAR -->
-            <g id="hairBackGroup">
-              <path id="backStraight" d="M88,165 L78,365 L282,365 L272,165 C265,78 228,48 180,48 C132,48 95,78 88,165 Z" fill="#231712" filter="url(#softDrop)"/>
-              <path id="backWavy" style="display:none;" d="M86,160 C72,200 92,235 76,275 C64,308 82,342 74,370 L286,370 C278,342 296,308 284,275 C268,235 288,200 274,160 C266,76 228,46 180,46 C132,46 94,76 86,160 Z" fill="#231712" filter="url(#softDrop)"/>
-              <g id="backCurls" style="display:none;" fill="#231712" filter="url(#softDrop)">
-                <circle cx="110" cy="110" r="44"/><circle cx="250" cy="110" r="44"/>
-                <circle cx="92" cy="165" r="46"/><circle cx="268" cy="165" r="46"/>
-                <circle cx="88" cy="225" r="48"/><circle cx="272" cy="225" r="48"/>
-                <circle cx="98" cy="285" r="46"/><circle cx="262" cy="285" r="46"/>
-                <circle cx="180" cy="95" r="68"/>
-              </g>
-            </g>
-
-            <!-- MINIMALISTISCHE BLAZER -->
-            <path d="M48,400 C64,322 114,298 180,298 C246,298 296,322 312,400 Z" fill="url(#blazerGrad)"/>
-            <path d="M138,298 L180,352 L222,298 L206,274 L154,274 Z" fill="url(#skinLight)"/>
-            <path d="M136,298 L180,362 L152,400" stroke="#333" stroke-width="1.5" fill="none"/>
-            <path d="M224,298 L180,362 L208,400" stroke="#333" stroke-width="1.5" fill="none"/>
-
-            <!-- HALS -->
-            <rect x="155" y="232" width="50" height="68" rx="24" fill="url(#skinLight)"/>
-            <path d="M155,242 Q180,262 205,242 L205,260 Q180,276 155,260 Z" fill="#000000" opacity="0.14"/>
-
-            <!-- GEZICHT -->
-            <path d="M114,154 C114,94 246,94 246,154 C246,222 216,260 180,260 C144,260 114,222 114,154 Z" fill="url(#skinLight)" filter="url(#softDrop)"/>
-            <ellipse cx="136" cy="188" rx="14" ry="7" fill="#c06c64" opacity="0.18"/>
-            <ellipse cx="224" cy="188" rx="14" ry="7" fill="#c06c64" opacity="0.18"/>
-
-            <!-- OGEN -->
-            <g>
-              <ellipse cx="148" cy="164" rx="13.5" ry="8" fill="#ffffff"/>
-              <ellipse cx="212" cy="164" rx="13.5" ry="8" fill="#ffffff"/>
-              <circle cx="148" cy="164" r="6.2" fill="#3a261d"/>
-              <circle cx="212" cy="164" r="6.2" fill="#3a261d"/>
-              <circle cx="148" cy="164" r="2.8" fill="#0f0a08"/>
-              <circle cx="212" cy="164" r="2.8" fill="#0f0a08"/>
-              <circle cx="150.5" cy="161.5" r="2" fill="#ffffff"/>
-              <circle cx="214.5" cy="161.5" r="2" fill="#ffffff"/>
-              <path d="M133,161 Q148,152 163,162" stroke="#181210" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-              <path d="M197,162 Q212,152 227,161" stroke="#181210" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-            </g>
-
-            <!-- WENKBRAUWEN & NEUS -->
-            <path d="M132,145 Q148,139 164,145" stroke="#231712" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M196,145 Q212,139 228,145" stroke="#231712" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M180,165 L176,189 Q180,193 185,189" stroke="#000000" stroke-opacity="0.22" stroke-width="2" fill="none" stroke-linecap="round"/>
-
-            <!-- LIPPEN -->
-            <path id="lumiMouth" d="M161,212 Q180,223 199,212 Q180,217 161,212 Z" fill="#b46964" stroke="#8f4b47" stroke-width="1.5"/>
-
-            <!-- VOORHAAR -->
-            <g id="hairFrontGroup">
-              <path id="frontStraight" d="M110,158 C112,96 168,84 184,108 C198,84 248,96 250,158 L248,255 L234,255 L236,148 C222,116 196,112 182,124 C164,112 136,116 124,148 L126,255 L112,255 Z" fill="#231712"/>
-              <path id="frontWavy" style="display:none;" d="M110,158 C112,96 168,84 184,108 C198,84 248,96 250,158 C258,195 236,225 246,260 L230,260 C222,225 240,190 234,148 C222,116 196,112 182,124 C164,112 136,116 124,148 C118,190 136,225 128,260 L112,260 C122,225 102,195 110,158 Z" fill="#231712"/>
-              <g id="frontCurls" style="display:none;" fill="#231712">
-                <circle cx="132" cy="112" r="24"/><circle cx="162" cy="102" r="24"/>
-                <circle cx="198" cy="102" r="24"/><circle cx="228" cy="112" r="24"/>
-                <circle cx="114" cy="136" r="22"/><circle cx="246" cy="136" r="22"/>
-              </g>
-            </g>
-
-            <!-- HOOFDDOEK LAAG -->
-            <g id="hijabLayer" style="display:none;" filter="url(#softDrop)">
-              <path d="M98,158 C98,74 262,74 262,158 C262,255 244,342 180,342 C116,342 98,255 98,158 Z" fill="#d8cfc6"/>
-              <path d="M116,156 C116,98 244,98 244,156 C244,222 216,258 180,258 C144,258 116,222 116,156 Z" fill="url(#skinLight)"/>
-              <ellipse cx="136" cy="188" rx="14" ry="7" fill="#c06c64" opacity="0.18"/>
-              <ellipse cx="224" cy="188" rx="14" ry="7" fill="#c06c64" opacity="0.18"/>
-              <ellipse cx="148" cy="164" rx="13.5" ry="8" fill="#ffffff"/>
-              <ellipse cx="212" cy="164" rx="13.5" ry="8" fill="#ffffff"/>
-              <circle cx="148" cy="164" r="6.2" fill="#3a261d"/>
-              <circle cx="212" cy="164" r="6.2" fill="#3a261d"/>
-              <circle cx="148" cy="164" r="2.8" fill="#0f0a08"/>
-              <circle cx="212" cy="164" r="2.8" fill="#0f0a08"/>
-              <circle cx="150.5" cy="161.5" r="2" fill="#ffffff"/>
-              <circle cx="214.5" cy="161.5" r="2" fill="#ffffff"/>
-              <path d="M133,161 Q148,152 163,162" stroke="#181210" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-              <path d="M197,162 Q212,152 227,161" stroke="#181210" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-              <path d="M132,145 Q148,139 164,145" stroke="#231712" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M196,145 Q212,139 228,145" stroke="#231712" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M180,165 L176,189 Q180,193 185,189" stroke="#000000" stroke-opacity="0.22" stroke-width="2" fill="none" stroke-linecap="round"/>
-              <path id="lumiMouthHijab" d="M161,212 Q180,223 199,212 Q180,217 161,212 Z" fill="#b46964" stroke="#8f4b47" stroke-width="1.5"/>
-              <path d="M104,225 Q180,285 256,225" stroke="#bfb4a9" stroke-width="2.5" fill="none"/>
-            </g>
-
-            <!-- ACCESSOIRES -->
-            <g id="accGlasses" style="display:none;">
-              <rect x="126" y="151" width="44" height="26" rx="4" fill="rgba(255,255,255,0.12)" stroke="#111111" stroke-width="2.6"/>
-              <rect x="190" y="151" width="44" height="26" rx="4" fill="rgba(255,255,255,0.12)" stroke="#111111" stroke-width="2.6"/>
-              <line x1="170" y1="162" x2="190" y2="162" stroke="#111111" stroke-width="2.6"/>
-              <line x1="114" y1="160" x2="126" y2="160" stroke="#111111" stroke-width="2.4"/>
-              <line x1="234" y1="160" x2="246" y2="160" stroke="#111111" stroke-width="2.4"/>
-            </g>
-
-            <g id="accCap" style="display:none;" filter="url(#softDrop)">
-              <path d="M108,128 C108,68 252,68 252,128 Z" fill="#181818"/>
-              <path d="M180,72 L180,124" stroke="#2f2f2f" stroke-width="1.5"/>
-              <path d="M106,126 Q180,108 254,126 Q244,142 180,136 Q116,142 106,126 Z" fill="#111111"/>
-              <path d="M116,129 Q180,115 244,129" stroke="#3a3a3a" stroke-width="1.2" fill="none"/>
-            </g>
-
-            <g id="accHeadphones" style="display:none;" filter="url(#softDrop)">
-              <path d="M100,165 C94,72 266,72 260,165" stroke="#181818" stroke-width="9" fill="none" stroke-linecap="round"/>
-              <rect x="90" y="144" width="18" height="48" rx="8" fill="#111111" stroke="#444" stroke-width="1.5"/>
-              <rect x="252" y="144" width="18" height="48" rx="8" fill="#111111" stroke="#444" stroke-width="1.5"/>
-            </g>
-          </svg>
-        </div>
+        <canvas id="lumiCanvas" width="600" height="800"></canvas>
 
         <div class="voice-bar-overlay">
           <span class="voice-caption" id="voiceCaption">
@@ -760,31 +609,32 @@
         </div>
       </div>
 
-      <!-- CUSTOMIZER BEDIENING -->
       <div class="customizer-pane">
+        <!-- 01 HUIDSKLEUR -->
         <div class="custom-group">
           <div class="custom-label"><span>01 / Huidskleur</span></div>
           <div class="swatch-row">
-            <button class="swatch active" style="background:#f4ccb4;" onclick="setSkin('#f6d2bc','#e3ad8d','#c48766', this)" aria-label="Huidskleur 1"></button>
-            <button class="swatch" style="background:#e5b293;" onclick="setSkin('#ecc0a4','#d49b79','#b37856', this)" aria-label="Huidskleur 2"></button>
-            <button class="swatch" style="background:#cf936e;" onclick="setSkin('#d9a07c','#be805b','#9c603d', this)" aria-label="Huidskleur 3"></button>
-            <button class="swatch" style="background:#ad714d;" onclick="setSkin('#ba7e59','#9d613e','#7a4426', this)" aria-label="Huidskleur 4"></button>
-            <button class="swatch" style="background:#855134;" onclick="setSkin('#945c3d','#784428','#592e17', this)" aria-label="Huidskleur 5"></button>
-            <button class="swatch" style="background:#593420;" onclick="setSkin('#693f28','#4e2b18','#361b0d', this)" aria-label="Huidskleur 6"></button>
+            <button class="swatch active" style="background:#f6d2bc;" onclick="setSkinColor('light', this)"></button>
+            <button class="swatch" style="background:#ecc0a4;" onclick="setSkinColor('medium-light', this)"></button>
+            <button class="swatch" style="background:#cf936e;" onclick="setSkinColor('medium', this)"></button>
+            <button class="swatch" style="background:#a56d49;" onclick="setSkinColor('tan', this)"></button>
+            <button class="swatch" style="background:#593420;" onclick="setSkinColor('deep', this)"></button>
           </div>
         </div>
 
+        <!-- 02 HAARKLEUR -->
         <div class="custom-group">
           <div class="custom-label"><span>02 / Haarkleur</span></div>
           <div class="swatch-row">
-            <button class="swatch active" style="background:#1a1310;" onclick="setHairColor('#1a1310', this)" aria-label="Haarkleur 1"></button>
-            <button class="swatch" style="background:#3b2316;" onclick="setHairColor('#3b2316', this)" aria-label="Haarkleur 2"></button>
-            <button class="swatch" style="background:#6e3b23;" onclick="setHairColor('#6e3b23', this)" aria-label="Haarkleur 3"></button>
-            <button class="swatch" style="background:#9c4a27;" onclick="setHairColor('#9c4a27', this)" aria-label="Haarkleur 4"></button>
-            <button class="swatch" style="background:#c99e67;" onclick="setHairColor('#c99e67', this)" aria-label="Haarkleur 5"></button>
+            <button class="swatch active" style="background:#1a1310;" onclick="setHairColor('#181210', this)"></button>
+            <button class="swatch" style="background:#4a2c1a;" onclick="setHairColor('#3a2214', this)"></button>
+            <button class="swatch" style="background:#6e3b23;" onclick="setHairColor('#61321b', this)"></button>
+            <button class="swatch" style="background:#9c4a27;" onclick="setHairColor('#8c3a19', this)"></button>
+            <button class="swatch" style="background:#c99e67;" onclick="setHairColor('#b88c52', this)"></button>
           </div>
         </div>
 
+        <!-- 03 HAARTYPE -->
         <div class="custom-group">
           <div class="custom-label"><span>03 / Haartype</span></div>
           <div class="option-strip">
@@ -794,6 +644,7 @@
           </div>
         </div>
 
+        <!-- 04 HOOFDDOEK -->
         <div class="custom-group">
           <div class="custom-label"><span>04 / Hoofddoek</span></div>
           <div class="option-strip two">
@@ -802,6 +653,7 @@
           </div>
         </div>
 
+        <!-- 05 ACCESSOIRES -->
         <div class="custom-group">
           <div class="custom-label"><span>05 / Accessoires</span></div>
           <div class="option-strip four">
@@ -813,20 +665,18 @@
         </div>
 
         <div class="voice-row">
-          <span>Vrouwelijke stem (voorlezen)</span>
+          <span>Vrouwelijke stem &amp; lip-sync</span>
           <input type="checkbox" id="voiceSwitch" checked style="width:15px; height:15px; accent-color:#111; cursor:pointer;">
         </div>
       </div>
     </aside>
 
-    <!-- RECHTERKOLOM: ZARA COLLECTIE VAKJES & CHAT -->
     <main class="content-pane">
       <div class="editorial-banner">
         <h1>Digital Companion voor Vrouwen (18+)</h1>
         <p>Uitgebreide routines, budget &amp; luxe merkadvies en een veilige ruimte voor elke vraag</p>
       </div>
 
-      <!-- DE 4 VAKJES -->
       <section class="category-grid">
         <button class="cat-box" onclick="openTopic('hair', this)">
           <div>
@@ -873,77 +723,244 @@
 
 <script>
   const stream = document.getElementById('dialogueStream');
-  const portraitMotion = document.getElementById('portraitMotion');
   const eqBars = document.getElementById('eqBars');
   const voiceCaption = document.getElementById('voiceCaption');
   const statusStrip = document.getElementById('statusStrip');
+  const canvas = document.getElementById('lumiCanvas');
+  const ctx = canvas.getContext('2d');
 
   let currentFlow = null;
 
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.getVoices();
-    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-  }
-
-  window.onload = () => {
-    appendLumi(
-      "Welkom bij Lumi. Ik ben jouw digitale gids voor beauty, selfcare en persoonlijke obstakels waar je als jongvolwassen vrouw mee te maken krijgt.<br><br>Ik geef uitgebreide, wetenschappelijk onderbouwde routines en leg bij elk advies zowel een <strong>betaalbare budget-optie (drogist)</strong> als een <strong>luxe / high-end merkoptie</strong> naast elkaar, zodat jij zelf kunt kiezen wat bij je past.<br><br>Kies een van de vier categorieën hierboven of stel direct je vraag.",
-      "AI Digital Human (18+) • Bronnen: NVDV, Thuisarts.nl, AAD & Veilig Thuis",
-      "green"
-    );
+  // ENGINE STATE
+  const state = {
+    skin: 'light',
+    hairColor: '#181210',
+    hairType: 'straight',
+    hijab: false,
+    accessory: 'none'
   };
 
-  function quickExit() {
-    window.speechSynthesis && window.speechSynthesis.cancel();
-    window.location.replace("https://www.google.nl");
+  const skinTones = {
+    'light': { r: 1.0, g: 1.0, b: 1.0, blend: 'rgba(0,0,0,0)' },
+    'medium-light': { r: 0.96, g: 0.88, b: 0.81, blend: 'rgba(195, 132, 90, 0.16)' },
+    'medium': { r: 0.88, g: 0.74, b: 0.62, blend: 'rgba(170, 105, 65, 0.28)' },
+    'tan': { r: 0.72, g: 0.55, b: 0.42, blend: 'rgba(135, 75, 40, 0.45)' },
+    'deep': { r: 0.45, g: 0.30, b: 0.20, blend: 'rgba(80, 42, 22, 0.62)' }
+  };
+
+  // LAAD BASISFOTO
+  const baseImg = new Image();
+  baseImg.src = 'lumi-base.jpg';
+
+  let isSpeaking = false;
+  let mouthTarget = 0;
+  let mouthCurrent = 0;
+  let lastSyllable = 0;
+
+  function setSkinColor(tone, btn) {
+    btn.parentElement.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    state.skin = tone;
   }
 
-  /* CUSTOMIZER FUNCTIES */
-  function setSkin(c1, c2, c3, el) {
-    el.parentElement.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-    el.classList.add('active');
-    document.getElementById('skinStop1').setAttribute('stop-color', c1);
-    document.getElementById('skinStop2').setAttribute('stop-color', c2);
-    document.getElementById('skinStop3').setAttribute('stop-color', c3);
-  }
-
-  function setHairColor(hex, el) {
-    el.parentElement.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-    el.classList.add('active');
-    ['backStraight', 'backWavy', 'backCurls', 'frontStraight', 'frontWavy', 'frontCurls'].forEach(id => {
-      document.getElementById(id).setAttribute('fill', hex);
-    });
+  function setHairColor(color, btn) {
+    btn.parentElement.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    state.hairColor = color;
   }
 
   function setHairType(type, btn) {
     btn.parentElement.querySelectorAll('.zara-opt').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-
-    document.getElementById('backStraight').style.display = type === 'straight' ? 'block' : 'none';
-    document.getElementById('frontStraight').style.display = type === 'straight' ? 'block' : 'none';
-    document.getElementById('backWavy').style.display = type === 'wavy' ? 'block' : 'none';
-    document.getElementById('frontWavy').style.display = type === 'wavy' ? 'block' : 'none';
-    document.getElementById('backCurls').style.display = type === 'curls' ? 'block' : 'none';
-    document.getElementById('frontCurls').style.display = type === 'curls' ? 'block' : 'none';
+    state.hairType = type;
   }
 
   function setHijab(hasHijab, btn) {
     btn.parentElement.querySelectorAll('.zara-opt').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-
-    document.getElementById('hijabLayer').style.display = hasHijab ? 'block' : 'none';
-    document.getElementById('hairBackGroup').style.display = hasHijab ? 'none' : 'block';
-    document.getElementById('hairFrontGroup').style.display = hasHijab ? 'none' : 'block';
+    state.hijab = hasHijab;
   }
 
   function setAccessory(acc, btn) {
     btn.parentElement.querySelectorAll('.zara-opt').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-
-    document.getElementById('accCap').style.display = acc === 'cap' ? 'block' : 'none';
-    document.getElementById('accGlasses').style.display = acc === 'glasses' ? 'block' : 'none';
-    document.getElementById('accHeadphones').style.display = acc === 'headphones' ? 'block' : 'none';
+    state.accessory = acc;
   }
+
+  // LIVE CANVAS PHOTO ENGINE (MET LIP-SYNC & KLEUR/HAAR-LAYERS)
+  function drawLoop(now) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const breath = Math.sin(now / 950) * 1.8;
+    const speakTilt = isSpeaking ? Math.sin(now / 240) * 1.2 : 0;
+
+    if (baseImg.complete && baseImg.naturalWidth > 0) {
+      if (isSpeaking) {
+        if (now - lastSyllable > 130) {
+          mouthTarget = 0.2 + Math.random() * 0.75;
+          lastSyllable = now;
+        }
+      } else {
+        mouthTarget = 0;
+      }
+      mouthCurrent += (mouthTarget - mouthCurrent) * 0.32;
+
+      ctx.save();
+      ctx.translate(canvas.width / 2, canvas.height / 2 + breath + speakTilt);
+      ctx.scale(1.02, 1.02);
+
+      // 1. TEKEN DE ECHTE FOTO
+      ctx.drawImage(baseImg, -canvas.width / 2, -canvas.height / 2, canvas.width, canvas.height);
+
+      // 2. LIVE HUIDSKLEUR BLENDING
+      const tone = skinTones[state.skin];
+      if (state.skin !== 'light') {
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.fillStyle = tone.blend;
+        // Alleen gezicht & hals masker
+        ctx.beginPath();
+        ctx.ellipse(0, -canvas.height * 0.08, canvas.width * 0.24, canvas.height * 0.25, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalCompositeOperation = 'color-burn';
+        ctx.fillStyle = `rgba(100, 50, 25, ${state.skin === 'deep' ? 0.35 : 0.18})`;
+        ctx.fill();
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      // 3. HAARTYPE & HAARKLEUR LAYERS
+      if (!state.hijab) {
+        ctx.save();
+        ctx.fillStyle = state.hairColor;
+        ctx.globalCompositeOperation = 'multiply';
+
+        if (state.hairType === 'curls') {
+          // Krullen-layer
+          for (let i = 0; i < 35; i++) {
+            const angle = (i / 35) * Math.PI * 2;
+            const rx = canvas.width * 0.23 + Math.sin(i * 1.5) * 15;
+            const ry = canvas.height * 0.26 + Math.cos(i * 1.5) * 15;
+            ctx.beginPath();
+            ctx.arc(-canvas.width * 0.18 + Math.cos(angle) * rx, -canvas.height * 0.12 + Math.sin(angle) * ry, 18, 0, Math.PI * 2);
+            ctx.arc(canvas.width * 0.18 + Math.cos(angle) * rx, -canvas.height * 0.12 + Math.sin(angle) * ry, 18, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (state.hairType === 'wavy') {
+          // Slag / Wavy layer
+          ctx.beginPath();
+          ctx.ellipse(-canvas.width * 0.22, -canvas.height * 0.05, 52, 160, 0.08, 0, Math.PI * 2);
+          ctx.ellipse(canvas.width * 0.22, -canvas.height * 0.05, 52, 160, -0.08, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Stijl haar
+          ctx.beginPath();
+          ctx.rect(-canvas.width * 0.26, -canvas.height * 0.22, canvas.width * 0.52, canvas.height * 0.48);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 4. LIP-SYNC (MOND BEWEGING)
+      if (mouthCurrent > 0.02) {
+        const mouthY = canvas.height * 0.11;
+        const dropPx = mouthCurrent * 7;
+
+        ctx.fillStyle = `rgba(32, 10, 10, ${0.45 * mouthCurrent})`;
+        ctx.beginPath();
+        ctx.ellipse(0, mouthY, 20, 2.5 + mouthCurrent * 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.drawImage(
+          baseImg,
+          0, baseImg.naturalHeight * 0.435, baseImg.naturalWidth, baseImg.naturalHeight * 0.15,
+          -canvas.width / 2, -canvas.height / 2 + mouthY + dropPx, canvas.width, canvas.height * 0.15
+        );
+      }
+
+      // 5. HOOFDDOEK (HIJAB) LAYER
+      if (state.hijab) {
+        ctx.fillStyle = '#d5cdc5';
+        ctx.shadowColor = 'rgba(0,0,0,0.14)';
+        ctx.shadowBlur = 12;
+
+        // Buitenste kap
+        ctx.beginPath();
+        ctx.ellipse(0, -canvas.height * 0.09, canvas.width * 0.24, canvas.height * 0.26, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Nek en drape
+        ctx.beginPath();
+        ctx.moveTo(-canvas.width * 0.22, -canvas.height * 0.01);
+        ctx.quadraticCurveTo(-canvas.width * 0.22, canvas.height * 0.16, -canvas.width * 0.14, canvas.height * 0.23);
+        ctx.lineTo(canvas.width * 0.14, canvas.height * 0.23);
+        ctx.quadraticCurveTo(canvas.width * 0.22, canvas.height * 0.16, canvas.width * 0.22, -canvas.height * 0.01);
+        ctx.closePath();
+        ctx.fill();
+
+        // Plooidetails
+        ctx.strokeStyle = '#bfb5aa';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(0, -canvas.height * 0.08, canvas.width * 0.23, Math.PI * 0.2, Math.PI * 0.8);
+        ctx.stroke();
+      }
+
+      // 6. ACCESSOIRES LAYERS
+      if (state.accessory === 'cap') {
+        ctx.fillStyle = '#141414';
+        // Kroon
+        ctx.beginPath();
+        ctx.arc(0, -canvas.height * 0.24, canvas.width * 0.15, Math.PI, 0);
+        ctx.fill();
+        // Klep
+        ctx.beginPath();
+        ctx.ellipse(0, -canvas.height * 0.23, canvas.width * 0.20, 16, 0, 0, Math.PI);
+        ctx.fill();
+      } else if (state.accessory === 'glasses') {
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 3.2;
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        // Linkerglas
+        ctx.beginPath();
+        ctx.rect(-canvas.width * 0.15, -canvas.height * 0.02, 54, 28);
+        ctx.stroke(); ctx.fill();
+        // Rechterglas
+        ctx.beginPath();
+        ctx.rect(canvas.width * 0.04, -canvas.height * 0.02, 54, 28);
+        ctx.stroke(); ctx.fill();
+        // Brug
+        ctx.beginPath();
+        ctx.moveTo(-canvas.width * 0.02, -canvas.height * 0.005);
+        ctx.lineTo(canvas.width * 0.04, -canvas.height * 0.005);
+        ctx.stroke();
+      } else if (state.accessory === 'headphones') {
+        ctx.strokeStyle = '#1a1a1a';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.arc(0, -canvas.height * 0.08, canvas.width * 0.22, Math.PI, 0);
+        ctx.stroke();
+        // Oorschelpen
+        ctx.fillStyle = '#111111';
+        ctx.fillRect(-canvas.width * 0.24, -canvas.height * 0.04, 18, 52);
+        ctx.fillRect(canvas.width * 0.20, -canvas.height * 0.04, 18, 52);
+      }
+
+      ctx.restore();
+    } else {
+      ctx.fillStyle = '#ebe8e3';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#111111';
+      ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('LUMI — Studio Live Engine', canvas.width / 2, canvas.height / 2 - 10);
+      ctx.fillStyle = '#666666';
+      ctx.font = '400 13px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Upload lumi-base.jpg naar GitHub om te starten', canvas.width / 2, canvas.height / 2 + 15);
+    }
+
+    requestAnimationFrame(drawLoop);
+  }
+  requestAnimationFrame(drawLoop);
 
   /* GESPREKSFLOWS */
   function openTopic(topic, box) {
@@ -968,7 +985,7 @@
   function sendUser(text) {
     appendUser(text);
     voiceCaption.innerHTML = `<span class="live-indicator"></span> Lumi stelt advies op...`;
-    setTimeout(() => computeReply(text), 500);
+    setTimeout(() => computeReply(text), 450);
   }
 
   function buildBrandComparison(budgetTitle, budgetItems, luxeTitle, luxeItems) {
@@ -1036,7 +1053,7 @@
       return;
     }
 
-    // 01 HAARCARE (MET DOORVRAGEN EN UITGEBREIDE BUDGET VS LUXE MERKOPTIES)
+    // 01 HAARCARE
     if (lower.includes('haar') || lower.includes('pluis') || currentFlow === 'hair') {
       if (currentFlow !== 'hair' && !lower.includes('hitte') && !lower.includes('krul') && !lower.includes('punt')) {
         currentFlow = 'hair';
@@ -1108,7 +1125,6 @@
             "green"
           );
         } else {
-          // Hitte / verven / algemene haarroutine vraag
           const cards = buildBrandComparison(
             "Drogist & Betaalbaar",
             [
@@ -1141,7 +1157,7 @@
       return;
     }
 
-    // 02 MAKEUP (MET UITGEBREIDE BUDGET VS LUXE MERKOPTIES)
+    // 02 MAKEUP
     if (lower.includes('makeup') || lower.includes('make-up') || lower.includes('foundation') || currentFlow === 'makeup') {
       if (currentFlow !== 'makeup' && !lower.includes('poriën') && !lower.includes('onzuiver') && !lower.includes('ondertoon')) {
         currentFlow = 'makeup';
@@ -1217,7 +1233,7 @@
       return;
     }
 
-    // 03 SKINCARE (MET UITGEBREIDE BUDGET VS LUXE MERKOPTIES)
+    // 03 SKINCARE
     if (lower.includes('skincare') || lower.includes('puist') || lower.includes('acne') || lower.includes('huid') || currentFlow === 'skincare') {
       if (currentFlow !== 'skincare' && !lower.includes('mee-eter') && !lower.includes('gevoelig') && !lower.includes('diepe') && !lower.includes('barrière')) {
         currentFlow = 'skincare';
@@ -1236,8 +1252,7 @@
         if (lower.includes('diepe') || lower.includes('pijnlijk')) {
           appendLumi(
             "<strong>Oranje route — Mijn eerlijke grens:</strong><br><br>" +
-            "Bij diepe, pijnlijke onderhuidse ontstekingen (nodulaire of cysteuze acne) schieten cosmetische crèmes uit de winkel tekort en loop je risico op blijvende littekens. Maak hiervoor een afspraak bij je <strong>huisarts of een erkende huidtherapeut</strong>; zij kunnen receptmiddelen (zoals benzoylperoxide, adapaleen of azelaïnezuur 15-20%) voorschrijven die de ontsteking bij de kern aanpakken.<br><br>" +
-            "Gebruik tot die tijd alleen een milde, parfumvrije basisroutine om je huid rustig te houden:",
+            "Bij diepe, pijnlijke onderhuidse ontstekingen (nodulaire of cysteuze acne) schieten cosmetische crèmes uit de winkel tekort en loop je risico op blijvende littekens. Maak hiervoor een afspraak bij je <strong>huisarts of een erkende huidtherapeut</strong>; zij kunnen receptmiddelen (zoals benzoylperoxide, adapaleen of azelaïnezuur 15-20%) voorschrijven die de ontsteking bij de kern aanpakken.",
             "Oranje route • Richtlijn Acne • Thuisarts.nl & NVDV",
             "orange"
           );
@@ -1261,7 +1276,7 @@
           );
           appendLumi(
             "<strong>Complete skincare-routine voor puistjes op een gevoelige/droge huid:</strong><br><br>" +
-            "Wanneer je huid zowel trekkerig als onzuiver is, is je huidbarrière vaak uit balans. Agressieve scrubs of alcoholhoudende toners maken dit erger. Kies voor kalmerende werkstoffen zoals <strong>azelaïnezuur</strong> of <strong>niacinamide</strong>.<br>" +
+            "Wanneer je huid zowel trekkerig als onzuiver is, is je huidbarrière vaak uit balans. Kies voor kalmerende werkstoffen zoals <strong>azelaïnezuur</strong> of <strong>niacinamide</strong>.<br>" +
             "<ol class='step-list'>" +
             "<li><strong>Ochtend:</strong> Spoel je gezicht alleen met lauwwarm water (of een milde cleanser), breng een hydraterende crème aan en eindig altijd met <strong>SPF 30 of 50</strong>.</li>" +
             "<li><strong>Avond:</strong> Reinig mild, breng 3 tot 4 avonden per week azelaïnezuur of niacinamide aan op een droge huid en sluit af met een barrière-herstellende crème met ceramiden.</li>" +
@@ -1289,8 +1304,8 @@
             "<strong>Complete skincare-routine bij mee-eters &amp; een vettere T-zone:</strong><br><br>" +
             "Het best onderzochte ingrediënt tegen mee-eters en verstopte poriën is <strong>Salicylzuur (BHA, 1 tot 2%)</strong>. Omdat salicylzuur vetoplosbaar is, dringt het door tot in de porie om opgehoopt talg op te lossen.<br>" +
             "<ol class='step-list'>" +
-            "<li><strong>Ochtend:</strong> Reinig mild met gel, gebruik een lichte olievrije moisturizer en bescherm je huid met een niet-comedogene <strong>SPF 30+</strong> (zon maakt rode vlekjes na puistjes donkerder).</li>" +
-            "<li><strong>Avond:</strong> Reinig je gezicht, gebruik 2 tot 3 avonden per week een BHA-exfoliant (niet elke avond om irritatie te voorkomen) en sluit af met een lichte gelcrème.</li>" +
+            "<li><strong>Ochtend:</strong> Reinig mild met gel, gebruik een lichte olievrije moisturizer en bescherm je huid met een niet-comedogene <strong>SPF 30+</strong>.</li>" +
+            "<li><strong>Avond:</strong> Reinig je gezicht, gebruik 2 tot 3 avonden per week een BHA-exfoliant en sluit af met een lichte gelcrème.</li>" +
             "</ol>" +
             cards,
             "Bron: Thuisarts.nl & Nederlandse Vereniging voor Dermatologie (NVDV)",
@@ -1335,7 +1350,6 @@
       return;
     }
 
-    // ALGEMENE VRAAG OVER MERKEN OF ROUTINES
     if (lower.includes('merk') || lower.includes('routine') || lower.includes('budget') || lower.includes('duur')) {
       appendLumi(
         "Ik geef je heel graag een uitgebreid routine-advies met zowel een <strong>betaalbare budget-optie</strong> als een <strong>luxe merkoptie</strong>! Waar wil je het precies voor weten?",
@@ -1421,27 +1435,13 @@
     const cleaned = raw.replace(/[•▪◦]/g, '').replace(/\s+/g, ' ').trim();
     const sentences = cleaned.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleaned];
 
-    portraitMotion.classList.add('speaking');
+    isSpeaking = true;
     eqBars.classList.add('active');
-    voiceCaption.innerHTML = `<span class="live-indicator"></span> Lumi spreekt`;
-
-    const m1 = document.getElementById('lumiMouth');
-    const m2 = document.getElementById('lumiMouthHijab');
-    const lipTimer = setInterval(() => {
-      const open = Math.random() > 0.38;
-      const d = open
-        ? 'M162,211 Q180,229 198,211 Q180,220 162,211 Z'
-        : 'M161,212 Q180,221 199,212 Q180,216 161,212 Z';
-      m1.setAttribute('d', d);
-      m2.setAttribute('d', d);
-    }, 150);
+    voiceCaption.innerHTML = `<span class="live-indicator"></span> Lumi spreekt (Lip-sync actief)`;
 
     const stop = () => {
-      clearInterval(lipTimer);
-      const rest = 'M161,212 Q180,223 199,212 Q180,217 161,212 Z';
-      m1.setAttribute('d', rest);
-      m2.setAttribute('d', rest);
-      portraitMotion.classList.remove('speaking');
+      isSpeaking = false;
+      mouthTarget = 0;
       eqBars.classList.remove('active');
       voiceCaption.innerHTML = `<span class="live-indicator"></span> Lumi luistert`;
     };
@@ -1471,6 +1471,10 @@
       u.lang = 'nl-NL';
       u.rate = 0.98;
       u.pitch = 1.12;
+      u.onboundary = () => {
+        mouthTarget = 0.6 + Math.random() * 0.4;
+        lastSyllable = performance.now();
+      };
       u.onend = next;
       u.onerror = stop;
       window.speechSynthesis.speak(u);
@@ -1495,5 +1499,4 @@
 </script>
 </body>
 </html>
-
 
