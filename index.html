@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumi 18+ • Evidence-Based Beauty Digital Human</title>
+  <style>
+    :root {
+      --bg: #f6f3f8;
+      --card: #ffffff;
+      --primary: #7c5dfa;
+      --primary-soft: #efeaff;
+      --accent: #e86f9a;
+      --text: #221f2e;
+      --muted: #6c667d;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --orange: #d97706;
+      --orange-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #f3eef9 0%, #fdf2f7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      height: calc(100vh - 40px);
+      min-height: 640px;
+    }
+
+    @media (max-width: 860px) {
+      .app-container { grid-template-columns: 1fr; height: auto; }
+    }
+
+    /* LINKERKOLOM: DIGITAL HUMAN AVATAR */
+    .avatar-panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 35px rgba(124, 93, 250, 0.08);
+      border: 1px solid rgba(124, 93, 250, 0.12);
+    }
+
+    .top-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-ai {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-18 {
+      background: #221f2e;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+    }
+
+    .avatar-stage {
+      position: relative;
+      margin: 16px 0;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #e9dfff 0%, #fce7f3 100%);
+      aspect-ratio: 4 / 4.4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .avatar-circle {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid #fff;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      background: #d8c7ff;
+    }
+
+    .avatar-circle.speaking {
+      animation: pulseSpeak 1.1s infinite ease-in-out;
+      box-shadow: 0 0 0 8px rgba(124, 93, 250, 0.22);
+    }
+
+    @keyframes pulseSpeak {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+
+    .avatar-circle svg { width: 100%; height: 100%; display: block; }
+
+    /* Geluidsgolf onder avatar */
+    .voice-wave {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 24px;
+      margin-top: 14px;
+    }
+    .voice-wave span {
+      width: 4px;
+      height: 6px;
+      background: var(--primary);
+      border-radius: 4px;
+      transition: height 0.15s ease;
+    }
+    .voice-wave.active span {
+      animation: wave 0.6s infinite ease-in-out;
+    }
+    .voice-wave.active span:nth-child(2) { animation-delay: 0.1s; }
+    .voice-wave.active span:nth-child(3) { animation-delay: 0.2s; }
+    .voice-wave.active span:nth-child(4) { animation-delay: 0.3s; }
+    .voice-wave.active span:nth-child(5) { animation-delay: 0.15s; }
+
+    @keyframes wave {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+
+    .lumi-status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Inclusieve Avatar Customizer (uit Slide 4) */
+    .customizer {
+      background: #faf8fc;
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid #ece7f5;
+    }
+    .customizer-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .look-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .look-btn {
+      border: 2px solid transparent;
+      background: #fff;
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 11px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      transition: 0.2s;
+    }
+    .look-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .voice-toggle {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* RECHTERKOLOM: CHAT & DOORVRAAG-ENGINE */
+    .chat-panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(124, 93, 250, 0.08);
+      border: 1px solid rgba(124, 93, 250, 0.12);
+    }
+
+    .chat-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid #f0ecf7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chat-header h1 { font-size: 18px; font-weight: 700; }
+    .chat-header p { font-size: 12px; color: var(--muted); }
+
+    .safety-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: var(--green-bg);
+      color: var(--green);
+      transition: 0.3s;
+    }
+    .safety-pill.orange { background: var(--orange-bg); color: var(--orange); }
+    .safety-pill.red { background: var(--red-bg); color: var(--red); }
+
+    .messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 13px 16px;
+      border-radius: 18px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .msg.lumi {
+      background: #f6f3fb;
+      color: var(--text);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      background: var(--primary);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .source-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11.5px;
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid #dfd7fb;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .quick-replies {
+      padding: 10px 20px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #fcfbfe;
+      border-top: 1px solid #f3effa;
+    }
+
+    .chip {
+      background: #fff;
+      border: 1px solid #dfd7fb;
+      color: var(--primary);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .chip:hover { background: var(--primary); color: #fff; }
+
+    .input-area {
+      padding: 14px 20px;
+      border-top: 1px solid #f0ecf7;
+      display: flex;
+      gap: 10px;
+      background: #fff;
+    }
+
+    .input-area input {
+      flex: 1;
+      border: 1.5px solid #e4dff0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .input-area input:focus { border-color: var(--primary); }
+
+    .send-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 0 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .send-btn:hover { background: #6646e8; }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- LINKERKOLOM: DIGITAL HUMAN -->
+  <aside class="avatar-panel">
+    <div>
+      <div class="top-badges">
+        <span class="badge-ai">✨ Lumi is AI • Fact-Checked</span>
+        <span class="badge-18">18+ Beauty & Care</span>
+      </div>
+
+      <div class="avatar-stage">
+        <div class="avatar-circle" id="avatarCircle">
+          <!-- Dynamische inclusieve avatar SVG -->
+          <svg id="lumiSvg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#e9dfff"/>
+            <!-- Haar achter -->
+            <path id="hairBack" d="M40,95 C35,155 50,185 100,185 C150,185 165,155 160,95 C155,40 130,25 100,25 C70,25 45,40 40,95 Z" fill="#2d1e18"/>
+            <!-- Schouders -->
+            <path d="M42,195 C48,162 72,152 100,152 C128,152 152,162 158,195 Z" fill="#7c5dfa"/>
+            <!-- Nek -->
+            <rect x="86" y="128" width="28" height="30" rx="12" fill="#e0a988" id="neckColor"/>
+            <!-- Gezicht -->
+            <path d="M62,88 C62,55 138,55 138,88 C138,125 120,144 100,144 C80,144 62,125 62,88 Z" fill="#eab696" id="skinColor"/>
+            <!-- Hoofddoek optie (standaard verborgen) -->
+            <path id="hijab" d="M54,88 C54,42 146,42 146,88 C146,138 135,175 100,175 C65,175 54,138 54,88 Z" fill="#c08497" style="display:none;"/>
+            <path id="hijabInner" d="M64,90 C64,58 136,58 136,90 C136,125 119,143 100,143 C81,143 64,125 64,90 Z" fill="#eab696" style="display:none;"/>
+            <!-- Ogen -->
+            <circle cx="83" cy="92" r="5" fill="#2b211e"/>
+            <circle cx="117" cy="92" r="5" fill="#2b211e"/>
+            <circle cx="84.5" cy="90.5" r="1.6" fill="#ffffff"/>
+            <circle cx="118.5" cy="90.5" r="1.6" fill="#ffffff"/>
+            <!-- Wenkbrauwen -->
+            <path d="M74,82 Q83,78 91,82" stroke="#2d1e18" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M109,82 Q117,78 126,82" stroke="#2d1e18" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Blush -->
+            <ellipse cx="76" cy="105" rx="7" ry="4" fill="#e86f9a" opacity="0.35"/>
+            <ellipse cx="124" cy="105" rx="7" ry="4" fill="#e86f9a" opacity="0.35"/>
+            <!-- Mond -->
+            <path id="mouth" d="M88,117 Q100,126 112,117" stroke="#b84a62" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <!-- Haar voorlokken -->
+            <path id="hairFront" d="M60,86 C62,55 95,46 105,62 C115,46 138,56 140,86 C135,66 115,62 103,70 C90,62 67,66 60,86 Z" fill="#2d1e18"/>
+          </svg>
+        </div>
+
+        <div class="voice-wave" id="voiceWave">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="lumi-status" id="lumiStatus">Klaar om mee te denken ✨</div>
+      </div>
+    </div>
+
+    <!-- AANPASBAAR UITERLIJK (UIT ONDERZOEK SLIDE 4) -->
+    <div class="customizer">
+      <div class="customizer-title">
+        <span>Kies jouw Lumi-stijl</span>
+        <span>Inclusief ontwerp</span>
+      </div>
+      <div class="look-options">
+        <button class="look-btn active" onclick="setLook('warm', this)">Warm</button>
+        <button class="look-btn" onclick="setLook('deep', this)">Donker</button>
+        <button class="look-btn" onclick="setLook('light', this)">Licht</button>
+        <button class="look-btn" onclick="setLook('hijab', this)">Hoofddoek</button>
+      </div>
+      <div class="voice-toggle">
+        <span>🔊 Lumi laten praten (stem)</span>
+        <input type="checkbox" id="ttsToggle" checked />
+      </div>
+    </div>
+  </aside>
+
+  <!-- RECHTERKOLOM: CHAT & DOORVRAAG-FLOW -->
+  <main class="chat-panel">
+    <div class="chat-header">
+      <div>
+        <h1>Lumi • Jouw eerlijke beauty-bestie</h1>
+        <p>Geen gesponsorde TikTok-hypes, maar advies op basis van dermatologie & haarwetenschap.</p>
+      </div>
+      <div class="safety-pill" id="safetyPill">● Groen: Feitelijk advies</div>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="quick-replies" id="quickReplies">
+      <button class="chip" onclick="sendQuick('Help, ik heb droog haar. Wat kan ik doen?')">💇‍♀️ Help, ik heb droog haar</button>
+      <button class="chip" onclick="sendQuick('Ik heb puistjes, welke skincare helpt het beste?')">🧴 Puistjes & skincare</button>
+      <button class="chip" onclick="sendQuick('Helpt citroensap of tandpasta tegen puistjes?')">🍋 TikTok-hack testen</button>
+    </div>
+
+    <form class="input-area" onsubmit="handleSend(event)">
+      <input type="text" id="userInput" placeholder="Stel je beauty- of skincarevraag aan Lumi..." autocomplete="off" />
+      <button type="submit" class="send-btn">Stuur</button>
+    </form>
+  </main>
+</div>
+
+<script>
+  const messagesEl = document.getElementById('messages');
+  const quickRepliesEl = document.getElementById('quickReplies');
+  const safetyPill = document.getElementById('safetyPill');
+  const avatarCircle = document.getElementById('avatarCircle');
+  const voiceWave = document.getElementById('voiceWave');
+  const lumiStatus = document.getElementById('lumiStatus');
+
+  // Gespreksgeheugen zodat Lumi echt kan doorvragen
+  let currentTopic = null;
+  let step = 0;
+
+  // Startbericht van Lumi
+  window.onload = () => {
+    addLumiMessage(
+      "Hey! Ik ben Lumi 👋 Leuk dat je er bent. Ik ben een AI-beautycreator, maar dan zonder betaalde reclame of loze beloftes. Alles wat ik deel is gebaseerd op dermatologie en wetenschap.<br><br>Waar loop je tegenaan met je haar of huid? Dan kijk ik met je mee!",
+      "Transparantie: AI-advies • Bronnen: NVDV & Thuisarts.nl",
+      "green"
+    );
+  };
+
+  function setLook(type, btn) {
+    document.querySelectorAll('.look-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const skin = document.getElementById('skinColor');
+    const neck = document.getElementById('neckColor');
+    const hijab = document.getElementById('hijab');
+    const hijabInner = document.getElementById('hijabInner');
+    const hairFront = document.getElementById('hairFront');
+    const hairBack = document.getElementById('hairBack');
+
+    hijab.style.display = 'none';
+    hijabInner.style.display = 'none';
+    hairFront.style.display = 'block';
+    hairBack.style.display = 'block';
+
+    if (type === 'warm') {
+      skin.setAttribute('fill', '#eab696');
+      neck.setAttribute('fill', '#d99e7b');
+      hairFront.setAttribute('fill', '#2d1e18');
+      hairBack.setAttribute('fill', '#2d1e18');
+    } else if (type === 'deep') {
+      skin.setAttribute('fill', '#8d5538');
+      neck.setAttribute('fill', '#78442a');
+      hairFront.setAttribute('fill', '#171110');
+      hairBack.setAttribute('fill', '#171110');
+    } else if (type === 'light') {
+      skin.setAttribute('fill', '#f7d5c0');
+      neck.setAttribute('fill', '#e6be9f');
+      hairFront.setAttribute('fill', '#9c5234');
+      hairBack.setAttribute('fill', '#9c5234');
+    } else if (type === 'hijab') {
+      hijab.style.display = 'block';
+      hijabInner.style.display = 'block';
+      hijabInner.setAttribute('fill', '#d89b78');
+      neck.setAttribute('fill', '#c48764');
+      hairFront.style.display = 'none';
+      hairBack.style.display = 'none';
+    }
+  }
+
+  function handleSend(e) {
+    e.preventDefault();
+    const input = document.getElementById('userInput');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    processUserMessage(text);
+  }
+
+  function sendQuick(text) {
+    processUserMessage(text);
+  }
+
+  function processUserMessage(text) {
+    addUserMessage(text);
+    const lower = text.toLowerCase();
+
+    // Korte denktijd voor natuurlijk gevoel
+    lumiStatus.textContent = "Lumi denkt even na...";
+    setTimeout(() => {
+      generateLumiResponse(lower);
+    }, 650);
+  }
+
+  function generateLumiResponse(lower) {
+    // 1. CHECK OP RODE ROUTE (Gevaarlijke DIY hacks)
+    if (lower.includes('citroen') || lower.includes('tandpasta') || lower.includes('bleek') || lower.includes('baking soda')) {
+      currentTopic = null;
+      addLumiMessage(
+        "🛑 <strong>Ho, even stoppen!</strong> Dat is een bekende TikTok-mythe, maar echt slecht voor je huid. Citroensap en tandpasta verstoren de zuurgraad (pH-waarde) van je huidbarrière, waardoor je juist brandwondjes, pigmentvlekken of méér ontstekingen krijgt.<br><br>Zal ik je vertellen welke ingrediënten wél wetenschappelijk bewezen werken?",
+        "Bron: Nederlandse Vereniging voor Dermatologie (NVDV)",
+        "red"
+      );
+      setChips([
+        "Ja, wat werkt dan wel tegen puistjes?",
+        "Hoe herstel ik mijn huidbarrière?"
+      ]);
+      return;
+    }
+
+    // 2. DROOG HAAR FLOW (MET DOORVRAGEN!)
+    if (lower.includes('droog haar') || lower.includes('pluizig') || currentTopic === 'haar') {
+      if (currentTopic !== 'haar') {
+        currentTopic = 'haar';
+        step = 1;
+        addLumiMessage(
+          "Snap ik heel goed, droog haar kan super frustrerend zijn! Omdat elk haartype iets anders nodig heeft, stel ik je eerst <strong>2 korte vragen</strong>:<br><br>1️⃣ Is je haar vooral droog in de <strong>puntjes</strong>, of over je hele lengte (bijv. krullen/slag)?<br>2️⃣ Gebruik je weleens een <strong>stijltang, föhn of haarverf</strong>?",
+          "Intake stap 1/2 • Trichologie & Haarwetenschap",
+          "green"
+        );
+        setChips([
+          "Alleen de puntjes, ik föhn wel vaak",
+          "Ik heb krullen en het pluist snel",
+          "Ik heb mijn haar pas geverfd/geblondeerd"
+        ]);
+        return;
+      } else {
+        // Vervolgantwoord op basis van doorvragen!
+        currentTopic = null;
+        let specificTip = "";
+        if (lower.includes('krul') || lower.includes('pluis')) {
+          specificTip = "Bij krullend of golvend haar bereikt natuurlijk hoofdhuidvet (talg) de puntjes veel moeilijker. Gebruik een <strong>sulfaatvrije shampoo</strong> en sluit af met een leave-in conditioner met <em>sheaboter of glycerine</em>.";
+        } else if (lower.includes('verf') || lower.includes('blond')) {
+          specificTip = "Door blonderen of verven staan je haarschubben open. Zoek naar een masker met <strong>gehydrolyseerde proteïne of keratine</strong> om die gaatjes weer op te vullen.";
+        } else {
+          specificTip = "Door hitte verdampt het vocht uit je haarschacht. Gebruik altijd een <strong>hittebeschermer</strong> (met siliconen of polymeren die een schildje vormen) en doe 1x per week een masker met <em>argan- of jojoba-olie</em> in alleen de puntjes.";
+        }
+
+        addLumiMessage(
+          `Duidelijk! Op basis van wat je zegt is dit jouw feitelijke haarplan:<br><br>✅ <strong>Waarom het gebeurt:</strong> Je haarschubben staan open waardoor vocht ontsnapt.<br>✅ <strong>Wat echt helpt:</strong> ${specificTip}<br>❌ <strong>Wat je kunt skippen:</strong> Dure 'haargroei-gummies' — daar is geen wetenschappelijk bewijs voor als je geen vitaminetekort hebt.`,
+          "Bron: American Academy of Dermatology (AAD)",
+          "green"
+        );
+        setChips([
+          "Ik heb ook last van puistjes",
+          "Welke ingrediënten moet ik vermijden?"
+        ]);
+        return;
+      }
+    }
+
+    // 3. PUISTJES & SKINCARE FLOW (MET DOORVRAGEN!)
+    if (lower.includes('puist') || lower.includes('acne') || lower.includes('skincare') || lower.includes('onzuiver') || currentTopic === 'huid') {
+      if (currentTopic !== 'huid') {
+        currentTopic = 'huid';
+        step = 1;
+        addLumiMessage(
+          "Goed dat je het vraagt! Online zie je duizend 10-stappen routines, maar meer smeren maakt puistjes vaak juist erger. Om je gericht advies te geven:<br><br>1️⃣ Hoe voelt je huid 30 minuten na het wassen: <strong>vettig/glimmend</strong> of juist <strong>trekkerig/droog</strong>?<br>2️⃣ Zijn het vooral kleine <strong>mee-eters/bultjes</strong> of diepe, pijnlijke ontstekingen?",
+          "Intake stap 1/2 • Dermatologische triage",
+          "green"
+        );
+        setChips([
+          "Vettige T-zone en mee-eters",
+          "Gevoelige/droge huid met rode puistjes",
+          "Diepe, pijnlijke onderhuidse ontstekingen"
+        ]);
+        return;
+      } else {
+        currentTopic = null;
+
+        // ORANJE ROUTE bij pijnlijke onderhuidse ontstekingen!
+        if (lower.includes('pijnlijk') || lower.includes('onderhuids') || lower.includes('diep')) {
+          addLumiMessage(
+            "⚠️ Omdat je aangeeft dat het <strong>diepe, pijnlijke ontstekingen</strong> zijn, schakel ik even naar mijn eerlijke grens: met drogisterij-skincare alleen los je dit vaak niet op en kun je littekens krijgen.<br><br>💡 <strong>Mijn advies:</strong> Houd je routine super simpel (milde reiniger + SPF) en maak een afspraak bij de <strong>huisarts of huidtherapeut</strong>. Zij hebben crèmes (zoals benzoylperoxide of retinoïden) die dit bij de kern aanpakken.",
+            "Oranje route • Bron: Thuisarts.nl (Acne)",
+            "orange"
+          );
+          setChips(["Wat is een goede milde reiniger?", "Help, ik heb droog haar"]);
+          return;
+        }
+
+        // GROENE ROUTE met specifiek ingrediënt-advies
+        let skinAdvice = lower.includes('droog') || lower.includes('gevoelig')
+          ? "Omdat je huid ook gevoelig/droog is, kun je agressieve scrubs beter laten staan. Kies voor <strong>Azelaïnezuur (10%)</strong> of <strong>Niacinamide (4-5%)</strong>: dat kalmeert roodheid zonder je huid uit te drogen."
+          : "Bij een vettere huid met mee-eters is <strong>Salicylzuur (BHA, 1-2%)</strong> de gouden standaard. Dit is vetoplosbaar en maakt je poriën van binnenuit schoon. Gebruik het 2 tot 3 avonden per week.";
+
+        addLumiMessage(
+          `Top, dankjewel! Hier is een bewezen 3-stappen basis zonder onnodige dure merken:<br><br>1️⃣ <strong>Reinigen:</strong> Een milde, parfumvrije gel- of schuimreiniger.<br>2️⃣ <strong>Actief ingrediënt:</strong> ${skinAdvice}<br>3️⃣ <strong>Beschermen:</strong> Overdag altijd een lichte, niet-comedogene <strong>SPF 30+</strong> (zon maakt puistjesvlekjes donkerder).`,
+          "Bron: Thuisarts.nl & Jetske Ultee (Onderzoeksarts)",
+          "green"
+        );
+        setChips(["Help, ik heb droog haar", "Helpt tandpasta tegen puistjes?"]);
+        return;
+      }
+    }
+
+    // STANDAARD ANTWOORD
+    addLumiMessage(
+      "Interessante vraag! Ik focus me op <strong>haarverzorging, skincare en beauty-mythes</strong> voor 18+, altijd onderbouwd met echte feiten. Wil je dat ik meedenk over <em>droog haar</em> of <em>skincare bij puistjes</em>?",
+      "Bron: Lumi Kennisbank",
+      "green"
+    );
+    setChips([
+      "Help, ik heb droog haar",
+      "Ik heb puistjes, welke skincare helpt?"
+    ]);
+  }
+
+  function addUserMessage(text) {
+    const div = document.createElement('div');
+    div.className = 'msg user';
+    div.textContent = text;
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function addLumiMessage(html, source, level) {
+    const div = document.createElement('div');
+    div.className = 'msg lumi';
+    div.innerHTML = `${html}<br><span class="source-tag">📚 ${source}</span>`;
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+
+    // Update veiligheids-indicator (Groen/Oranje/Rood)
+    safetyPill.className = 'safety-pill';
+    if (level === 'orange') {
+      safetyPill.classList.add('orange');
+      safetyPill.textContent = '● Oranje: Doorvragen & doorverwijzen';
+    } else if (level === 'red') {
+      safetyPill.classList.add('red');
+      safetyPill.textContent = '● Rood: Onveilige hack gestopt';
+    } else {
+      safetyPill.textContent = '● Groen: Feitelijk advies';
+    }
+
+    speakText(div.textContent);
+  }
+
+  function setChips(options) {
+    quickRepliesEl.innerHTML = '';
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'chip';
+      btn.textContent = opt;
+      btn.onclick = () => sendQuick(opt);
+      quickRepliesEl.appendChild(btn);
+    });
+  }
+
+  // Spraak- en mondanimatie
+  function speakText(rawText) {
+    const clean = rawText.replace(/📚.*/, '').replace(/[^\w\s.,!?ëïöüéáóú-]/gi, '');
+    avatarCircle.classList.add('speaking');
+    voiceWave.classList.add('active');
+    lumiStatus.textContent = "Lumi praat...";
+
+    const mouth = document.getElementById('mouth');
+    const talkInterval = setInterval(() => {
+      const open = Math.random() > 0.4;
+      mouth.setAttribute('d', open ? 'M88,116 Q100,132 112,116' : 'M88,117 Q100,124 112,117');
+    }, 160);
+
+    const stopAnim = () => {
+      clearInterval(talkInterval);
+      mouth.setAttribute('d', 'M88,117 Q100,126 112,117');
+      avatarCircle.classList.remove('speaking');
+      voiceWave.classList.remove('active');
+      lumiStatus.textContent = "Klaar om mee te denken ✨";
+    };
+
+    if ('speechSynthesis' in window && document.getElementById('ttsToggle').checked) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = 'nl-NL';
+      utter.rate = 1.03;
+      utter.onend = stopAnim;
+      utter.onerror = stopAnim;
+      window.speechSynthesis.speak(utter);
+    } else {
+      setTimeout(stopAnim, 2200);
+    }
+  }
+</script>
+</body>
+</html>
