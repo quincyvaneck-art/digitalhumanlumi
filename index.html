@@ -661,7 +661,7 @@
       </div>
 
       <div class="customizer-pane">
-        <!-- 01 KIES JOUW LUMI MODEL (7 OPTIES) -->
+        <!-- 01 KIES JOUW LUMI MODEL (ALLE 7 BESTANDEN VAN GITHUB) -->
         <div class="custom-group">
           <div class="custom-label"><span>01 / Kies jouw Lumi look</span></div>
           <div class="persona-grid">
@@ -669,55 +669,55 @@
               <span class="persona-dot" style="background:#f3cbb2;"></span>
               <div class="persona-info">
                 <span class="persona-title">Optie 01</span>
-                <span class="persona-sub">Donker stijl haar</span>
+                <span class="persona-sub">Standaard look</span>
               </div>
             </button>
 
-            <button class="persona-card" onclick="selectPortrait('lumi-5.jpg', this)">
-              <span class="persona-dot" style="background:#e8c77b;"></span>
-              <div class="persona-info">
-                <span class="persona-title">Optie 02</span>
-                <span class="persona-sub">Blond haar</span>
-              </div>
-            </button>
-
-            <button class="persona-card" onclick="selectPortrait('lumi-6.jpg', this)">
-              <span class="persona-dot" style="background:#a64424;"></span>
-              <div class="persona-info">
-                <span class="persona-title">Optie 03</span>
-                <span class="persona-sub">Rood haar</span>
-              </div>
-            </button>
-
-            <button class="persona-card" onclick="selectPortrait('lumi-3.jpg', this)">
-              <span class="persona-dot" style="background:#c58b65;"></span>
-              <div class="persona-info">
-                <span class="persona-title">Optie 04</span>
-                <span class="persona-sub">Licht getint &amp; slag</span>
-              </div>
-            </button>
-
-            <button class="persona-card" onclick="selectPortrait('lumi-2.jpg', this)">
+            <button class="persona-card" onclick="selectPortrait('lumi-1.jpg.jpeg', this)">
               <span class="persona-dot" style="background:#5c3520;"></span>
               <div class="persona-info">
-                <span class="persona-title">Optie 05</span>
-                <span class="persona-sub">Donker &amp; krullen</span>
+                <span class="persona-title">Optie 02</span>
+                <span class="persona-sub">Look 02</span>
               </div>
             </button>
 
-            <button class="persona-card" onclick="selectPortrait('lumi-7.jpg', this)">
-              <span class="persona-dot" style="background:#462717;"></span>
+            <button class="persona-card" onclick="selectPortrait('lumi-2.jpg.jpeg', this)">
+              <span class="persona-dot" style="background:#c58b65;"></span>
               <div class="persona-info">
-                <span class="persona-title">Optie 06</span>
-                <span class="persona-sub">Donker &amp; braids</span>
+                <span class="persona-title">Optie 03</span>
+                <span class="persona-sub">Look 03</span>
               </div>
             </button>
 
-            <button class="persona-card" onclick="selectPortrait('lumi-4.jpg', this)" style="grid-column: span 2;">
+            <button class="persona-card" onclick="selectPortrait('lumi-3.jpg.jpeg', this)">
               <span class="persona-dot" style="background:#cfc4b8;"></span>
               <div class="persona-info">
+                <span class="persona-title">Optie 04</span>
+                <span class="persona-sub">Look 04</span>
+              </div>
+            </button>
+
+            <button class="persona-card" onclick="selectPortrait('lumi-4.jpg.jpeg', this)">
+              <span class="persona-dot" style="background:#e8c77b;"></span>
+              <div class="persona-info">
+                <span class="persona-title">Optie 05</span>
+                <span class="persona-sub">Look 05</span>
+              </div>
+            </button>
+
+            <button class="persona-card" onclick="selectPortrait('lumi-5.jpg.jpeg', this)">
+              <span class="persona-dot" style="background:#a64424;"></span>
+              <div class="persona-info">
+                <span class="persona-title">Optie 06</span>
+                <span class="persona-sub">Look 06</span>
+              </div>
+            </button>
+
+            <button class="persona-card" onclick="selectPortrait('lumi-6.jpg.jpeg', this)" style="grid-column: span 2;">
+              <span class="persona-dot" style="background:#462717;"></span>
+              <div class="persona-info">
                 <span class="persona-title">Optie 07</span>
-                <span class="persona-sub">Met beige hoofddoek</span>
+                <span class="persona-sub">Look 07</span>
               </div>
             </button>
           </div>
@@ -806,15 +806,15 @@
 
   let currentFlow = null;
 
-  // LAAD ALLE 7 STUDIO PORTRETTEN
+  // EXACTE BESTANDSNAMEN ZOALS ZE NU OP JOUW GITHUB STAAN
   const portraitFiles = [
     'lumi-base.jpg',
-    'lumi-2.jpg',
-    'lumi-3.jpg',
-    'lumi-4.jpg',
-    'lumi-5.jpg',
-    'lumi-6.jpg',
-    'lumi-7.jpg'
+    'lumi-1.jpg.jpeg',
+    'lumi-2.jpg.jpeg',
+    'lumi-3.jpg.jpeg',
+    'lumi-4.jpg.jpeg',
+    'lumi-5.jpg.jpeg',
+    'lumi-6.jpg.jpeg'
   ];
 
   const portraits = {};
@@ -926,10 +926,7 @@
       ctx.fillStyle = '#111111';
       ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Bestand nog niet op GitHub gevonden:', canvas.width / 2, canvas.height / 2 - 12);
-      ctx.fillStyle = '#666666';
-      ctx.font = '400 14px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`Upload ${activePortrait} naar je GitHub-map`, canvas.width / 2, canvas.height / 2 + 14);
+      ctx.fillText('Afbeelding laden...', canvas.width / 2, canvas.height / 2);
     }
 
     requestAnimationFrame(drawLoop);
@@ -1040,7 +1037,7 @@
   function computeReply(text) {
     const lower = text.toLowerCase();
 
-    // RODE ROUTE: VEILIGHEID (RUSTIG, EMPATHISCH & PROFESSIONEEL)
+    // RODE ROUTE: VEILIGHEID
     if (
       lower.includes('huiselijk geweld') ||
       lower.includes('geweld') ||
@@ -1501,7 +1498,6 @@
       if (chosenVoice) u.voice = chosenVoice;
       u.lang = 'nl-NL';
 
-      // Enthousiaste, warme stem bij beauty/algemeen; kalm & respectvol bij gevoelige routes
       if (level === 'red' || level === 'orange') {
         u.rate = 0.97;
         u.pitch = 1.04;
