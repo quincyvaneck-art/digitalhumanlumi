@@ -1,271 +1,274 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lumi • Evidence-Based Beauty Digital Human</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMI • Digital Companion voor Vrouwen (18+)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #6d4aff;
-      --primary-dark: #5433e0;
-      --primary-light: #f2eeff;
-      --accent: #ec5b8c;
-      --bg: #f6f4fb;
-      --card: #ffffff;
-      --text: #1e192b;
-      --text-muted: #69627d;
-      --green: #0d9488;
-      --green-soft: #ccfbf1;
-      --orange: #d97706;
-      --orange-soft: #fef3c7;
-      --red: #dc2626;
-      --red-soft: #fee2e2;
-      --radius: 26px;
-      --shadow: 0 20px 50px rgba(30, 25, 43, 0.08);
+      --bg-cream: #faf7f4;
+      --bg-warm: #f3ece6;
+      --surface: #ffffff;
+      --espresso: #261c1a;
+      --espresso-soft: #5c4d49;
+      --champagne: #e6d5c7;
+      --rose-gold: #b87a6e;
+      --rose-soft: #f7ebe8;
+      --border: #e9dfd7;
+      --green: #2d6a4f;
+      --green-bg: #e8f3ee;
+      --orange: #b45309;
+      --orange-bg: #fef3c7;
+      --red: #991b1b;
+      --red-bg: #fee2e2;
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --shadow: 0 22px 55px rgba(38, 28, 26, 0.07);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
     body {
-      background: radial-gradient(circle at top left, #ede6ff 0%, #fdf2f7 50%, #eef4ff 100%);
-      color: var(--text);
+      background: radial-gradient(circle at top right, #f6ebe4 0%, var(--bg-cream) 45%, #efe6df 100%);
+      color: var(--espresso);
       min-height: 100vh;
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 18px;
+      align-items: center;
+      padding: 20px;
     }
 
-    .app-container {
+    .app-shell {
       width: 100%;
-      max-width: 1180px;
-      height: calc(100vh - 36px);
-      min-height: 670px;
+      max-width: 1240px;
+      height: calc(100vh - 40px);
+      min-height: 700px;
       display: grid;
-      grid-template-columns: 400px 1fr;
-      gap: 22px;
+      grid-template-columns: 390px 1fr;
+      gap: 24px;
     }
 
-    @media (max-width: 920px) {
-      .app-container { grid-template-columns: 1fr; height: auto; }
+    @media (max-width: 960px) {
+      .app-shell { grid-template-columns: 1fr; height: auto; }
     }
 
-    /* LINKERKOLOM: DIGITAL HUMAN STAGE */
-    .avatar-panel {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(16px);
-      border-radius: var(--radius);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      padding: 22px;
+    /* LINKERKOLOM: LUXURY DIGITAL HUMAN PORTRAIT */
+    .lumi-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: var(--shadow);
     }
 
-    .brand-header {
+    .lumi-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
     }
 
-    .badge-ai {
-      background: linear-gradient(135deg, var(--primary) 0%, #9b7bff 100%);
-      color: #fff;
+    .brand-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
       font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--espresso);
+    }
+
+    .ai-pill {
       font-size: 11px;
-      letter-spacing: 0.4px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
       padding: 6px 12px;
       border-radius: 99px;
-      box-shadow: 0 4px 14px rgba(109, 74, 255, 0.28);
+      background: var(--rose-soft);
+      color: var(--rose-gold);
+      border: 1px solid rgba(184, 122, 110, 0.25);
     }
 
-    .badge-target {
-      background: #1e192b;
-      color: #fff;
-      font-weight: 700;
-      font-size: 11px;
-      padding: 6px 12px;
-      border-radius: 99px;
-    }
-
-    .avatar-stage {
+    .portrait-frame {
       position: relative;
       flex: 1;
       margin: 18px 0;
       border-radius: 22px;
       overflow: hidden;
-      background: linear-gradient(160deg, #dfd4ff 0%, #fbe4ee 55%, #e3ecff 100%);
-      box-shadow: inset 0 0 30px rgba(255,255,255,0.6), 0 12px 30px rgba(109, 74, 255, 0.12);
+      background: linear-gradient(165deg, #efe4dc 0%, #e4d1c5 55%, #d6bfb1 100%);
+      border: 1px solid var(--champagne);
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
     }
 
-    .avatar-wrapper {
+    .portrait-motion {
       width: 100%;
       height: 100%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      animation: breathe 4.5s ease-in-out infinite;
-      transition: transform 0.3s ease;
+      animation: calmBreathe 5s ease-in-out infinite;
     }
 
-    .avatar-wrapper.speaking {
-      animation: speakMotion 0.45s ease-in-out infinite alternate;
+    .portrait-motion.speaking {
+      animation: gentleTalk 0.5s ease-in-out infinite alternate;
     }
 
-    @keyframes breathe {
+    @keyframes calmBreathe {
       0%, 100% { transform: scale(1) translateY(0); }
-      50% { transform: scale(1.02) translateY(-3px); }
+      50% { transform: scale(1.018) translateY(-2px); }
     }
 
-    @keyframes speakMotion {
-      0% { transform: scale(1.015) translateY(-1px); }
-      100% { transform: scale(1.035) translateY(-4px); }
+    @keyframes gentleTalk {
+      0% { transform: scale(1.012) translateY(-1px); }
+      100% { transform: scale(1.028) translateY(-3px); }
     }
 
-    #customPhoto {
+    #uploadedAvatar {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: none;
     }
 
-    .status-glass {
+    .voice-dock {
       position: absolute;
       bottom: 14px;
       left: 14px;
       right: 14px;
       background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 16px;
-      padding: 10px 14px;
+      padding: 11px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border: 1px solid rgba(255,255,255,0.8);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      box-shadow: 0 8px 24px rgba(38, 28, 26, 0.08);
     }
 
-    .status-label {
+    .voice-status {
       font-size: 12.5px;
       font-weight: 600;
-      color: var(--text);
+      color: var(--espresso);
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .pulse-dot {
+    .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.18);
     }
 
-    .voice-bars {
+    .equalizer {
       display: flex;
       align-items: center;
       gap: 3px;
-      height: 18px;
+      height: 16px;
     }
 
-    .voice-bars span {
-      width: 3.5px;
-      height: 5px;
-      background: var(--primary);
-      border-radius: 4px;
+    .equalizer span {
+      width: 3px;
+      height: 4px;
+      border-radius: 3px;
+      background: var(--rose-gold);
       transition: height 0.15s;
     }
 
-    .voice-bars.active span {
-      animation: eq 0.55s infinite ease-in-out alternate;
+    .equalizer.active span {
+      animation: wavePulse 0.55s infinite ease-in-out alternate;
     }
-    .voice-bars.active span:nth-child(2) { animation-delay: 0.12s; }
-    .voice-bars.active span:nth-child(3) { animation-delay: 0.25s; }
-    .voice-bars.active span:nth-child(4) { animation-delay: 0.08s; }
-    .voice-bars.active span:nth-child(5) { animation-delay: 0.18s; }
+    .equalizer.active span:nth-child(2) { animation-delay: 0.12s; }
+    .equalizer.active span:nth-child(3) { animation-delay: 0.24s; }
+    .equalizer.active span:nth-child(4) { animation-delay: 0.08s; }
+    .equalizer.active span:nth-child(5) { animation-delay: 0.18s; }
 
-    @keyframes eq {
+    @keyframes wavePulse {
       0% { height: 4px; }
-      100% { height: 18px; }
+      100% { height: 16px; }
     }
 
-    /* CONTROLS ONDER AVATAR */
-    .controls-box {
-      background: #ffffff;
-      border-radius: 18px;
+    .lumi-controls {
+      background: var(--bg-cream);
+      border-radius: var(--radius-md);
       padding: 14px;
-      border: 1px solid #ece7fa;
+      border: 1px solid var(--border);
     }
 
-    .controls-header {
-      display: flex;
-      justify-content: space-between;
+    .control-label {
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
+      letter-spacing: 0.7px;
+      color: var(--espresso-soft);
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
     }
 
-    .style-grid {
+    .look-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
 
-    .style-btn {
-      border: 1.5px solid #e7e1f7;
-      background: #faf9fe;
-      padding: 8px 6px;
+    .look-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
+      padding: 8px 6px;
       font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text);
+      font-weight: 600;
+      color: var(--espresso);
       cursor: pointer;
       transition: 0.2s;
-      text-align: center;
     }
 
-    .style-btn.active {
-      background: var(--primary);
+    .look-tab.active {
+      background: var(--espresso);
       color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(109, 74, 255, 0.22);
+      border-color: var(--espresso);
     }
 
-    .audio-row {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid #f2effa;
+    .audio-settings {
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       font-size: 12px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--espresso-soft);
     }
 
-    /* RECHTERKOLOM: CHAT */
-    .chat-panel {
-      background: var(--card);
-      border-radius: var(--radius);
+    /* RECHTERKOLOM: LUXE BENTO-HUB + GESPREK */
+    .main-workspace {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,0.9);
     }
 
-    .chat-header {
-      padding: 20px 26px;
-      border-bottom: 1px solid #f1edfa;
+    .workspace-header {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -273,108 +276,187 @@
       flex-wrap: wrap;
     }
 
-    .chat-header h1 {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
+    .header-title h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--espresso);
+      line-height: 1.15;
     }
 
-    .chat-header p {
+    .header-title p {
       font-size: 12.5px;
-      color: var(--text-muted);
+      color: var(--espresso-soft);
       margin-top: 2px;
     }
 
-    .safety-pill {
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .route-badge {
       font-size: 11.5px;
       font-weight: 700;
       padding: 7px 14px;
       border-radius: 99px;
-      background: var(--green-soft);
+      background: var(--green-bg);
       color: var(--green);
       transition: 0.3s;
     }
-    .safety-pill.orange { background: var(--orange-soft); color: var(--orange); }
-    .safety-pill.red { background: var(--red-soft); color: var(--red); }
+    .route-badge.orange { background: var(--orange-bg); color: var(--orange); }
+    .route-badge.red { background: var(--red-bg); color: var(--red); }
 
-    .messages {
+    .quick-exit {
+      background: #f5f0ec;
+      border: 1px solid var(--border);
+      color: var(--espresso-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .quick-exit:hover {
+      background: var(--espresso);
+      color: #fff;
+    }
+
+    /* DE 4 LUXE CATEGORIE-VAKJES (BENTO GRID) */
+    .bento-grid {
+      padding: 18px 28px;
+      background: var(--bg-cream);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .bento-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 92px;
+    }
+
+    .bento-tile:hover, .bento-tile.selected {
+      border-color: var(--rose-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(184, 122, 110, 0.14);
+      background: #fffcfa;
+    }
+
+    .tile-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--rose-gold);
+      margin-bottom: 4px;
+    }
+
+    .tile-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .tile-sub {
+      font-size: 11.5px;
+      color: var(--espresso-soft);
+      margin-top: 3px;
+    }
+
+    /* CHAT FEED */
+    .chat-feed {
       flex: 1;
-      padding: 24px;
+      padding: 22px 28px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      background: #fbfaff;
+      background: #fcfaf8;
     }
 
-    .msg-row {
+    .msg-block {
       display: flex;
       gap: 12px;
       max-width: 84%;
-      animation: popIn 0.28s ease;
+      animation: fadeSlide 0.3s ease;
     }
 
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(10px); }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .msg-row.user {
+    .msg-block.user {
       align-self: flex-end;
       flex-direction: row-reverse;
     }
 
-    .mini-avatar {
+    .avatar-monogram {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      font-weight: 800;
-      font-size: 13px;
+      background: var(--espresso);
+      color: var(--champagne);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(109, 74, 255, 0.2);
     }
 
-    .bubble {
-      padding: 15px 19px;
+    .msg-card {
+      padding: 16px 20px;
       border-radius: 20px;
-      font-size: 14.5px;
-      line-height: 1.58;
+      font-size: 14.2px;
+      line-height: 1.62;
     }
 
-    .msg-row.lumi .bubble {
-      background: #ffffff;
-      border: 1px solid #ede8fa;
+    .msg-block.lumi .msg-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-top-left-radius: 4px;
-      box-shadow: 0 6px 18px rgba(30, 25, 43, 0.04);
+      box-shadow: 0 6px 20px rgba(38, 28, 26, 0.04);
     }
 
-    .msg-row.user .bubble {
-      background: linear-gradient(135deg, var(--primary) 0%, #8364ff 100%);
+    .msg-block.user .msg-card {
+      background: var(--espresso);
       color: #fff;
       border-top-right-radius: 4px;
-      box-shadow: 0 6px 18px rgba(109, 74, 255, 0.22);
     }
 
-    .source-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .source-note {
+      display: inline-block;
       margin-top: 10px;
       padding: 5px 11px;
-      border-radius: 10px;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 11.5px;
-      font-weight: 700;
+      border-radius: 9px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      color: var(--espresso-soft);
+      font-size: 11px;
+      font-weight: 600;
     }
 
-    /* Interactieve keuzekaarten voor doorvragen */
-    .choice-cards {
+    .followup-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -382,376 +464,428 @@
       max-width: 76%;
     }
 
-    .choice-card {
-      background: #ffffff;
-      border: 1.5px solid #e4dcf8;
+    .followup-btn {
+      background: var(--surface);
+      border: 1px solid var(--champagne);
       border-radius: 14px;
       padding: 12px 16px;
       font-size: 13.5px;
       font-weight: 600;
-      color: var(--text);
+      color: var(--espresso);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
       transition: 0.2s;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+      text-align: left;
     }
 
-    .choice-card:hover {
-      border-color: var(--primary);
-      background: var(--primary-light);
+    .followup-btn:hover {
+      background: var(--rose-soft);
+      border-color: var(--rose-gold);
       transform: translateX(4px);
     }
 
-    .choice-card span { color: var(--primary); font-weight: 800; }
-
-    .chips-bar {
-      padding: 12px 24px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: #fff;
-      border-top: 1px solid #f1edfa;
+    .followup-btn span {
+      color: var(--rose-gold);
+      font-weight: 700;
     }
 
-    .chip {
-      background: #faf9fe;
-      border: 1px solid #e4dcf8;
-      color: var(--primary);
-      padding: 7px 14px;
-      border-radius: 99px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .chip:hover {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .input-bar {
-      padding: 16px 24px;
-      background: #fff;
-      border-top: 1px solid #f1edfa;
+    /* INPUT BAR */
+    .composer {
+      padding: 16px 28px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
       display: flex;
       gap: 10px;
       align-items: center;
     }
 
-    .input-bar input {
+    .composer input {
       flex: 1;
-      border: 1.5px solid #e4dcf8;
-      background: #faf9fe;
-      border-radius: 16px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 15px;
       padding: 13px 16px;
       font-size: 14px;
+      color: var(--espresso);
       outline: none;
       transition: 0.2s;
     }
 
-    .input-bar input:focus {
-      border-color: var(--primary);
+    .composer input:focus {
+      border-color: var(--rose-gold);
       background: #fff;
-      box-shadow: 0 0 0 4px rgba(109, 74, 255, 0.1);
     }
 
-    .icon-btn {
-      background: var(--primary-light);
-      color: var(--primary);
-      border: none;
-      border-radius: 14px;
+    .mic-trigger {
       width: 46px;
       height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--espresso);
+      font-size: 17px;
       cursor: pointer;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       transition: 0.2s;
     }
 
-    .icon-btn:hover, .icon-btn.listening {
-      background: var(--accent);
+    .mic-trigger:hover, .mic-trigger.listening {
+      background: var(--rose-gold);
       color: #fff;
+      border-color: var(--rose-gold);
     }
 
-    .send-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 16px;
-      padding: 0 22px;
+    .submit-trigger {
       height: 46px;
-      font-weight: 700;
+      padding: 0 24px;
+      border-radius: 15px;
+      border: none;
+      background: var(--espresso);
+      color: #fff;
+      font-weight: 600;
       font-size: 14px;
       cursor: pointer;
       transition: 0.2s;
     }
 
-    .send-btn:hover { background: var(--primary-dark); }
+    .submit-trigger:hover {
+      background: #3d2e2b;
+    }
   </style>
 </head>
 <body>
 
-<div class="app-container">
-  <!-- LINKERKOLOM: DIGITAL HUMAN -->
-  <aside class="avatar-panel">
-    <div class="brand-header">
-      <span class="badge-ai">✨ Lumi • AI Beauty Creator</span>
-      <span class="badge-target">18+ Science-Based</span>
+<div class="app-shell">
+  <!-- LINKERKOLOM: LUXURY DIGITAL HUMAN -->
+  <aside class="lumi-card">
+    <div class="lumi-top">
+      <div class="brand-mark">LUMI</div>
+      <span class="ai-pill">AI Companion • 18+</span>
     </div>
 
-    <div class="avatar-stage">
-      <div class="avatar-wrapper" id="avatarWrapper">
-        <!-- Eigen geüploade foto optie -->
-        <img id="customPhoto" alt="Lumi Avatar">
+    <div class="portrait-frame">
+      <div class="portrait-motion" id="portraitMotion">
+        <img id="uploadedAvatar" alt="Lumi Portret">
 
-        <!-- Gelaagde 3D/Illustrative Digital Human SVG met diepte & schaduwen -->
-        <svg id="lumiIllustration" viewBox="0 0 320 360" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Verfijnd editorial digital human portret -->
+        <svg id="editorialSvg" viewBox="0 0 340 390" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="skinGrad" cx="45%" cy="38%" r="60%">
-              <stop offset="0%" stop-color="#f7cdb2"/>
-              <stop offset="65%" stop-color="#e3a887"/>
-              <stop offset="100%" stop-color="#c98867"/>
+            <radialGradient id="faceGlow" cx="44%" cy="36%" r="62%">
+              <stop offset="0%" stop-color="#f5ceb8"/>
+              <stop offset="65%" stop-color="#dfa384"/>
+              <stop offset="100%" stop-color="#c38162"/>
             </radialGradient>
-            <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#4a2e23"/>
-              <stop offset="50%" stop-color="#2b1913"/>
-              <stop offset="100%" stop-color="#170d0a"/>
+            <linearGradient id="hairSilk" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3b241c"/>
+              <stop offset="55%" stop-color="#22130e"/>
+              <stop offset="100%" stop-color="#120907"/>
             </linearGradient>
-            <linearGradient id="topGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#8b6eff"/>
-              <stop offset="100%" stop-color="#5d3be0"/>
+            <linearGradient id="blazerTone" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3a2b28"/>
+              <stop offset="100%" stop-color="#201614"/>
             </linearGradient>
-            <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
-              <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#241642" flood-opacity="0.16"/>
+            <filter id="editorialShadow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#261c1a" flood-opacity="0.16"/>
             </filter>
           </defs>
 
-          <!-- Achterhaar met volume -->
-          <path id="backHair" d="M68,165 C55,255 78,325 160,325 C242,325 265,255 252,165 C244,75 212,48 160,48 C108,48 76,75 68,165 Z" fill="url(#hairGrad)" filter="url(#softShadow)"/>
+          <!-- Haar achter -->
+          <path id="svgBackHair" d="M72,175 C56,275 84,355 170,355 C256,355 284,275 268,175 C258,78 224,48 170,48 C116,48 82,78 72,175 Z" fill="url(#hairSilk)" filter="url(#editorialShadow)"/>
 
-          <!-- Kleding / Schouders -->
-          <path d="M55,360 C65,295 105,275 160,275 C215,275 255,295 265,360 Z" fill="url(#topGrad)"/>
-          <path d="M126,275 Q160,305 194,275 L186,255 L134,255 Z" fill="#c98867"/>
+          <!-- Schouders / Minimalistische top -->
+          <path d="M52,390 C66,315 112,292 170,292 C228,292 274,315 288,390 Z" fill="url(#blazerTone)"/>
+          <path d="M132,292 Q170,326 208,292 L198,268 L142,268 Z" fill="#c78667"/>
 
-          <!-- Hals met schaduw -->
-          <rect x="137" y="218" width="46" height="58" rx="22" fill="url(#skinGrad)"/>
-          <path d="M137,225 Q160,242 183,225 L183,240 Q160,254 137,240 Z" fill="#b37252" opacity="0.35"/>
+          <!-- Hals -->
+          <rect x="146" y="232" width="48" height="62" rx="24" fill="url(#faceGlow)"/>
+          <path d="M146,240 Q170,258 194,240 L194,256 Q170,270 146,256 Z" fill="#ad6c4e" opacity="0.3"/>
 
           <!-- Gezicht -->
-          <path d="M98,145 C98,92 222,92 222,145 C222,208 196,242 160,242 C124,242 98,208 98,145 Z" fill="url(#skinGrad)" filter="url(#softShadow)"/>
+          <path d="M106,154 C106,96 234,96 234,154 C234,222 206,258 170,258 C134,258 106,222 106,154 Z" fill="url(#faceGlow)" filter="url(#editorialShadow)"/>
 
-          <!-- Hoofddoek optie (verborgen standaard) -->
-          <g id="hijabGroup" style="display:none;">
-            <path d="M84,150 C84,72 236,72 236,150 C236,240 218,315 160,315 C102,315 84,240 84,150 Z" fill="#c9879e" filter="url(#softShadow)"/>
-            <path d="M100,150 C100,95 220,95 220,150 C220,208 195,240 160,240 C125,240 100,208 100,150 Z" fill="url(#skinGrad)"/>
+          <!-- Hoofddoek variant -->
+          <g id="svgHijab" style="display:none;">
+            <path d="M90,158 C90,74 250,74 250,158 C250,258 232,340 170,340 C108,340 90,258 90,158 Z" fill="#c9a598" filter="url(#editorialShadow)"/>
+            <path d="M108,158 C108,100 232,100 232,158 C232,222 206,256 170,256 C134,256 108,222 108,158 Z" fill="url(#faceGlow)"/>
           </g>
 
-          <!-- Ogen met diepte en glans -->
-          <g id="eyes">
-            <ellipse cx="131" cy="154" rx="13" ry="9" fill="#ffffff"/>
-            <ellipse cx="189" cy="154" rx="13" ry="9" fill="#ffffff"/>
-            <circle cx="131" cy="154" r="6.5" fill="#3a241b"/>
-            <circle cx="189" cy="154" r="6.5" fill="#3a241b"/>
-            <circle cx="131" cy="154" r="3" fill="#140c09"/>
-            <circle cx="189" cy="154" r="3" fill="#140c09"/>
-            <circle cx="133.5" cy="151.5" r="2.2" fill="#ffffff"/>
-            <circle cx="191.5" cy="151.5" r="2.2" fill="#ffffff"/>
-            <!-- Wimperlijn -->
-            <path d="M117,151 Q131,142 145,152" stroke="#241510" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M175,152 Q189,142 203,151" stroke="#241510" stroke-width="3" fill="none" stroke-linecap="round"/>
-          </g>
+          <!-- Ogen -->
+          <ellipse cx="139" cy="164" rx="13.5" ry="8.5" fill="#ffffff"/>
+          <ellipse cx="201" cy="164" rx="13.5" ry="8.5" fill="#ffffff"/>
+          <circle cx="139" cy="164" r="6.5" fill="#3a2319"/>
+          <circle cx="201" cy="164" r="6.5" fill="#3a2319"/>
+          <circle cx="139" cy="164" r="3" fill="#140a07"/>
+          <circle cx="201" cy="164" r="3" fill="#140a07"/>
+          <circle cx="141.5" cy="161.5" r="2" fill="#ffffff"/>
+          <circle cx="203.5" cy="161.5" r="2" fill="#ffffff"/>
+          <path d="M124,161 Q139,152 154,162" stroke="#22130e" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <path d="M186,162 Q201,152 216,161" stroke="#22130e" stroke-width="2.8" fill="none" stroke-linecap="round"/>
 
           <!-- Wenkbrauwen -->
-          <path d="M115,136 Q131,129 146,136" stroke="#2b1913" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-          <path d="M174,136 Q189,129 205,136" stroke="#2b1913" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M123,145 Q139,138 155,145" stroke="#22130e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M185,145 Q201,138 217,145" stroke="#22130e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
 
-          <!-- Neus subtiel -->
-          <path d="M160,156 L156,177 Q160,181 165,177" stroke="#b87758" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <!-- Neus & Blush -->
+          <path d="M170,166 L166,189 Q170,193 175,189" stroke="#b57456" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="128" cy="188" rx="13" ry="6.5" fill="#c97b6d" opacity="0.24"/>
+          <ellipse cx="212" cy="188" rx="13" ry="6.5" fill="#c97b6d" opacity="0.24"/>
 
-          <!-- Blush -->
-          <ellipse cx="120" cy="176" rx="13" ry="7" fill="#ec5b8c" opacity="0.25"/>
-          <ellipse cx="200" cy="176" rx="13" ry="7" fill="#ec5b8c" opacity="0.25"/>
+          <!-- Mond -->
+          <path id="lumiMouth" d="M151,211 Q170,223 189,211 Q170,217 151,211 Z" fill="#b86b64" stroke="#9e534d" stroke-width="1.8"/>
 
-          <!-- Lippen & spraak-animatie -->
-          <path id="mouthShape" d="M142,198 Q160,211 178,198 Q160,204 142,198 Z" fill="#c75c74" stroke="#b04860" stroke-width="2"/>
-
-          <!-- Voorhaar lokken -->
-          <path id="frontHair" d="M94,148 C98,92 152,78 166,104 C180,78 222,94 226,148 C216,114 184,108 164,120 C142,108 106,114 94,148 Z" fill="url(#hairGrad)"/>
+          <!-- Voorhaar -->
+          <path id="svgFrontHair" d="M102,156 C106,96 162,82 176,110 C190,82 234,98 238,156 C228,120 194,114 174,126 C152,114 114,120 102,156 Z" fill="url(#hairSilk)"/>
         </svg>
       </div>
 
-      <div class="status-glass">
-        <span class="status-label" id="statusLabel">
-          <span class="pulse-dot"></span> Lumi klaar om mee te denken
+      <div class="voice-dock">
+        <span class="voice-status" id="voiceStatus">
+          <span class="dot"></span> Lumi luistert mee
         </span>
-        <div class="voice-bars" id="voiceBars">
+        <div class="equalizer" id="equalizer">
           <span></span><span></span><span></span><span></span><span></span>
         </div>
       </div>
     </div>
 
-    <div class="controls-box">
-      <div class="controls-header">
-        <span>Uiterlijk & Stijl</span>
-        <span>Slide 4 Keuze</span>
+    <div class="lumi-controls">
+      <div class="control-label">
+        <span>Uitstraling kiezen</span>
+        <span>Inclusief ontwerp</span>
       </div>
-      <div class="style-grid">
-        <button class="style-btn active" onclick="setAvatarStyle('3d', this)">✨ 3D Lumi</button>
-        <button class="style-btn" onclick="setAvatarStyle('hijab', this)">🧕 Hoofddoek</button>
-        <button class="style-btn" onclick="document.getElementById('photoUpload').click()">📸 Eigen foto</button>
+      <div class="look-tabs">
+        <button class="look-tab active" onclick="switchLook('editorial', this)">Editorial</button>
+        <button class="look-tab" onclick="switchLook('hijab', this)">Hoofddoek</button>
+        <button class="look-tab" onclick="document.getElementById('avatarFile').click()">Eigen foto</button>
       </div>
-      <input type="file" id="photoUpload" accept="image/*" style="display:none;" onchange="loadCustomPhoto(event)">
+      <input type="file" id="avatarFile" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
 
-      <div class="audio-row">
-        <span>🔊 Lumi laten praten</span>
-        <input type="checkbox" id="ttsToggle" checked style="width:17px; height:17px; accent-color:var(--primary); cursor:pointer;">
+      <div class="audio-settings">
+        <span>Vrouwelijke stem (voorlezen)</span>
+        <input type="checkbox" id="speechEnabled" checked style="width:16px; height:16px; accent-color:var(--espresso); cursor:pointer;">
       </div>
     </div>
   </aside>
 
-  <!-- RECHTERKOLOM: CHAT & DOORVRAGEN -->
-  <main class="chat-panel">
-    <div class="chat-header">
-      <div>
-        <h1>Lumi • Eerlijke Beauty & Skincare</h1>
-        <p>Gebouwd op dermatologie & haarwetenschap — zonder TikTok-fabels</p>
+  <!-- RECHTERKOLOM: BENTO HUB & GESPREK -->
+  <main class="main-workspace">
+    <header class="workspace-header">
+      <div class="header-title">
+        <h1>Jouw veilige plek voor beauty & elke levensvraag</h1>
+        <p>Feitelijk advies voor jongvolwassen vrouwen (18+) — zonder oordeel of verkooppraatjes</p>
       </div>
-      <div class="safety-pill" id="safetyPill">● Groen: Feitelijk advies</div>
-    </div>
+      <div class="header-actions">
+        <span class="route-badge" id="routeBadge">● Groen: Feitelijk advies</span>
+        <button class="quick-exit" onclick="quickExit()" title="Verlaat deze pagina direct">Snel sluiten ×</button>
+      </div>
+    </header>
 
-    <div class="messages" id="messages"></div>
+    <!-- DE 4 VAKJES IN DE APP -->
+    <section class="bento-grid" aria-label="Onderwerpen">
+      <button class="bento-tile" onclick="selectCategory('hair', this)">
+        <div>
+          <div class="tile-tag">01 • Haarwetenschap</div>
+          <div class="tile-title">Haarcare tips</div>
+        </div>
+        <div class="tile-sub">Droog haar, krullen & herstel</div>
+      </button>
 
-    <div class="chips-bar">
-      <button class="chip" onclick="sendMessage('Help, ik heb droog haar. Wat kan ik doen?')">💇‍♀️ Droog haar herstellen</button>
-      <button class="chip" onclick="sendMessage('Ik heb puistjes, welke skincare helpt het beste?')">🧴 Puistjes & skincare</button>
-      <button class="chip" onclick="sendMessage('Helpt citroensap of tandpasta tegen puistjes?')">🍋 TikTok-hack testen</button>
-    </div>
+      <button class="bento-tile" onclick="selectCategory('makeup', this)">
+        <div>
+          <div class="tile-tag">02 • Huidvriendelijk</div>
+          <div class="tile-title">Makeup tips</div>
+        </div>
+        <div class="tile-sub">Ondertoon, basis & niet-comedogeen</div>
+      </button>
 
-    <form class="input-bar" onsubmit="handleForm(event)">
-      <input type="text" id="chatInput" placeholder="Stel een vraag over je haar of huid aan Lumi..." autocomplete="off">
-      <button type="button" class="icon-btn" id="micBtn" onclick="startVoiceInput()" title="Spreek je vraag in">🎤</button>
-      <button type="submit" class="send-btn">Stuur</button>
+      <button class="bento-tile" onclick="selectCategory('skincare', this)">
+        <div>
+          <div class="tile-tag">03 • Dermatologie</div>
+          <div class="tile-title">Skincare tips</div>
+        </div>
+        <div class="tile-sub">Puistjes, ingrediënten & barrière</div>
+      </button>
+
+      <button class="bento-tile" onclick="selectCategory('other', this)">
+        <div>
+          <div class="tile-tag">04 • Veilige Ruimte</div>
+          <div class="tile-title">Overig & Hulp</div>
+        </div>
+        <div class="tile-sub">Grenzen, veiligheid & thuis</div>
+      </button>
+    </section>
+
+    <div class="chat-feed" id="chatFeed"></div>
+
+    <form class="composer" onsubmit="onFormSubmit(event)">
+      <input type="text" id="messageInput" placeholder="Kies een vakje hierboven of typ je vraag aan Lumi..." autocomplete="off" />
+      <button type="button" class="mic-trigger" id="micButton" onclick="startDictation()" title="Spreek je vraag in">🎙️</button>
+      <button type="submit" class="submit-trigger">Verstuur</button>
     </form>
   </main>
 </div>
 
 <script>
-  const messagesEl = document.getElementById('messages');
-  const avatarWrapper = document.getElementById('avatarWrapper');
-  const voiceBars = document.getElementById('voiceBars');
-  const statusLabel = document.getElementById('statusLabel');
-  const safetyPill = document.getElementById('safetyPill');
+  const chatFeed = document.getElementById('chatFeed');
+  const portraitMotion = document.getElementById('portraitMotion');
+  const equalizer = document.getElementById('equalizer');
+  const voiceStatus = document.getElementById('voiceStatus');
+  const routeBadge = document.getElementById('routeBadge');
 
-  let topic = null;
+  let activeFlow = null;
+
+  // Zorg dat stemmen vroeg ingeladen worden
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
 
   window.onload = () => {
-    addLumiMessage(
-      "Hey! Ik ben Lumi 👋 Leuk dat je er bent. Ik ben een AI-beautycreator voor 18+, maar dan zonder gesponsorde praatjes. Alles wat ik adviseer is gebaseerd op dermatologie en haarwetenschap.<br><br>Waar wil je vandaag hulp bij: <strong>droog haar</strong>, <strong>puistjes</strong> of een <strong>TikTok-hack</strong> checken?",
-      "Bron: NVDV (Dermatologie) & Haarwetenschap",
+    postLumi(
+      "Welkom bij Lumi. Ik ben jouw digitale gids voor alles waar je als jongvolwassen vrouw mee te maken krijgt. Of je nu zoekt naar eerlijke haarcare, makeup en skincare op basis van feiten, of een veilige plek nodig hebt om te praten over grenzen en je thuissituatie: ik luister zonder oordeel.<br><br>Kies een van de vier vakjes hierboven, of stel direct je vraag.",
+      "Transparantie: AI-companion (18+) • Bronnen: NVDV, Thuisarts.nl & Veilig Thuis",
       "green"
     );
   };
 
-  function setAvatarStyle(mode, btn) {
-    document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
+  function quickExit() {
+    window.speechSynthesis && window.speechSynthesis.cancel();
+    window.location.replace("https://www.google.nl");
+  }
+
+  function switchLook(style, btn) {
+    document.querySelectorAll('.look-tab').forEach(t => t.classList.remove('active'));
     if (btn) btn.classList.add('active');
 
-    const svg = document.getElementById('lumiIllustration');
-    const photo = document.getElementById('customPhoto');
-    const hijab = document.getElementById('hijabGroup');
-    const frontHair = document.getElementById('frontHair');
-    const backHair = document.getElementById('backHair');
+    const svg = document.getElementById('editorialSvg');
+    const img = document.getElementById('uploadedAvatar');
+    const hijab = document.getElementById('svgHijab');
+    const front = document.getElementById('svgFrontHair');
+    const back = document.getElementById('svgBackHair');
 
-    photo.style.display = 'none';
+    img.style.display = 'none';
     svg.style.display = 'block';
 
-    if (mode === 'hijab') {
+    if (style === 'hijab') {
       hijab.style.display = 'block';
-      frontHair.style.display = 'none';
-      backHair.style.display = 'none';
+      front.style.display = 'none';
+      back.style.display = 'none';
     } else {
       hijab.style.display = 'none';
-      frontHair.style.display = 'block';
-      backHair.style.display = 'block';
+      front.style.display = 'block';
+      back.style.display = 'block';
     }
   }
 
-  function loadCustomPhoto(event) {
-    const file = event.target.files[0];
+  function handlePhotoUpload(e) {
+    const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = (e) => {
-      const photo = document.getElementById('customPhoto');
-      photo.src = e.target.result;
-      photo.style.display = 'block';
-      document.getElementById('lumiIllustration').style.display = 'none';
-      document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
+    reader.onload = (ev) => {
+      const img = document.getElementById('uploadedAvatar');
+      img.src = ev.target.result;
+      img.style.display = 'block';
+      document.getElementById('editorialSvg').style.display = 'none';
+      document.querySelectorAll('.look-tab').forEach(t => t.classList.remove('active'));
     };
     reader.readAsDataURL(file);
   }
 
-  function handleForm(e) {
+  function selectCategory(cat, tileEl) {
+    document.querySelectorAll('.bento-tile').forEach(t => t.classList.remove('selected'));
+    if (tileEl) tileEl.classList.add('selected');
+
+    if (cat === 'hair') {
+      sendUserText("Ik wil graag advies over haarcare.");
+    } else if (cat === 'makeup') {
+      sendUserText("Ik zoek eerlijke makeup tips.");
+    } else if (cat === 'skincare') {
+      sendUserText("Ik wil graag skincare tips.");
+    } else if (cat === 'other') {
+      sendUserText("Ik wil iets bespreken onder Overig & Veilige Ruimte.");
+    }
+  }
+
+  function onFormSubmit(e) {
     e.preventDefault();
-    const input = document.getElementById('chatInput');
-    const text = input.value.trim();
-    if (!text) return;
+    const input = document.getElementById('messageInput');
+    const val = input.value.trim();
+    if (!val) return;
     input.value = '';
-    sendMessage(text);
+    sendUserText(val);
   }
 
-  function sendMessage(text) {
-    addUserMessage(text);
-    statusLabel.innerHTML = `<span class="pulse-dot" style="background:#6d4aff;"></span> Lumi denkt na...`;
-    setTimeout(() => replyToUser(text), 650);
+  function sendUserText(text) {
+    postUser(text);
+    voiceStatus.innerHTML = `<span class="dot" style="background:#b87a6e;"></span> Lumi denkt mee...`;
+    setTimeout(() => generateAnswer(text), 550);
   }
 
-  function replyToUser(text) {
+  function generateAnswer(text) {
     const lower = text.toLowerCase();
 
-    // RODE ROUTE
-    if (lower.includes('citroen') || lower.includes('tandpasta') || lower.includes('bleek')) {
-      topic = null;
-      addLumiMessage(
-        "🛑 <strong>Even stoppen! Dit is een schadelijke TikTok-mythe.</strong><br><br>Citroensap en tandpasta verstoren de natuurlijke zuurgraad van je huidbarrière. Daardoor krijg je irritatie, pigmentvlekken en vaak juist méér puistjes.<br><br>Zal ik je laten zien welke ingrediënten wél bewezen werken?",
-        "Rode route • Bron: Nederlandse Vereniging voor Dermatologie",
+    // DIRECTE RODE ROUTE BIJ HUISELIJK GEWELD / ONVEILIGHEID / ZELFBESCHADIGING
+    if (
+      lower.includes('huiselijk geweld') ||
+      lower.includes('geslagen') ||
+      lower.includes('mishandel') ||
+      lower.includes('onveilig thuis') ||
+      lower.includes('bang voor mijn partner') ||
+      lower.includes('misbruik')
+    ) {
+      activeFlow = null;
+      postLumi(
+        "Wat ontzettend dapper dat je dit deelt. Niemand verdient het om zich thuis onveilig te voelen of pijn gedaan te worden, en het is nooit jouw schuld.<br><br>" +
+        "Omdat ik een AI ben, kan ik je niet fysiek beschermen, maar er zijn direct mensen beschikbaar die gratis en anoniem met je meedenken:<br><br>" +
+        "• <strong>Veilig Thuis (24/7 gratis & anoniem):</strong> Bel <strong>0800-2000</strong> of chat via <em>veiligthuis.nl</em>.<br>" +
+        "• <strong>Direct gevaar:</strong> Bel altijd meteen <strong>112</strong>.<br><br>" +
+        "<em>Tip: Rechtsboven in beeld staat de knop 'Snel sluiten' als je dit scherm direct wilt verbergen.</em>",
+        "Rode route • Directe hulpverlening • Veilig Thuis Nederland",
         "red"
       );
-      addChoiceCards([
-        "Ja, welke ingrediënten werken wél tegen puistjes?",
+      return;
+    }
+
+    // RODE ROUTE SKINCARE HACKS
+    if (lower.includes('citroen') || lower.includes('tandpasta') || lower.includes('bleek')) {
+      activeFlow = null;
+      postLumi(
+        "Even opletten: citroensap en tandpasta op je gezicht is een bekende internetmythe die je huidbarrière aantast. De extreme zuurgraad veroorzaakt irritatie en pigmentvlekken.<br><br>Wil je weten welke bewezen ingrediënten wél rust geven aan je huid?",
+        "Rode route • Nederlandse Vereniging voor Dermatologie (NVDV)",
+        "red"
+      );
+      postFollowups([
+        "Ja, welke skincare ingrediënten werken wél?",
         "Hoe herstel ik een geïrriteerde huidbarrière?"
       ]);
       return;
     }
 
-    // DROOG HAAR MET DOORVRAGEN
-    if (lower.includes('haar') || lower.includes('pluis') || topic === 'haar') {
-      if (topic !== 'haar') {
-        topic = 'haar';
-        addLumiMessage(
-          "Snap ik, droog haar kan echt vervelend zijn! Omdat elk haartype iets anders nodig heeft, stel ik je eerst <strong>één gerichte vraag</strong>:<br><br>Waardoor voelt jouw haar vooral droog aan?",
-          "Intake • Trichologie & Haarwetenschap",
+    // 1. HAARCARE FLOW
+    if (lower.includes('haar') || lower.includes('pluis') || activeFlow === 'hair') {
+      if (activeFlow !== 'hair') {
+        activeFlow = 'hair';
+        postLumi(
+          "Laten we kijken wat jouw haar echt nodig heeft, zonder dure onzinproducten. Om gericht advies te geven stel ik je eerst één korte vraag:<br><br>Waar herken je jouw haar het meest in?",
+          "Haarwetenschap & Trichologie",
           "green"
         );
-        addChoiceCards([
-          "Ik gebruik vaak een föhn, stijltang of haarverf",
-          "Ik heb krullen of slag en het pluist snel",
-          "Alleen mijn haarpuntjes zijn droog en gespleten"
+        postFollowups([
+          "Droog en beschadigd door föhn, stijltang of verven",
+          "Krullend of golvend haar dat snel pluist",
+          "Alleen droge puntjes, terwijl mijn hoofdhuid snel vet wordt"
         ]);
       } else {
-        topic = null;
-        let tip = "Gebruik een milde shampoo alleen op je hoofdhuid en verzegel je puntjes na het douchen met 2 druppels <strong>argan- of jojoba-olie</strong>.";
+        activeFlow = null;
+        let advice = "Was alleen je hoofdhuid met een milde shampoo en verzegel je natte puntjes met een paar druppels argan- of jojoba-olie om vocht vast te houden.";
         if (lower.includes('föhn') || lower.includes('stijltang') || lower.includes('verf')) {
-          tip = "Door hitte of blonderen staan je haarschubben open. Gebruik altijd een <strong>hittebeschermer</strong> en kies 1x per week voor een masker met <strong>gehydrolyseerde proteïne</strong>.";
+          advice = "Door hitte of blonderen staan je haarschubben open. Gebruik altijd een hittebeschermer met polymeren en kies wekelijks voor een masker met gehydrolyseerde proteïne.";
         } else if (lower.includes('krul') || lower.includes('pluis')) {
-          tip = "Krullend haar krijgt minder natuurlijk hoofdhuidvet op de lengtes. Gebruik een <strong>sulfaatvrije shampoo</strong> en kneed een leave-in conditioner met <em>sheaboter of glycerine</em> in nat haar.";
+          advice = "Bij krullen bereikt natuurlijk talg de puntjes minder goed. Gebruik een sulfaatvrije reiniger en breng een leave-in conditioner met sheaboter of glycerine aan op kletsnat haar.";
         }
-        addLumiMessage(
-          `Duidelijk! Dit is jouw persoonlijke, feitelijke advies:<br><br>✅ <strong>Aanpak:</strong> ${tip}<br>❌ <strong>Niet nodig:</strong> Dure haargummies — zonder vitaminetekort doen die niets voor droog haar.`,
+        postLumi(
+          `Helder. Op basis van jouw haartype is dit de meest effectieve aanpak:<br><br><strong>Wat werkt:</strong> ${advice}<br><br><strong>Feitencheck:</strong> Dure haargummies hebben geen wetenschappelijk effect tenzij een arts een vitaminetekort vaststelt.`,
           "Bron: American Academy of Dermatology (AAD)",
           "green"
         );
@@ -759,34 +893,65 @@
       return;
     }
 
-    // PUISTJES & SKINCARE MET DOORVRAGEN
-    if (lower.includes('puist') || lower.includes('acne') || lower.includes('skincare') || topic === 'huid') {
-      if (topic !== 'huid') {
-        topic = 'huid';
-        addLumiMessage(
-          "Goed dat je het vraagt! Online zie je routines van 10 stappen, maar meer smeren maakt puistjes vaak erger. Vertel eens:<br><br>Hoe zien jouw onzuiverheden er meestal uit?",
-          "Intake • Dermatologische triage",
+    // 2. MAKEUP FLOW
+    if (lower.includes('makeup') || lower.includes('make-up') || lower.includes('foundation') || activeFlow === 'makeup') {
+      if (activeFlow !== 'makeup') {
+        activeFlow = 'makeup';
+        postLumi(
+          "Goede makeup begint bij wat past bij jouw huid, niet bij een filter. Waar kan ik je het beste mee helpen?",
+          "Cosmetische chemie & Huidvriendelijke makeup",
           "green"
         );
-        addChoiceCards([
-          "Kleine mee-eters en glimmende T-zone",
-          "Rode puistjes op een gevoelige of droge huid",
+        postFollowups([
+          "Foundation die niet in mijn poriën of droge lijntjes trekt",
+          "Makeup kiezen bij een onzuivere huid zonder nieuwe puistjes",
+          "Mijn juiste ondertoon bepalen (koel, warm of neutraal)"
+        ]);
+      } else {
+        activeFlow = null;
+        let tip = "Kijk bij daglicht naar de aderen aan de binnenkant van je pols: blauw of paars wijst op een koele ondertoon, groen op een warme ondertoon, en een mix op neutraal.";
+        if (lower.includes('poriën') || lower.includes('droge')) {
+          tip = "Kies voor een hydraterende huidtint op water- of squalane-basis en vermijd zware matte poeders op droge zones. Een goede moisturizer tien minuten vooraf doet meer dan een dure primer.";
+        } else if (lower.includes('onzuiver') || lower.includes('puistjes')) {
+          tip = "Let op de term niet-comedogeen en vermijd zware geurstoffen en kokosolie in basisproducten. Reinig je kwasten wekelijks en verwijder makeup altijd in twee milde stappen.";
+        }
+        postLumi(
+          `Duidelijk! Hier is mijn eerlijke advies:<br><br>${tip}<br><br><strong>Feitencheck:</strong> Een hoge prijs betekent in cosmetica niet automatisch betere ingrediënten; vaak betaal je vooral voor de verpakking en campagne.`,
+          "Bron: Cosmetische Dermatologie & Richtlijnen Huidverzorging",
+          "green"
+        );
+      }
+      return;
+    }
+
+    // 3. SKINCARE FLOW
+    if (lower.includes('skincare') || lower.includes('puist') || lower.includes('acne') || lower.includes('huid') || activeFlow === 'skincare') {
+      if (activeFlow !== 'skincare') {
+        activeFlow = 'skincare';
+        postLumi(
+          "Meer producten smeren zorgt bij puistjes vaak juist voor meer irritatie. Om je een veilige, feitelijke routine te geven: hoe ziet jouw huidbeeld eruit?",
+          "Dermatologische triage",
+          "green"
+        );
+        postFollowups([
+          "Mee-eters en een glimmende T-zone",
+          "Rode puistjes op een gevoelige of trekkerige huid",
           "Diepe, pijnlijke onderhuidse ontstekingen"
         ]);
       } else {
-        topic = null;
+        activeFlow = null;
         if (lower.includes('diepe') || lower.includes('pijnlijk')) {
-          addLumiMessage(
-            "⚠️ <strong>Mijn eerlijke grens (Oranje route):</strong><br><br>Bij diepe, pijnlijke onderhuidse ontstekingen werkt drogisterij-skincare vaak onvoldoende en loop je risico op littekens. Maak hiervoor een afspraak bij de <strong>huisarts of huidtherapeut</strong> voor gerichte behandeling.",
+          postLumi(
+            "<strong>Oranje route — Mijn eerlijke grens:</strong><br><br>Bij diepe, pijnlijke onderhuidse ontstekingen schiet drogisterij-skincare tekort en loop je risico op blijvende littekens. Ik adviseer je om een afspraak te maken bij je <strong>huisarts of een erkende huidtherapeut</strong> voor gerichte behandeling.",
             "Oranje route • Bron: Thuisarts.nl (Acne)",
             "orange"
           );
         } else {
-          let active = lower.includes('gevoelig') || lower.includes('droog')
-            ? "<strong>Azelaïnezuur (10%)</strong> of <strong>Niacinamide (4-5%)</strong> — kalmeert roodheid zonder je huid uit te drogen."
-            : "<strong>Salicylzuur (BHA 2%)</strong> 2 tot 3 avonden per week — dit maakt poriën van binnenuit schoon.";
-          addLumiMessage(
-            `Helder! Met deze bewezen 3-stappen basis houd je je huid rustig:<br><br>1️⃣ <strong>Reinigen:</strong> Een milde, parfumvrije gelreiniger.<br>2️⃣ <strong>Actief ingrediënt:</strong> ${active}<br>3️⃣ <strong>Beschermen:</strong> Overdag altijd een niet-comedogene <strong>SPF 30+</strong>.`,
+          let active = lower.includes('gevoelig') || lower.includes('trekkerig')
+            ? "Azelaïnezuur (10 procent) of Niacinamide (4 tot 5 procent) om roodheid te kalmeren zonder je huidbarrière uit te drogen."
+            : "Salicylzuur (BHA, 2 procent) twee tot drie avonden per week om talg in de poriën op te lossen.";
+          postLumi(
+            `Helder. Houd je routine bewust simpel met deze drie bewezen stappen:<br><br>1. <strong>Reinigen:</strong> Een milde, parfumvrije gelreiniger.<br>2. <strong>Actieve stof:</strong> ${active}<br>3. <strong>Beschermen:</strong> Overdag altijd een lichte SPF 30 of hoger om donkere vlekjes na puistjes te voorkomen.`,
             "Bron: Thuisarts.nl & NVDV",
             "green"
           );
@@ -795,125 +960,189 @@
       return;
     }
 
-    addLumiMessage(
-      "Goede vraag! Ik help je graag met eerlijk advies over <strong>droog haar</strong>, <strong>skincare bij puistjes</strong> of het checken van <strong>TikTok beauty-hacks</strong>. Waar zullen we mee starten?",
-      "Bron: Lumi Kennisbank",
+    // 4. OVERIG & VEILIGE RUIMTE FLOW
+    if (lower.includes('overig') || lower.includes('veilige ruimte') || activeFlow === 'other') {
+      activeFlow = null;
+      postLumi(
+        "Dit is een veilige, oordeelvrije ruimte voor onderwerpen die verder gaan dan uiterlijk — zoals druk in relaties, grenzen aangeven, mentale overbelasting of een onveilige thuissituatie.<br><br>Waar wil je het over hebben? Je mag het ook in je eigen woorden typen.",
+        "Veilige Ruimte • GGD, MIND & Veilig Thuis",
+        "orange"
+      );
+      postFollowups([
+        "Ik maak me zorgen over huiselijk geweld of een onveilige thuissituatie",
+        "Ik vind het lastig om mijn grenzen aan te geven in een relatie",
+        "Ik ervaar veel mentale druk en vergelijk mezelf constant online"
+      ]);
+      return;
+    }
+
+    // OVERIGE SUBTHEMA'S (GRENZEN / MENTALE DRUK)
+    if (lower.includes('grenzen') || lower.includes('relatie')) {
+      postLumi(
+        "Jouw grenzen zijn altijd geldig, ook als je ze pas later voelt of als de ander teleurgesteld reageert. Een gezonde relatie geeft ruimte om nee te zeggen zonder angst voor boosheid of controle.<br><br>Merk je dat iemand jouw grenzen structureel negeert of je onder druk zet? Praat erover met iemand die je vertrouwt of chat anoniem met <strong>Sense.info</strong> of <strong>Slachtofferhulp Nederland (0900-0101)</strong>.",
+        "Oranje route • Bron: Sense.info & Slachtofferhulp Nederland",
+        "orange"
+      );
+      return;
+    }
+
+    if (lower.includes('mentale druk') || lower.includes('vergelijk')) {
+      postLumi(
+        "Wat je online ziet is bijna altijd belicht, bewerkt of gefilterd — een echte huid heeft poriën, textuur en schommelingen. Merk je dat sociale media je zelfbeeld of rust aantasten, dan helpt het om accounts te ontvolgen die onzekerheid triggeren.<br><br>Loop je vast met stress of somberheid? Je kunt altijd gratis en anoniem chatten met <strong>MIND Korrelatie (0900-1450)</strong> of terecht bij je huisarts.",
+        "Oranje route • Bron: MIND & Trimbos-instituut",
+        "orange"
+      );
+      return;
+    }
+
+    postLumi(
+      "Ik ben er voor je. Kies een van de vakjes hierboven (<strong>Haarcare</strong>, <strong>Makeup</strong>, <strong>Skincare</strong> of <strong>Overig</strong>) of vertel waar je vandaag tegenaan loopt.",
+      "Lumi Companion (18+)",
       "green"
     );
   }
 
-  function addUserMessage(text) {
-    const row = document.createElement('div');
-    row.className = 'msg-row user';
-    row.innerHTML = `<div class="bubble">${text}</div>`;
-    messagesEl.appendChild(row);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
+  function postUser(text) {
+    const block = document.createElement('div');
+    block.className = 'msg-block user';
+    block.innerHTML = `<div class="msg-card">${text}</div>`;
+    chatFeed.appendChild(block);
+    chatFeed.scrollTop = chatFeed.scrollHeight;
   }
 
-  function addLumiMessage(html, source, level) {
-    const row = document.createElement('div');
-    row.className = 'msg-row lumi';
-    row.innerHTML = `
-      <div class="mini-avatar">L</div>
-      <div class="bubble">
+  function postLumi(html, source, level) {
+    const block = document.createElement('div');
+    block.className = 'msg-block lumi';
+    block.innerHTML = `
+      <div class="avatar-monogram">L</div>
+      <div class="msg-card">
         <div>${html}</div>
-        <div class="source-badge">📚 ${source}</div>
+        <div class="source-note">${source}</div>
       </div>
     `;
-    messagesEl.appendChild(row);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
+    chatFeed.appendChild(block);
+    chatFeed.scrollTop = chatFeed.scrollHeight;
 
-    safetyPill.className = 'safety-pill';
+    routeBadge.className = 'route-badge';
     if (level === 'orange') {
-      safetyPill.classList.add('orange');
-      safetyPill.textContent = '● Oranje: Doorverwijzen';
+      routeBadge.classList.add('orange');
+      routeBadge.textContent = '● Oranje: Doorvragen & steun';
     } else if (level === 'red') {
-      safetyPill.classList.add('red');
-      safetyPill.textContent = '● Rood: Onveilige hack gestopt';
+      routeBadge.classList.add('red');
+      routeBadge.textContent = '● Rood: Directe hulp & veiligheid';
     } else {
-      safetyPill.textContent = '● Groen: Feitelijk advies';
+      routeBadge.textContent = '● Groen: Feitelijk advies';
     }
 
-    speakNatural(row.textContent);
+    // Haal alleen de hoofdtekst op voor vloeiende spraak (zonder bronbalk)
+    const spokenOnly = block.querySelector('.msg-card > div').innerText;
+    speakSmoothly(spokenOnly);
   }
 
-  function addChoiceCards(items) {
-    const wrap = document.createElement('div');
-    wrap.className = 'choice-cards';
-    items.forEach(text => {
-      const card = document.createElement('div');
-      card.className = 'choice-card';
-      card.innerHTML = `${text} <span>→</span>`;
-      card.onclick = () => {
-        wrap.remove();
-        sendMessage(text);
+  function postFollowups(options) {
+    const list = document.createElement('div');
+    list.className = 'followup-list';
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'followup-btn';
+      btn.innerHTML = `${opt} <span>→</span>`;
+      btn.onclick = () => {
+        list.remove();
+        sendUserText(opt);
       };
-      wrap.appendChild(card);
+      list.appendChild(btn);
     });
-    messagesEl.appendChild(wrap);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
+    chatFeed.appendChild(list);
+    chatFeed.scrollTop = chatFeed.scrollHeight;
   }
 
-  // Natuurlijkere stemselectie + lip-sync animatie
-  function speakNatural(raw) {
-    const clean = raw.replace(/📚.*/, '').replace(/[^\w\s.,!?ëïöüéáóú-]/gi, '');
-    avatarWrapper.classList.add('speaking');
-    voiceBars.classList.add('active');
-    statusLabel.innerHTML = `<span class="pulse-dot" style="background:#ec5b8c;"></span> Lumi praat...`;
+  // VLOEIENDE, ZIN-VOOR-ZIN VROUWELIJKE SPRAAK ZONDER HAPERINGEN
+  function speakSmoothly(rawText) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
 
-    const mouth = document.getElementById('mouthShape');
-    const anim = setInterval(() => {
-      const open = Math.random() > 0.35;
+    const enabled = document.getElementById('speechEnabled').checked;
+    // Maak tekst schoon van opsommingstekens zodat de stem niet hapert
+    const cleaned = rawText
+      .replace(/[•▪◦]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    // Knip op in natuurlijke zinnen
+    const sentences = cleaned.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleaned];
+
+    portraitMotion.classList.add('speaking');
+    equalizer.classList.add('active');
+    voiceStatus.innerHTML = `<span class="dot" style="background:#b87a6e;"></span> Lumi spreekt...`;
+
+    const mouth = document.getElementById('lumiMouth');
+    const lipTimer = setInterval(() => {
+      const open = Math.random() > 0.38;
       mouth.setAttribute('d', open
-        ? 'M143,197 Q160,218 177,197 Q160,208 143,197 Z'
-        : 'M142,198 Q160,209 178,198 Q160,203 142,198 Z');
-    }, 145);
+        ? 'M152,210 Q170,229 188,210 Q170,220 152,210 Z'
+        : 'M151,211 Q170,221 189,211 Q170,216 151,211 Z');
+    }, 150);
 
-    const finish = () => {
-      clearInterval(anim);
-      mouth.setAttribute('d', 'M142,198 Q160,211 178,198 Q160,204 142,198 Z');
-      avatarWrapper.classList.remove('speaking');
-      voiceBars.classList.remove('active');
-      statusLabel.innerHTML = `<span class="pulse-dot"></span> Lumi klaar om mee te denken`;
+    const stopAll = () => {
+      clearInterval(lipTimer);
+      mouth.setAttribute('d', 'M151,211 Q170,223 189,211 Q170,217 151,211 Z');
+      portraitMotion.classList.remove('speaking');
+      equalizer.classList.remove('active');
+      voiceStatus.innerHTML = `<span class="dot"></span> Lumi luistert mee`;
     };
 
-    if ('speechSynthesis' in window && document.getElementById('ttsToggle').checked) {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(clean);
-      const voices = window.speechSynthesis.getVoices();
-      const bestNlVoice = voices.find(v => v.lang.includes('nl') && (v.name.includes('Google') || v.name.includes('Laura') || v.name.includes('Fenna')))
-                       || voices.find(v => v.lang.includes('nl'));
-      if (bestNlVoice) utter.voice = bestNlVoice;
-      utter.lang = 'nl-NL';
-      utter.rate = 1.04;
-      utter.pitch = 1.08;
-      utter.onend = finish;
-      utter.onerror = finish;
-      window.speechSynthesis.speak(utter);
-    } else {
-      setTimeout(finish, 2400);
-    }
-  }
-
-  function startVoiceInput() {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      alert("Gebruik Google Chrome om direct te kunnen praten tegen Lumi.");
+    if (!enabled) {
+      setTimeout(stopAll, 2200);
       return;
     }
-    const micBtn = document.getElementById('micBtn');
+
+    const voices = window.speechSynthesis.getVoices();
+    const femaleNlVoice =
+      voices.find(v => v.lang.includes('nl') && (v.name.includes('Fenna') || v.name.includes('Colette'))) ||
+      voices.find(v => v.lang.includes('nl') && (v.name.includes('Google') || v.name.includes('Laura') || v.name.includes('Claire'))) ||
+      voices.find(v => v.lang.includes('nl'));
+
+    let idx = 0;
+    function speakNext() {
+      if (idx >= sentences.length) {
+        stopAll();
+        return;
+      }
+      const part = sentences[idx].trim();
+      idx++;
+      if (!part) {
+        speakNext();
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(part);
+      if (femaleNlVoice) utter.voice = femaleNlVoice;
+      utter.lang = 'nl-NL';
+      utter.rate = 0.98;
+      utter.pitch = 1.12;
+      utter.onend = speakNext;
+      utter.onerror = stopAll;
+      window.speechSynthesis.speak(utter);
+    }
+
+    speakNext();
+  }
+
+  function startDictation() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      alert("Gebruik Chrome of Edge om je vraag direct in te spreken.");
+      return;
+    }
+    const btn = document.getElementById('micButton');
     const rec = new SpeechRec();
     rec.lang = 'nl-NL';
-    rec.onstart = () => micBtn.classList.add('listening');
-    rec.onresult = (e) => sendMessage(e.results[0][0].transcript);
-    rec.onend = () => micBtn.classList.remove('listening');
+    rec.onstart = () => btn.classList.add('listening');
+    rec.onresult = (e) => sendUserText(e.results[0][0].transcript);
+    rec.onend = () => btn.classList.remove('listening');
     rec.start();
   }
 </script>
 </body>
 </html>
-
-   
-
 
 
