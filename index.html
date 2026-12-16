@@ -9,17 +9,38 @@
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
+      /* OPTIE 1: STRAK WIT (ZARA EDITORIAL) */
       --bg: #ffffff;
       --bg-off: #f8f8f8;
+      --card-bg: #ffffff;
       --ink: #111111;
       --ink-muted: #666666;
       --line: #e2e2e2;
+      --accent: #111111;
+      --accent-ink: #ffffff;
+      --canvas-bg: #ebe8e3;
+      --overlay-bg: rgba(255, 255, 255, 0.94);
+
       --green: #14532d;
       --green-bg: #f0fdf4;
       --orange: #92400e;
       --orange-bg: #fffbeb;
       --red: #991b1b;
       --red-bg: #fef2f2;
+    }
+
+    /* OPTIE 2: ZACHTROZE MET BORDEAUXROOD */
+    body.theme-bordeaux {
+      --bg: #fdf5f7;
+      --bg-off: #f8e7ec;
+      --card-bg: #fffafb;
+      --ink: #5e1226;
+      --ink-muted: #8c4a5c;
+      --line: #e4c2cc;
+      --accent: #6b142b;
+      --accent-ink: #fff8fa;
+      --canvas-bg: #f3dce3;
+      --overlay-bg: rgba(253, 245, 247, 0.94);
     }
 
     * {
@@ -36,9 +57,10 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* ZARA TOP BAR */
+    /* TOP BAR */
     .zara-topbar {
       height: 62px;
       border-bottom: 1px solid var(--line);
@@ -50,6 +72,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .zara-logo {
@@ -89,9 +112,9 @@
     .status-strip.red { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
 
     .exit-link {
-      background: var(--ink);
-      color: #fff;
-      border: 1px solid var(--ink);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
       padding: 7px 14px;
       font-size: 10px;
       font-weight: 600;
@@ -101,7 +124,7 @@
       transition: 0.2s;
     }
     .exit-link:hover {
-      background: #fff;
+      background: var(--bg);
       color: var(--ink);
     }
 
@@ -124,12 +147,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .portrait-canvas {
       position: relative;
-      height: 440px;
-      background: #ebe8e3;
+      height: 450px;
+      background: var(--canvas-bg);
       border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
@@ -149,7 +173,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--overlay-bg);
       border-top: 1px solid var(--line);
       padding: 10px 18px;
       display: flex;
@@ -171,7 +195,7 @@
     .live-indicator {
       width: 6px;
       height: 6px;
-      background: var(--ink);
+      background: var(--accent);
       display: inline-block;
     }
 
@@ -185,7 +209,7 @@
     .eq-bars span {
       width: 2px;
       height: 4px;
-      background: var(--ink);
+      background: var(--accent);
       transition: height 0.12s;
     }
 
@@ -202,15 +226,16 @@
       100% { height: 14px; }
     }
 
-    /* ZARA CUSTOMIZER PANEL */
+    /* CUSTOMIZER PANEL LINKS */
     .customizer-pane {
       padding: 16px 20px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 14px;
       background: var(--bg);
       flex: 1;
       overflow-y: auto;
+      transition: background-color 0.25s ease;
     }
 
     .custom-group {
@@ -234,7 +259,7 @@
     }
 
     .persona-card {
-      background: var(--bg);
+      background: var(--card-bg);
       border: 1px solid var(--line);
       padding: 8px 10px;
       display: flex;
@@ -243,16 +268,17 @@
       cursor: pointer;
       transition: 0.18s;
       text-align: left;
+      color: var(--ink);
     }
 
     .persona-card:hover {
-      border-color: var(--ink);
+      border-color: var(--accent);
     }
 
     .persona-card.active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
     }
 
     .persona-dot {
@@ -264,7 +290,7 @@
     }
 
     .persona-card.active .persona-dot {
-      border-color: #ffffff;
+      border-color: var(--accent-ink);
     }
 
     .persona-info {
@@ -281,44 +307,18 @@
 
     .persona-sub {
       font-size: 9.5px;
-      opacity: 0.75;
+      opacity: 0.78;
       margin-top: 1px;
     }
 
-    .option-strip.four {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--line);
-    }
-
-    .zara-opt {
-      background: var(--bg);
-      border: none;
-      border-right: 1px solid var(--line);
-      padding: 9px 6px;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--ink);
-      cursor: pointer;
-      transition: 0.18s;
-      text-align: center;
-    }
-
-    .zara-opt:last-child { border-right: none; }
-    .zara-opt.active {
-      background: var(--ink);
-      color: #ffffff;
-    }
-
-    .voice-controls {
+    /* STEM & OPMAAK-WISSELAAR LINKS ONDERIN */
+    .bottom-left-controls {
       margin-top: auto;
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 11px;
     }
 
     .voice-row {
@@ -342,12 +342,55 @@
       outline: none;
     }
 
-    /* RECHTERKOLOM: ZARA COLLECTIE VAKJES & CHAT */
+    .theme-switch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--card-bg);
+      color: var(--ink);
+      border: none;
+      border-right: 1px solid var(--accent);
+      padding: 10px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: 0.18s;
+    }
+
+    .theme-btn:last-child {
+      border-right: none;
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .swatch-pill {
+      width: 11px;
+      height: 11px;
+      border-radius: 50% !important;
+      border: 1px solid currentColor;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* RECHTERKOLOM: COLLECTIE VAKJES & CHAT */
     .content-pane {
       display: flex;
       flex-direction: column;
       background: var(--bg);
       height: calc(100vh - 62px);
+      transition: background-color 0.25s ease;
     }
 
     @media (max-width: 980px) {
@@ -375,7 +418,7 @@
       margin-top: 3px;
     }
 
-    /* 4 ZARA VAKJES */
+    /* 4 CATEGORIE VAKJES */
     .category-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -388,6 +431,7 @@
 
     .cat-box {
       background: var(--bg);
+      color: var(--ink);
       border: none;
       border-right: 1px solid var(--line);
       padding: 14px 18px;
@@ -402,8 +446,8 @@
 
     .cat-box:last-child { border-right: none; }
     .cat-box:hover, .cat-box.active {
-      background: var(--ink);
-      color: #ffffff;
+      background: var(--accent);
+      color: var(--accent-ink);
     }
 
     .cat-num {
@@ -424,7 +468,7 @@
     .cat-desc {
       font-size: 10.5px;
       margin-top: 3px;
-      opacity: 0.78;
+      opacity: 0.8;
     }
 
     /* CHAT STREAM */
@@ -477,9 +521,9 @@
     }
 
     .entry.user .entry-body {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
     }
 
     /* BUDGET VS HIGH-END MERKKAARTEN */
@@ -495,12 +539,12 @@
     }
 
     .tier-card {
-      background: #ffffff;
+      background: var(--card-bg);
       border: 1px solid var(--line);
       padding: 14px 16px;
     }
 
-    .tier-card.luxe { border-color: var(--ink); }
+    .tier-card.luxe { border-color: var(--accent); }
 
     .tier-tag {
       font-size: 9.5px;
@@ -525,7 +569,7 @@
       padding-left: 16px;
       font-size: 13px;
       line-height: 1.55;
-      color: #222222;
+      color: var(--ink);
     }
 
     .tier-list li { margin-bottom: 5px; }
@@ -556,8 +600,8 @@
     }
 
     .followup-item {
-      background: var(--bg);
-      border: 1px solid var(--ink);
+      background: var(--card-bg);
+      border: 1px solid var(--accent);
       padding: 11px 16px;
       font-size: 12.5px;
       font-weight: 500;
@@ -571,8 +615,8 @@
     }
 
     .followup-item:hover {
-      background: var(--ink);
-      color: #ffffff;
+      background: var(--accent);
+      color: var(--accent-ink);
     }
 
     /* INPUT FOOTER */
@@ -595,14 +639,14 @@
     }
 
     .input-dock input:focus {
-      border-color: var(--ink);
-      background: var(--bg);
+      border-color: var(--accent);
+      background: var(--card-bg);
     }
 
     .mic-btn {
       width: 46px;
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--card-bg);
       color: var(--ink);
       font-size: 15px;
       cursor: pointer;
@@ -610,16 +654,16 @@
     }
 
     .mic-btn:hover, .mic-btn.listening {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
     }
 
     .send-btn {
       padding: 0 24px;
-      background: var(--ink);
-      color: #ffffff;
-      border: 1px solid var(--ink);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
       font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.16em;
@@ -629,7 +673,7 @@
     }
 
     .send-btn:hover {
-      background: #ffffff;
+      background: var(--bg);
       color: var(--ink);
     }
   </style>
@@ -661,7 +705,7 @@
       </div>
 
       <div class="customizer-pane">
-        <!-- 01 KIES JOUW LUMI MODEL (ALLE 7 BESTANDEN VAN GITHUB) -->
+        <!-- 01 KIES JOUW LUMI MODEL -->
         <div class="custom-group">
           <div class="custom-label"><span>01 / Kies jouw Lumi look</span></div>
           <div class="persona-grid">
@@ -723,24 +767,27 @@
           </div>
         </div>
 
-        <!-- 02 ACCESSOIRES -->
-        <div class="custom-group">
-          <div class="custom-label"><span>02 / Accessoires</span></div>
-          <div class="option-strip four">
-            <button class="zara-opt active" onclick="setAccessory('none', this)">Geen</button>
-            <button class="zara-opt" onclick="setAccessory('cap', this)">Pet</button>
-            <button class="zara-opt" onclick="setAccessory('glasses', this)">Bril</button>
-            <button class="zara-opt" onclick="setAccessory('headphones', this)">Audio</button>
+        <!-- 02 STEM & OPMAAK-OPTIES LINKS ONDERIN -->
+        <div class="bottom-left-controls">
+          <div class="custom-group">
+            <div class="voice-row">
+              <span>Enthousiaste vrouwenstem &amp; lip-sync</span>
+              <input type="checkbox" id="voiceSwitch" checked style="width:15px; height:15px; accent-color:var(--accent); cursor:pointer;">
+            </div>
+            <select id="voiceSelect" class="voice-select" title="Kies Nederlandse vrouwenstem"></select>
           </div>
-        </div>
 
-        <!-- 03 VROUWELIJKE STEM & LIP-SYNC -->
-        <div class="voice-controls">
-          <div class="voice-row">
-            <span>Enthousiaste vrouwenstem &amp; lip-sync</span>
-            <input type="checkbox" id="voiceSwitch" checked style="width:15px; height:15px; accent-color:#111; cursor:pointer;">
+          <div class="custom-group">
+            <div class="custom-label"><span>02 / Opmaak stijl</span></div>
+            <div class="theme-switch-grid">
+              <button type="button" class="theme-btn active" id="btnThemeWhite" onclick="setTheme('white', this)">
+                <span class="swatch-pill" style="background:#ffffff;"></span> Strak Wit
+              </button>
+              <button type="button" class="theme-btn" id="btnThemeBordeaux" onclick="setTheme('bordeaux', this)">
+                <span class="swatch-pill" style="background:linear-gradient(135deg, #f8e7ec 50%, #6b142b 50%);"></span> Zachtroze &amp; Bordeaux
+              </button>
+            </div>
           </div>
-          <select id="voiceSelect" class="voice-select" title="Kies Nederlandse vrouwenstem"></select>
         </div>
       </div>
     </aside>
@@ -806,7 +853,18 @@
 
   let currentFlow = null;
 
-  // EXACTE BESTANDSNAMEN ZOALS ZE NU OP JOUW GITHUB STAAN
+  // OPMAAK WISSELAAR (1: STRAK WIT, 2: ZACHTROZE MET BORDEAUXROOD)
+  function setTheme(mode, btn) {
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (mode === 'bordeaux') {
+      document.body.classList.add('theme-bordeaux');
+    } else {
+      document.body.classList.remove('theme-bordeaux');
+    }
+  }
+
+  // EXACTE BESTANDSNAMEN OP GITHUB
   const portraitFiles = [
     'lumi-base.jpg',
     'lumi-1.jpg.jpeg',
@@ -825,7 +883,6 @@
   });
 
   let activePortrait = 'lumi-base.jpg';
-  let activeAccessory = 'none';
   let isSpeaking = false;
   let mouthTarget = 0;
   let mouthCurrent = 0;
@@ -837,93 +894,66 @@
     activePortrait = fileName;
   }
 
-  function setAccessory(acc, btn) {
-    btn.parentElement.querySelectorAll('.zara-opt').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeAccessory = acc;
-  }
-
-  // LIVE CANVAS PHOTO ENGINE (ALLE 7 PORTRETTEN MET LIP-SYNC & ACCESSOIRES)
+  // LIVE CANVAS PHOTO ENGINE MET NAUWKEURIGE LIP-SYNC OP DE MOND
   function drawLoop(now) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const img = portraits[activePortrait];
-    const breath = Math.sin(now / 950) * 1.5;
-    const speakTilt = isSpeaking ? Math.sin(now / 220) * 1.2 : 0;
+    const breath = Math.sin(now / 950) * 1.4;
+    const speakTilt = isSpeaking ? Math.sin(now / 210) * 1.1 : 0;
 
     if (img && img.complete && img.naturalWidth > 0) {
       if (isSpeaking) {
-        if (now - lastSyllable > 120) {
-          mouthTarget = 0.28 + Math.random() * 0.72;
+        if (now - lastSyllable > 115) {
+          mouthTarget = 0.25 + Math.random() * 0.75;
           lastSyllable = now;
         }
       } else {
         mouthTarget = 0;
       }
-      mouthCurrent += (mouthTarget - mouthCurrent) * 0.35;
+      mouthCurrent += (mouthTarget - mouthCurrent) * 0.36;
 
       ctx.save();
       ctx.translate(canvas.width / 2, canvas.height / 2 + breath + speakTilt);
 
-      // 1. TEKEN HET GEKOZEN PORTRET
+      // 1. TEKEN VOLLEDIG PORTRET
       ctx.drawImage(img, -canvas.width / 2, -canvas.height / 2, canvas.width, canvas.height);
 
-      // 2. LIP-SYNC (MOND & KAAK BEWEGING VOOR ELK VAN DE 7 MODELLEN)
+      // 2. LIP-SYNC EXACT OP DE MOND (43.5% VAN DE AFBEELDINGSHOOGTE)
       if (mouthCurrent > 0.02) {
-        const mouthY = canvas.height * 0.02;
-        const dropPx = mouthCurrent * 6.0;
+        const mouthRatio = 0.435; // Exacte hoogte van de lipspleet
+        const mouthCenterY = (mouthRatio - 0.5) * canvas.height;
+        const dropPx = mouthCurrent * 5.2;
 
-        ctx.fillStyle = `rgba(32, 10, 10, ${0.42 * mouthCurrent})`;
+        // Donkere mondopening tussen bovenlip en zakkende onderlip
+        ctx.save();
+        ctx.fillStyle = `rgba(38, 12, 14, ${0.58 * mouthCurrent})`;
         ctx.beginPath();
-        ctx.ellipse(0, mouthY, 17, 2 + mouthCurrent * 3.8, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, mouthCenterY + dropPx * 0.45, 22, 1.4 + mouthCurrent * 3.8, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
+
+        // Onderlip en kin zachtjes mee laten zakken zonder harde randen
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(0, mouthCenterY + canvas.height * 0.032 + dropPx, 64, canvas.height * 0.036, 0, 0, Math.PI * 2);
+        ctx.clip();
 
         ctx.drawImage(
           img,
-          0, img.naturalHeight * 0.51, img.naturalWidth, img.naturalHeight * 0.14,
-          -canvas.width / 2, mouthY - 4 + dropPx, canvas.width, canvas.height * 0.14
+          0, img.naturalHeight * mouthRatio,
+          img.naturalWidth, img.naturalHeight * 0.075,
+          -canvas.width / 2, mouthCenterY + dropPx,
+          canvas.width, canvas.height * 0.075
         );
-      }
-
-      // 3. ACCESSOIRES
-      if (activeAccessory === 'cap') {
-        ctx.fillStyle = '#141414';
-        ctx.beginPath();
-        ctx.arc(0, -canvas.height * 0.23, canvas.width * 0.16, Math.PI, 0);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.ellipse(0, -canvas.height * 0.22, canvas.width * 0.21, 14, 0, 0, Math.PI);
-        ctx.fill();
-      } else if (activeAccessory === 'glasses') {
-        ctx.strokeStyle = '#111111';
-        ctx.lineWidth = 3;
-        ctx.fillStyle = 'rgba(255,255,255,0.08)';
-        ctx.beginPath();
-        ctx.rect(-canvas.width * 0.13, -canvas.height * 0.115, 58, 28);
-        ctx.stroke(); ctx.fill();
-        ctx.beginPath();
-        ctx.rect(canvas.width * 0.032, -canvas.height * 0.115, 58, 28);
-        ctx.stroke(); ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(-canvas.width * 0.032, -canvas.height * 0.098);
-        ctx.lineTo(canvas.width * 0.032, -canvas.height * 0.098);
-        ctx.stroke();
-      } else if (activeAccessory === 'headphones') {
-        ctx.strokeStyle = '#1a1a1a';
-        ctx.lineWidth = 8;
-        ctx.beginPath();
-        ctx.arc(0, -canvas.height * 0.09, canvas.width * 0.22, Math.PI, 0);
-        ctx.stroke();
-        ctx.fillStyle = '#111111';
-        ctx.fillRect(-canvas.width * 0.24, -canvas.height * 0.12, 18, 52);
-        ctx.fillRect(canvas.width * 0.21, -canvas.height * 0.12, 18, 52);
+        ctx.restore();
       }
 
       ctx.restore();
     } else {
-      ctx.fillStyle = '#ebe8e3';
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--canvas-bg') || '#ebe8e3';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#111111';
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--ink') || '#111111';
       ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('Afbeelding laden...', canvas.width / 2, canvas.height / 2);
@@ -1534,4 +1564,3 @@
 </script>
 </body>
 </html>
-
