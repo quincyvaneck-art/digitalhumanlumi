@@ -3,112 +3,138 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUMI • Digital Companion voor Vrouwen (18+)</title>
+  <title>LUMI — Digital Companion (18+)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-cream: #faf7f4;
-      --bg-warm: #f3ece6;
-      --surface: #ffffff;
-      --espresso: #261c1a;
-      --espresso-soft: #5c4d49;
-      --champagne: #e6d5c7;
-      --rose-gold: #b87a6e;
-      --rose-soft: #f7ebe8;
-      --border: #e9dfd7;
-      --green: #2d6a4f;
-      --green-bg: #e8f3ee;
-      --orange: #b45309;
-      --orange-bg: #fef3c7;
+      --bg: #ffffff;
+      --bg-off: #f8f8f8;
+      --ink: #111111;
+      --ink-muted: #666666;
+      --line: #e2e2e2;
+      --green: #14532d;
+      --green-bg: #f0fdf4;
+      --orange: #92400e;
+      --orange-bg: #fffbeb;
       --red: #991b1b;
-      --red-bg: #fee2e2;
-      --radius-lg: 28px;
-      --radius-md: 18px;
-      --shadow: 0 22px 55px rgba(38, 28, 26, 0.07);
+      --red-bg: #fef2f2;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      border-radius: 0 !important;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top right, #f6ebe4 0%, var(--bg-cream) 45%, #efe6df 100%);
-      color: var(--espresso);
+      background: var(--bg);
+      color: var(--ink);
       min-height: 100vh;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+    }
+
+    /* ZARA TOP BAR */
+    .zara-topbar {
+      height: 62px;
+      border-bottom: 1px solid var(--line);
+      padding: 0 28px;
+      display: flex;
       align-items: center;
-      padding: 20px;
+      justify-content: space-between;
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    .app-shell {
-      width: 100%;
-      max-width: 1240px;
-      height: calc(100vh - 40px);
-      min-height: 700px;
+    .zara-logo {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .meta-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .status-strip {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .status-strip.orange { background: var(--orange-bg); color: var(--orange); border-color: #fde68a; }
+    .status-strip.red { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
+
+    .exit-link {
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid var(--ink);
+      padding: 7px 14px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .exit-link:hover {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    /* MAIN EDITORIAL LAYOUT */
+    .editorial-grid {
+      flex: 1;
       display: grid;
-      grid-template-columns: 390px 1fr;
-      gap: 24px;
+      grid-template-columns: 420px 1fr;
+      min-height: calc(100vh - 62px);
     }
 
-    @media (max-width: 960px) {
-      .app-shell { grid-template-columns: 1fr; height: auto; }
+    @media (max-width: 980px) {
+      .editorial-grid { grid-template-columns: 1fr; }
     }
 
-    /* LINKERKOLOM: LUXURY DIGITAL HUMAN PORTRAIT */
-    .lumi-card {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      padding: 24px;
+    /* LINKERKOLOM: ATELIER / AVATAR CUSTOMIZER */
+    .atelier-pane {
+      border-right: 1px solid var(--line);
+      background: var(--bg-off);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--shadow);
     }
 
-    .lumi-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand-mark {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--espresso);
-    }
-
-    .ai-pill {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 99px;
-      background: var(--rose-soft);
-      color: var(--rose-gold);
-      border: 1px solid rgba(184, 122, 110, 0.25);
-    }
-
-    .portrait-frame {
+    .portrait-canvas {
       position: relative;
-      flex: 1;
-      margin: 18px 0;
-      border-radius: 22px;
-      overflow: hidden;
-      background: linear-gradient(165deg, #efe4dc 0%, #e4d1c5 55%, #d6bfb1 100%);
-      border: 1px solid var(--champagne);
+      height: 380px;
+      background: linear-gradient(180deg, #f2efeb 0%, #e7e2dc 100%);
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      overflow: hidden;
     }
 
     .portrait-motion {
@@ -117,634 +143,752 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      animation: calmBreathe 5s ease-in-out infinite;
+      animation: subtleIdle 5s ease-in-out infinite;
     }
 
     .portrait-motion.speaking {
-      animation: gentleTalk 0.5s ease-in-out infinite alternate;
+      animation: subtleSpeak 0.45s ease-in-out infinite alternate;
     }
 
-    @keyframes calmBreathe {
+    @keyframes subtleIdle {
       0%, 100% { transform: scale(1) translateY(0); }
-      50% { transform: scale(1.018) translateY(-2px); }
+      50% { transform: scale(1.015) translateY(-2px); }
     }
 
-    @keyframes gentleTalk {
-      0% { transform: scale(1.012) translateY(-1px); }
-      100% { transform: scale(1.028) translateY(-3px); }
+    @keyframes subtleSpeak {
+      0% { transform: scale(1.01) translateY(-1px); }
+      100% { transform: scale(1.025) translateY(-3px); }
     }
 
-    #uploadedAvatar {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    .voice-dock {
+    .voice-bar-overlay {
       position: absolute;
-      bottom: 14px;
-      left: 14px;
-      right: 14px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 16px;
-      padding: 11px 15px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid var(--line);
+      padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 8px 24px rgba(38, 28, 26, 0.08);
     }
 
-    .voice-status {
-      font-size: 12.5px;
+    .voice-caption {
+      font-size: 10px;
       font-weight: 600;
-      color: var(--espresso);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
+    .live-indicator {
+      width: 6px;
+      height: 6px;
+      background: var(--ink);
+      display: inline-block;
     }
 
-    .equalizer {
+    .eq-bars {
       display: flex;
       align-items: center;
       gap: 3px;
-      height: 16px;
+      height: 14px;
     }
 
-    .equalizer span {
-      width: 3px;
+    .eq-bars span {
+      width: 2px;
       height: 4px;
-      border-radius: 3px;
-      background: var(--rose-gold);
-      transition: height 0.15s;
+      background: var(--ink);
+      transition: height 0.12s;
     }
 
-    .equalizer.active span {
-      animation: wavePulse 0.55s infinite ease-in-out alternate;
+    .eq-bars.active span {
+      animation: eqMove 0.5s infinite ease-in-out alternate;
     }
-    .equalizer.active span:nth-child(2) { animation-delay: 0.12s; }
-    .equalizer.active span:nth-child(3) { animation-delay: 0.24s; }
-    .equalizer.active span:nth-child(4) { animation-delay: 0.08s; }
-    .equalizer.active span:nth-child(5) { animation-delay: 0.18s; }
+    .eq-bars.active span:nth-child(2) { animation-delay: 0.1s; }
+    .eq-bars.active span:nth-child(3) { animation-delay: 0.22s; }
+    .eq-bars.active span:nth-child(4) { animation-delay: 0.08s; }
+    .eq-bars.active span:nth-child(5) { animation-delay: 0.18s; }
 
-    @keyframes wavePulse {
-      0% { height: 4px; }
-      100% { height: 16px; }
-    }
-
-    .lumi-controls {
-      background: var(--bg-cream);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      border: 1px solid var(--border);
+    @keyframes eqMove {
+      0% { height: 3px; }
+      100% { height: 14px; }
     }
 
-    .control-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--espresso-soft);
-      margin-bottom: 9px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .look-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .look-tab {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--espresso);
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .look-tab.active {
-      background: var(--espresso);
-      color: #fff;
-      border-color: var(--espresso);
-    }
-
-    .audio-settings {
-      margin-top: 11px;
-      padding-top: 11px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--espresso-soft);
-    }
-
-    /* RECHTERKOLOM: LUXE BENTO-HUB + GESPREK */
-    .main-workspace {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
+    /* ZARA CUSTOMIZER PANEL */
+    .customizer-pane {
+      padding: 18px 22px;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      box-shadow: var(--shadow);
+      gap: 13px;
+      background: var(--bg);
+      flex: 1;
     }
 
-    .workspace-header {
-      padding: 20px 28px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .header-title h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--espresso);
-      line-height: 1.15;
-    }
-
-    .header-title p {
-      font-size: 12.5px;
-      color: var(--espresso-soft);
-      margin-top: 2px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .route-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 99px;
-      background: var(--green-bg);
-      color: var(--green);
-      transition: 0.3s;
-    }
-    .route-badge.orange { background: var(--orange-bg); color: var(--orange); }
-    .route-badge.red { background: var(--red-bg); color: var(--red); }
-
-    .quick-exit {
-      background: #f5f0ec;
-      border: 1px solid var(--border);
-      color: var(--espresso-soft);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 99px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .quick-exit:hover {
-      background: var(--espresso);
-      color: #fff;
-    }
-
-    /* DE 4 LUXE CATEGORIE-VAKJES (BENTO GRID) */
-    .bento-grid {
-      padding: 18px 28px;
-      background: var(--bg-cream);
-      border-bottom: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 720px) {
-      .bento-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .bento-tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 15px;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.25s ease;
+    .custom-group {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: 92px;
+      gap: 7px;
     }
 
-    .bento-tile:hover, .bento-tile.selected {
-      border-color: var(--rose-gold);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(184, 122, 110, 0.14);
-      background: #fffcfa;
-    }
-
-    .tile-tag {
+    .custom-label {
       font-size: 10px;
       font-weight: 700;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--rose-gold);
-      margin-bottom: 4px;
+      color: var(--ink-muted);
     }
 
-    .tile-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--espresso);
+    .swatch-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
     }
 
-    .tile-sub {
-      font-size: 11.5px;
-      color: var(--espresso-soft);
+    .swatch {
+      width: 25px;
+      height: 25px;
+      border-radius: 50% !important;
+      border: 1px solid rgba(0,0,0,0.22);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .swatch:hover { transform: scale(1.08); }
+    .swatch.active {
+      outline: 1.5px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .option-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+    }
+
+    .option-strip.four { grid-template-columns: repeat(4, 1fr); }
+    .option-strip.two { grid-template-columns: repeat(2, 1fr); }
+
+    .zara-opt {
+      background: var(--bg);
+      border: none;
+      border-right: 1px solid var(--line);
+      padding: 8px 6px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink);
+      cursor: pointer;
+      transition: 0.18s;
+      text-align: center;
+    }
+
+    .zara-opt:last-child { border-right: none; }
+    .zara-opt.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .voice-row {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    /* RECHTERKOLOM: ZARA LOOKBOOK & CONVERSATION */
+    .content-pane {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      height: calc(100vh - 62px);
+    }
+
+    @media (max-width: 980px) {
+      .content-pane { height: auto; min-height: 600px; }
+    }
+
+    .editorial-banner {
+      padding: 18px 28px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .editorial-banner h1 {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .editorial-banner p {
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
       margin-top: 3px;
     }
 
-    /* CHAT FEED */
-    .chat-feed {
+    /* 4 ZARA VAKJES */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 720px) {
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .cat-box {
+      background: var(--bg);
+      border: none;
+      border-right: 1px solid var(--line);
+      padding: 14px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 86px;
+    }
+
+    .cat-box:last-child { border-right: none; }
+    .cat-box:hover, .cat-box.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .cat-num {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      opacity: 0.65;
+      margin-bottom: 4px;
+    }
+
+    .cat-name {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 18.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .cat-desc {
+      font-size: 10.5px;
+      margin-top: 3px;
+      opacity: 0.78;
+    }
+
+    /* CHAT STREAM */
+    .dialogue-stream {
       flex: 1;
-      padding: 22px 28px;
+      padding: 24px 28px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      background: #fcfaf8;
+      gap: 18px;
+      background: var(--bg);
     }
 
-    .msg-block {
+    .entry {
+      max-width: 88%;
       display: flex;
-      gap: 12px;
-      max-width: 84%;
-      animation: fadeSlide 0.3s ease;
+      flex-direction: column;
+      gap: 6px;
+      animation: appear 0.25s ease;
     }
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .msg-block.user {
+    .entry.user {
       align-self: flex-end;
-      flex-direction: row-reverse;
+      align-items: flex-end;
     }
 
-    .avatar-monogram {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--espresso);
-      color: var(--champagne);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 17px;
+    .entry-role {
+      font-size: 9.5px;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
     }
 
-    .msg-card {
-      padding: 16px 20px;
-      border-radius: 20px;
-      font-size: 14.2px;
-      line-height: 1.62;
+    .entry-body {
+      padding: 18px 22px;
+      border: 1px solid var(--line);
+      font-size: 13.8px;
+      line-height: 1.65;
     }
 
-    .msg-block.lumi .msg-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top-left-radius: 4px;
-      box-shadow: 0 6px 20px rgba(38, 28, 26, 0.04);
+    .entry.lumi .entry-body {
+      background: var(--bg-off);
+      color: var(--ink);
     }
 
-    .msg-block.user .msg-card {
-      background: var(--espresso);
-      color: #fff;
-      border-top-right-radius: 4px;
+    .entry.user .entry-body {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
     }
 
-    .source-note {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 5px 11px;
-      border-radius: 9px;
-      background: var(--bg-cream);
-      border: 1px solid var(--border);
-      color: var(--espresso-soft);
-      font-size: 11px;
+    /* BUDGET VS HIGH-END MERKKAARTEN IN CHAT */
+    .brand-tiers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0 8px;
+    }
+
+    @media (max-width: 720px) {
+      .brand-tiers { grid-template-columns: 1fr; }
+    }
+
+    .tier-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+    }
+
+    .tier-card.luxe {
+      border-color: var(--ink);
+    }
+
+    .tier-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .tier-card.luxe .tier-tag {
+      color: var(--ink);
+    }
+
+    .tier-title {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 17px;
       font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--ink);
     }
 
-    .followup-list {
+    .tier-list {
+      padding-left: 16px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #222222;
+    }
+
+    .tier-list li {
+      margin-bottom: 5px;
+    }
+
+    .step-list {
+      padding-left: 18px;
+      margin: 10px 0;
+    }
+
+    .step-list li {
+      margin-bottom: 7px;
+    }
+
+    .citation-line {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .followup-stack {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-left: 46px;
-      max-width: 76%;
+      gap: 6px;
+      max-width: 82%;
     }
 
-    .followup-btn {
-      background: var(--surface);
-      border: 1px solid var(--champagne);
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--espresso);
+    .followup-item {
+      background: var(--bg);
+      border: 1px solid var(--ink);
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: left;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: 0.2s;
-      text-align: left;
+      transition: 0.18s;
     }
 
-    .followup-btn:hover {
-      background: var(--rose-soft);
-      border-color: var(--rose-gold);
-      transform: translateX(4px);
+    .followup-item:hover {
+      background: var(--ink);
+      color: #ffffff;
     }
 
-    .followup-btn span {
-      color: var(--rose-gold);
-      font-weight: 700;
-    }
-
-    /* INPUT BAR */
-    .composer {
-      padding: 16px 28px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
+    /* INPUT FOOTER */
+    .input-dock {
+      border-top: 1px solid var(--line);
+      padding: 14px 28px;
       display: flex;
       gap: 10px;
-      align-items: center;
+      background: var(--bg);
     }
 
-    .composer input {
+    .input-dock input {
       flex: 1;
-      background: var(--bg-cream);
-      border: 1px solid var(--border);
-      border-radius: 15px;
+      border: 1px solid var(--line);
+      background: var(--bg-off);
       padding: 13px 16px;
-      font-size: 14px;
-      color: var(--espresso);
+      font-size: 13.5px;
+      color: var(--ink);
       outline: none;
-      transition: 0.2s;
     }
 
-    .composer input:focus {
-      border-color: var(--rose-gold);
-      background: #fff;
+    .input-dock input:focus {
+      border-color: var(--ink);
+      background: var(--bg);
     }
 
-    .mic-trigger {
+    .mic-btn {
       width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--bg-cream);
-      color: var(--espresso);
-      font-size: 17px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
       cursor: pointer;
       transition: 0.2s;
     }
 
-    .mic-trigger:hover, .mic-trigger.listening {
-      background: var(--rose-gold);
+    .mic-btn:hover, .mic-btn.listening {
+      background: var(--ink);
       color: #fff;
-      border-color: var(--rose-gold);
+      border-color: var(--ink);
     }
 
-    .submit-trigger {
-      height: 46px;
+    .send-btn {
       padding: 0 24px;
-      border-radius: 15px;
-      border: none;
-      background: var(--espresso);
-      color: #fff;
-      font-weight: 600;
-      font-size: 14px;
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       cursor: pointer;
       transition: 0.2s;
     }
 
-    .submit-trigger:hover {
-      background: #3d2e2b;
+    .send-btn:hover {
+      background: #ffffff;
+      color: var(--ink);
     }
   </style>
 </head>
 <body>
 
-<div class="app-shell">
-  <!-- LINKERKOLOM: LUXURY DIGITAL HUMAN -->
-  <aside class="lumi-card">
-    <div class="lumi-top">
-      <div class="brand-mark">LUMI</div>
-      <span class="ai-pill">AI Companion • 18+</span>
+  <!-- TOP HEADER -->
+  <header class="zara-topbar">
+    <div class="zara-logo">LUMI</div>
+    <div class="topbar-meta">
+      <span class="meta-tag">AI Companion • 18+</span>
+      <span class="status-strip" id="statusStrip">Groen • Feitelijk advies</span>
+      <button class="exit-link" onclick="quickExit()">Snel sluiten ×</button>
     </div>
+  </header>
 
-    <div class="portrait-frame">
-      <div class="portrait-motion" id="portraitMotion">
-        <img id="uploadedAvatar" alt="Lumi Portret">
+  <div class="editorial-grid">
+    <!-- LINKERKOLOM: VOLLEDIG AANPASBARE DIGITAL HUMAN -->
+    <aside class="atelier-pane">
+      <div class="portrait-canvas">
+        <div class="portrait-motion" id="portraitMotion">
+          <svg id="humanSvg" viewBox="0 0 360 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="skinLight" cx="44%" cy="35%" r="65%">
+                <stop id="skinStop1" offset="0%" stop-color="#f6d2bc"/>
+                <stop id="skinStop2" offset="62%" stop-color="#e3ad8d"/>
+                <stop id="skinStop3" offset="100%" stop-color="#c48766"/>
+              </radialGradient>
 
-        <!-- Verfijnd editorial digital human portret -->
-        <svg id="editorialSvg" viewBox="0 0 340 390" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="faceGlow" cx="44%" cy="36%" r="62%">
-              <stop offset="0%" stop-color="#f5ceb8"/>
-              <stop offset="65%" stop-color="#dfa384"/>
-              <stop offset="100%" stop-color="#c38162"/>
-            </radialGradient>
-            <linearGradient id="hairSilk" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#3b241c"/>
-              <stop offset="55%" stop-color="#22130e"/>
-              <stop offset="100%" stop-color="#120907"/>
-            </linearGradient>
-            <linearGradient id="blazerTone" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#3a2b28"/>
-              <stop offset="100%" stop-color="#201614"/>
-            </linearGradient>
-            <filter id="editorialShadow" x="-10%" y="-10%" width="120%" height="120%">
-              <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#261c1a" flood-opacity="0.16"/>
-            </filter>
-          </defs>
+              <linearGradient id="blazerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1e1e1e"/>
+                <stop offset="100%" stop-color="#0d0d0d"/>
+              </linearGradient>
 
-          <!-- Haar achter -->
-          <path id="svgBackHair" d="M72,175 C56,275 84,355 170,355 C256,355 284,275 268,175 C258,78 224,48 170,48 C116,48 82,78 72,175 Z" fill="url(#hairSilk)" filter="url(#editorialShadow)"/>
+              <filter id="softDrop" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.14"/>
+              </filter>
+            </defs>
 
-          <!-- Schouders / Minimalistische top -->
-          <path d="M52,390 C66,315 112,292 170,292 C228,292 274,315 288,390 Z" fill="url(#blazerTone)"/>
-          <path d="M132,292 Q170,326 208,292 L198,268 L142,268 Z" fill="#c78667"/>
+            <!-- ACHTERHAAR -->
+            <g id="hairBackGroup">
+              <path id="backStraight" d="M88,165 L78,365 L282,365 L272,165 C265,78 228,48 180,48 C132,48 95,78 88,165 Z" fill="#231712" filter="url(#softDrop)"/>
+              <path id="backWavy" style="display:none;" d="M86,160 C72,200 92,235 76,275 C64,308 82,342 74,370 L286,370 C278,342 296,308 284,275 C268,235 288,200 274,160 C266,76 228,46 180,46 C132,46 94,76 86,160 Z" fill="#231712" filter="url(#softDrop)"/>
+              <g id="backCurls" style="display:none;" fill="#231712" filter="url(#softDrop)">
+                <circle cx="110" cy="110" r="44"/><circle cx="250" cy="110" r="44"/>
+                <circle cx="92" cy="165" r="46"/><circle cx="268" cy="165" r="46"/>
+                <circle cx="88" cy="225" r="48"/><circle cx="272" cy="225" r="48"/>
+                <circle cx="98" cy="285" r="46"/><circle cx="262" cy="285" r="46"/>
+                <circle cx="180" cy="95" r="68"/>
+              </g>
+            </g>
 
-          <!-- Hals -->
-          <rect x="146" y="232" width="48" height="62" rx="24" fill="url(#faceGlow)"/>
-          <path d="M146,240 Q170,258 194,240 L194,256 Q170,270 146,256 Z" fill="#ad6c4e" opacity="0.3"/>
+            <!-- MINIMALISTISCHE BLAZER -->
+            <path d="M48,400 C64,322 114,298 180,298 C246,298 296,322 312,400 Z" fill="url(#blazerGrad)"/>
+            <path d="M138,298 L180,352 L222,298 L206,274 L154,274 Z" fill="url(#skinLight)"/>
+            <path d="M136,298 L180,362 L152,400" stroke="#333" stroke-width="1.5" fill="none"/>
+            <path d="M224,298 L180,362 L208,400" stroke="#333" stroke-width="1.5" fill="none"/>
 
-          <!-- Gezicht -->
-          <path d="M106,154 C106,96 234,96 234,154 C234,222 206,258 170,258 C134,258 106,222 106,154 Z" fill="url(#faceGlow)" filter="url(#editorialShadow)"/>
+            <!-- HALS -->
+            <rect x="155" y="232" width="50" height="68" rx="24" fill="url(#skinLight)"/>
+            <path d="M155,242 Q180,262 205,242 L205,260 Q180,276 155,260 Z" fill="#000000" opacity="0.14"/>
 
-          <!-- Hoofddoek variant -->
-          <g id="svgHijab" style="display:none;">
-            <path d="M90,158 C90,74 250,74 250,158 C250,258 232,340 170,340 C108,340 90,258 90,158 Z" fill="#c9a598" filter="url(#editorialShadow)"/>
-            <path d="M108,158 C108,100 232,100 232,158 C232,222 206,256 170,256 C134,256 108,222 108,158 Z" fill="url(#faceGlow)"/>
-          </g>
+            <!-- GEZICHT -->
+            <path d="M114,154 C114,94 246,94 246,154 C246,222 216,260 180,260 C144,260 114,222 114,154 Z" fill="url(#skinLight)" filter="url(#softDrop)"/>
+            <ellipse cx="136" cy="188" rx="14" ry="7" fill="#c06c64" opacity="0.18"/>
+            <ellipse cx="224" cy="188" rx="14" ry="7" fill="#c06c64" opacity="0.18"/>
 
-          <!-- Ogen -->
-          <ellipse cx="139" cy="164" rx="13.5" ry="8.5" fill="#ffffff"/>
-          <ellipse cx="201" cy="164" rx="13.5" ry="8.5" fill="#ffffff"/>
-          <circle cx="139" cy="164" r="6.5" fill="#3a2319"/>
-          <circle cx="201" cy="164" r="6.5" fill="#3a2319"/>
-          <circle cx="139" cy="164" r="3" fill="#140a07"/>
-          <circle cx="201" cy="164" r="3" fill="#140a07"/>
-          <circle cx="141.5" cy="161.5" r="2" fill="#ffffff"/>
-          <circle cx="203.5" cy="161.5" r="2" fill="#ffffff"/>
-          <path d="M124,161 Q139,152 154,162" stroke="#22130e" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-          <path d="M186,162 Q201,152 216,161" stroke="#22130e" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+            <!-- OGEN -->
+            <g>
+              <ellipse cx="148" cy="164" rx="13.5" ry="8" fill="#ffffff"/>
+              <ellipse cx="212" cy="164" rx="13.5" ry="8" fill="#ffffff"/>
+              <circle cx="148" cy="164" r="6.2" fill="#3a261d"/>
+              <circle cx="212" cy="164" r="6.2" fill="#3a261d"/>
+              <circle cx="148" cy="164" r="2.8" fill="#0f0a08"/>
+              <circle cx="212" cy="164" r="2.8" fill="#0f0a08"/>
+              <circle cx="150.5" cy="161.5" r="2" fill="#ffffff"/>
+              <circle cx="214.5" cy="161.5" r="2" fill="#ffffff"/>
+              <path d="M133,161 Q148,152 163,162" stroke="#181210" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <path d="M197,162 Q212,152 227,161" stroke="#181210" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            </g>
 
-          <!-- Wenkbrauwen -->
-          <path d="M123,145 Q139,138 155,145" stroke="#22130e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-          <path d="M185,145 Q201,138 217,145" stroke="#22130e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <!-- WENKBRAUWEN & NEUS -->
+            <path d="M132,145 Q148,139 164,145" stroke="#231712" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M196,145 Q212,139 228,145" stroke="#231712" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M180,165 L176,189 Q180,193 185,189" stroke="#000000" stroke-opacity="0.22" stroke-width="2" fill="none" stroke-linecap="round"/>
 
-          <!-- Neus & Blush -->
-          <path d="M170,166 L166,189 Q170,193 175,189" stroke="#b57456" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-          <ellipse cx="128" cy="188" rx="13" ry="6.5" fill="#c97b6d" opacity="0.24"/>
-          <ellipse cx="212" cy="188" rx="13" ry="6.5" fill="#c97b6d" opacity="0.24"/>
+            <!-- LIPPEN -->
+            <path id="lumiMouth" d="M161,212 Q180,223 199,212 Q180,217 161,212 Z" fill="#b46964" stroke="#8f4b47" stroke-width="1.5"/>
 
-          <!-- Mond -->
-          <path id="lumiMouth" d="M151,211 Q170,223 189,211 Q170,217 151,211 Z" fill="#b86b64" stroke="#9e534d" stroke-width="1.8"/>
+            <!-- VOORHAAR -->
+            <g id="hairFrontGroup">
+              <path id="frontStraight" d="M110,158 C112,96 168,84 184,108 C198,84 248,96 250,158 L248,255 L234,255 L236,148 C222,116 196,112 182,124 C164,112 136,116 124,148 L126,255 L112,255 Z" fill="#231712"/>
+              <path id="frontWavy" style="display:none;" d="M110,158 C112,96 168,84 184,108 C198,84 248,96 250,158 C258,195 236,225 246,260 L230,260 C222,225 240,190 234,148 C222,116 196,112 182,124 C164,112 136,116 124,148 C118,190 136,225 128,260 L112,260 C122,225 102,195 110,158 Z" fill="#231712"/>
+              <g id="frontCurls" style="display:none;" fill="#231712">
+                <circle cx="132" cy="112" r="24"/><circle cx="162" cy="102" r="24"/>
+                <circle cx="198" cy="102" r="24"/><circle cx="228" cy="112" r="24"/>
+                <circle cx="114" cy="136" r="22"/><circle cx="246" cy="136" r="22"/>
+              </g>
+            </g>
 
-          <!-- Voorhaar -->
-          <path id="svgFrontHair" d="M102,156 C106,96 162,82 176,110 C190,82 234,98 238,156 C228,120 194,114 174,126 C152,114 114,120 102,156 Z" fill="url(#hairSilk)"/>
-        </svg>
-      </div>
+            <!-- HOOFDDOEK LAAG -->
+            <g id="hijabLayer" style="display:none;" filter="url(#softDrop)">
+              <path d="M98,158 C98,74 262,74 262,158 C262,255 244,342 180,342 C116,342 98,255 98,158 Z" fill="#d8cfc6"/>
+              <path d="M116,156 C116,98 244,98 244,156 C244,222 216,258 180,258 C144,258 116,222 116,156 Z" fill="url(#skinLight)"/>
+              <ellipse cx="136" cy="188" rx="14" ry="7" fill="#c06c64" opacity="0.18"/>
+              <ellipse cx="224" cy="188" rx="14" ry="7" fill="#c06c64" opacity="0.18"/>
+              <ellipse cx="148" cy="164" rx="13.5" ry="8" fill="#ffffff"/>
+              <ellipse cx="212" cy="164" rx="13.5" ry="8" fill="#ffffff"/>
+              <circle cx="148" cy="164" r="6.2" fill="#3a261d"/>
+              <circle cx="212" cy="164" r="6.2" fill="#3a261d"/>
+              <circle cx="148" cy="164" r="2.8" fill="#0f0a08"/>
+              <circle cx="212" cy="164" r="2.8" fill="#0f0a08"/>
+              <circle cx="150.5" cy="161.5" r="2" fill="#ffffff"/>
+              <circle cx="214.5" cy="161.5" r="2" fill="#ffffff"/>
+              <path d="M133,161 Q148,152 163,162" stroke="#181210" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <path d="M197,162 Q212,152 227,161" stroke="#181210" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <path d="M132,145 Q148,139 164,145" stroke="#231712" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M196,145 Q212,139 228,145" stroke="#231712" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M180,165 L176,189 Q180,193 185,189" stroke="#000000" stroke-opacity="0.22" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path id="lumiMouthHijab" d="M161,212 Q180,223 199,212 Q180,217 161,212 Z" fill="#b46964" stroke="#8f4b47" stroke-width="1.5"/>
+              <path d="M104,225 Q180,285 256,225" stroke="#bfb4a9" stroke-width="2.5" fill="none"/>
+            </g>
 
-      <div class="voice-dock">
-        <span class="voice-status" id="voiceStatus">
-          <span class="dot"></span> Lumi luistert mee
-        </span>
-        <div class="equalizer" id="equalizer">
-          <span></span><span></span><span></span><span></span><span></span>
+            <!-- ACCESSOIRES -->
+            <g id="accGlasses" style="display:none;">
+              <rect x="126" y="151" width="44" height="26" rx="4" fill="rgba(255,255,255,0.12)" stroke="#111111" stroke-width="2.6"/>
+              <rect x="190" y="151" width="44" height="26" rx="4" fill="rgba(255,255,255,0.12)" stroke="#111111" stroke-width="2.6"/>
+              <line x1="170" y1="162" x2="190" y2="162" stroke="#111111" stroke-width="2.6"/>
+              <line x1="114" y1="160" x2="126" y2="160" stroke="#111111" stroke-width="2.4"/>
+              <line x1="234" y1="160" x2="246" y2="160" stroke="#111111" stroke-width="2.4"/>
+            </g>
+
+            <g id="accCap" style="display:none;" filter="url(#softDrop)">
+              <path d="M108,128 C108,68 252,68 252,128 Z" fill="#181818"/>
+              <path d="M180,72 L180,124" stroke="#2f2f2f" stroke-width="1.5"/>
+              <path d="M106,126 Q180,108 254,126 Q244,142 180,136 Q116,142 106,126 Z" fill="#111111"/>
+              <path d="M116,129 Q180,115 244,129" stroke="#3a3a3a" stroke-width="1.2" fill="none"/>
+            </g>
+
+            <g id="accHeadphones" style="display:none;" filter="url(#softDrop)">
+              <path d="M100,165 C94,72 266,72 260,165" stroke="#181818" stroke-width="9" fill="none" stroke-linecap="round"/>
+              <rect x="90" y="144" width="18" height="48" rx="8" fill="#111111" stroke="#444" stroke-width="1.5"/>
+              <rect x="252" y="144" width="18" height="48" rx="8" fill="#111111" stroke="#444" stroke-width="1.5"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="voice-bar-overlay">
+          <span class="voice-caption" id="voiceCaption">
+            <span class="live-indicator"></span> Lumi luistert
+          </span>
+          <div class="eq-bars" id="eqBars">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="lumi-controls">
-      <div class="control-label">
-        <span>Uitstraling kiezen</span>
-        <span>Inclusief ontwerp</span>
-      </div>
-      <div class="look-tabs">
-        <button class="look-tab active" onclick="switchLook('editorial', this)">Editorial</button>
-        <button class="look-tab" onclick="switchLook('hijab', this)">Hoofddoek</button>
-        <button class="look-tab" onclick="document.getElementById('avatarFile').click()">Eigen foto</button>
-      </div>
-      <input type="file" id="avatarFile" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
-
-      <div class="audio-settings">
-        <span>Vrouwelijke stem (voorlezen)</span>
-        <input type="checkbox" id="speechEnabled" checked style="width:16px; height:16px; accent-color:var(--espresso); cursor:pointer;">
-      </div>
-    </div>
-  </aside>
-
-  <!-- RECHTERKOLOM: BENTO HUB & GESPREK -->
-  <main class="main-workspace">
-    <header class="workspace-header">
-      <div class="header-title">
-        <h1>Jouw veilige plek voor beauty & elke levensvraag</h1>
-        <p>Feitelijk advies voor jongvolwassen vrouwen (18+) — zonder oordeel of verkooppraatjes</p>
-      </div>
-      <div class="header-actions">
-        <span class="route-badge" id="routeBadge">● Groen: Feitelijk advies</span>
-        <button class="quick-exit" onclick="quickExit()" title="Verlaat deze pagina direct">Snel sluiten ×</button>
-      </div>
-    </header>
-
-    <!-- DE 4 VAKJES IN DE APP -->
-    <section class="bento-grid" aria-label="Onderwerpen">
-      <button class="bento-tile" onclick="selectCategory('hair', this)">
-        <div>
-          <div class="tile-tag">01 • Haarwetenschap</div>
-          <div class="tile-title">Haarcare tips</div>
+      <!-- CUSTOMIZER BEDIENING -->
+      <div class="customizer-pane">
+        <div class="custom-group">
+          <div class="custom-label"><span>01 / Huidskleur</span></div>
+          <div class="swatch-row">
+            <button class="swatch active" style="background:#f4ccb4;" onclick="setSkin('#f6d2bc','#e3ad8d','#c48766', this)" aria-label="Huidskleur 1"></button>
+            <button class="swatch" style="background:#e5b293;" onclick="setSkin('#ecc0a4','#d49b79','#b37856', this)" aria-label="Huidskleur 2"></button>
+            <button class="swatch" style="background:#cf936e;" onclick="setSkin('#d9a07c','#be805b','#9c603d', this)" aria-label="Huidskleur 3"></button>
+            <button class="swatch" style="background:#ad714d;" onclick="setSkin('#ba7e59','#9d613e','#7a4426', this)" aria-label="Huidskleur 4"></button>
+            <button class="swatch" style="background:#855134;" onclick="setSkin('#945c3d','#784428','#592e17', this)" aria-label="Huidskleur 5"></button>
+            <button class="swatch" style="background:#593420;" onclick="setSkin('#693f28','#4e2b18','#361b0d', this)" aria-label="Huidskleur 6"></button>
+          </div>
         </div>
-        <div class="tile-sub">Droog haar, krullen & herstel</div>
-      </button>
 
-      <button class="bento-tile" onclick="selectCategory('makeup', this)">
-        <div>
-          <div class="tile-tag">02 • Huidvriendelijk</div>
-          <div class="tile-title">Makeup tips</div>
+        <div class="custom-group">
+          <div class="custom-label"><span>02 / Haarkleur</span></div>
+          <div class="swatch-row">
+            <button class="swatch active" style="background:#1a1310;" onclick="setHairColor('#1a1310', this)" aria-label="Haarkleur 1"></button>
+            <button class="swatch" style="background:#3b2316;" onclick="setHairColor('#3b2316', this)" aria-label="Haarkleur 2"></button>
+            <button class="swatch" style="background:#6e3b23;" onclick="setHairColor('#6e3b23', this)" aria-label="Haarkleur 3"></button>
+            <button class="swatch" style="background:#9c4a27;" onclick="setHairColor('#9c4a27', this)" aria-label="Haarkleur 4"></button>
+            <button class="swatch" style="background:#c99e67;" onclick="setHairColor('#c99e67', this)" aria-label="Haarkleur 5"></button>
+          </div>
         </div>
-        <div class="tile-sub">Ondertoon, basis & niet-comedogeen</div>
-      </button>
 
-      <button class="bento-tile" onclick="selectCategory('skincare', this)">
-        <div>
-          <div class="tile-tag">03 • Dermatologie</div>
-          <div class="tile-title">Skincare tips</div>
+        <div class="custom-group">
+          <div class="custom-label"><span>03 / Haartype</span></div>
+          <div class="option-strip">
+            <button class="zara-opt active" onclick="setHairType('straight', this)">Stijl</button>
+            <button class="zara-opt" onclick="setHairType('wavy', this)">Slag</button>
+            <button class="zara-opt" onclick="setHairType('curls', this)">Krullen</button>
+          </div>
         </div>
-        <div class="tile-sub">Puistjes, ingrediënten & barrière</div>
-      </button>
 
-      <button class="bento-tile" onclick="selectCategory('other', this)">
-        <div>
-          <div class="tile-tag">04 • Veilige Ruimte</div>
-          <div class="tile-title">Overig & Hulp</div>
+        <div class="custom-group">
+          <div class="custom-label"><span>04 / Hoofddoek</span></div>
+          <div class="option-strip two">
+            <button class="zara-opt active" onclick="setHijab(false, this)">Zonder</button>
+            <button class="zara-opt" onclick="setHijab(true, this)">Met hoofddoek</button>
+          </div>
         </div>
-        <div class="tile-sub">Grenzen, veiligheid & thuis</div>
-      </button>
-    </section>
 
-    <div class="chat-feed" id="chatFeed"></div>
+        <div class="custom-group">
+          <div class="custom-label"><span>05 / Accessoires</span></div>
+          <div class="option-strip four">
+            <button class="zara-opt active" onclick="setAccessory('none', this)">Geen</button>
+            <button class="zara-opt" onclick="setAccessory('cap', this)">Pet</button>
+            <button class="zara-opt" onclick="setAccessory('glasses', this)">Bril</button>
+            <button class="zara-opt" onclick="setAccessory('headphones', this)">Audio</button>
+          </div>
+        </div>
 
-    <form class="composer" onsubmit="onFormSubmit(event)">
-      <input type="text" id="messageInput" placeholder="Kies een vakje hierboven of typ je vraag aan Lumi..." autocomplete="off" />
-      <button type="button" class="mic-trigger" id="micButton" onclick="startDictation()" title="Spreek je vraag in">🎙️</button>
-      <button type="submit" class="submit-trigger">Verstuur</button>
-    </form>
-  </main>
-</div>
+        <div class="voice-row">
+          <span>Vrouwelijke stem (voorlezen)</span>
+          <input type="checkbox" id="voiceSwitch" checked style="width:15px; height:15px; accent-color:#111; cursor:pointer;">
+        </div>
+      </div>
+    </aside>
+
+    <!-- RECHTERKOLOM: ZARA COLLECTIE VAKJES & CHAT -->
+    <main class="content-pane">
+      <div class="editorial-banner">
+        <h1>Digital Companion voor Vrouwen (18+)</h1>
+        <p>Uitgebreide routines, budget &amp; luxe merkadvies en een veilige ruimte voor elke vraag</p>
+      </div>
+
+      <!-- DE 4 VAKJES -->
+      <section class="category-grid">
+        <button class="cat-box" onclick="openTopic('hair', this)">
+          <div>
+            <div class="cat-num">01</div>
+            <div class="cat-name">Haarcare tips</div>
+          </div>
+          <div class="cat-desc">Routines, merken &amp; herstel</div>
+        </button>
+
+        <button class="cat-box" onclick="openTopic('makeup', this)">
+          <div>
+            <div class="cat-num">02</div>
+            <div class="cat-name">Makeup tips</div>
+          </div>
+          <div class="cat-desc">Basis, huidtype &amp; merken</div>
+        </button>
+
+        <button class="cat-box" onclick="openTopic('skincare', this)">
+          <div>
+            <div class="cat-num">03</div>
+            <div class="cat-name">Skincare tips</div>
+          </div>
+          <div class="cat-desc">Puistjes, ingrediënten &amp; merken</div>
+        </button>
+
+        <button class="cat-box" onclick="openTopic('other', this)">
+          <div>
+            <div class="cat-num">04</div>
+            <div class="cat-name">Overig</div>
+          </div>
+          <div class="cat-desc">Grenzen, veiligheid &amp; thuis</div>
+        </button>
+      </section>
+
+      <div class="dialogue-stream" id="dialogueStream"></div>
+
+      <form class="input-dock" onsubmit="onFormSubmit(event)">
+        <input type="text" id="textInput" placeholder="Vraag bijvoorbeeld: Welke routine en merken raad je aan voor mijn haar?" autocomplete="off" />
+        <button type="button" class="mic-btn" id="micBtn" onclick="startSpeech()" title="Spreek je vraag in">🎙️</button>
+        <button type="submit" class="send-btn">Stuur</button>
+      </form>
+    </main>
+  </div>
 
 <script>
-  const chatFeed = document.getElementById('chatFeed');
+  const stream = document.getElementById('dialogueStream');
   const portraitMotion = document.getElementById('portraitMotion');
-  const equalizer = document.getElementById('equalizer');
-  const voiceStatus = document.getElementById('voiceStatus');
-  const routeBadge = document.getElementById('routeBadge');
+  const eqBars = document.getElementById('eqBars');
+  const voiceCaption = document.getElementById('voiceCaption');
+  const statusStrip = document.getElementById('statusStrip');
 
-  let activeFlow = null;
+  let currentFlow = null;
 
-  // Zorg dat stemmen vroeg ingeladen worden
   if ('speechSynthesis' in window) {
     window.speechSynthesis.getVoices();
     window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
   }
 
   window.onload = () => {
-    postLumi(
-      "Welkom bij Lumi. Ik ben jouw digitale gids voor alles waar je als jongvolwassen vrouw mee te maken krijgt. Of je nu zoekt naar eerlijke haarcare, makeup en skincare op basis van feiten, of een veilige plek nodig hebt om te praten over grenzen en je thuissituatie: ik luister zonder oordeel.<br><br>Kies een van de vier vakjes hierboven, of stel direct je vraag.",
-      "Transparantie: AI-companion (18+) • Bronnen: NVDV, Thuisarts.nl & Veilig Thuis",
+    appendLumi(
+      "Welkom bij Lumi. Ik ben jouw digitale gids voor beauty, selfcare en persoonlijke obstakels waar je als jongvolwassen vrouw mee te maken krijgt.<br><br>Ik geef uitgebreide, wetenschappelijk onderbouwde routines en leg bij elk advies zowel een <strong>betaalbare budget-optie (drogist)</strong> als een <strong>luxe / high-end merkoptie</strong> naast elkaar, zodat jij zelf kunt kiezen wat bij je past.<br><br>Kies een van de vier categorieën hierboven of stel direct je vraag.",
+      "AI Digital Human (18+) • Bronnen: NVDV, Thuisarts.nl, AAD & Veilig Thuis",
       "green"
     );
   };
@@ -754,205 +898,242 @@
     window.location.replace("https://www.google.nl");
   }
 
-  function switchLook(style, btn) {
-    document.querySelectorAll('.look-tab').forEach(t => t.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-
-    const svg = document.getElementById('editorialSvg');
-    const img = document.getElementById('uploadedAvatar');
-    const hijab = document.getElementById('svgHijab');
-    const front = document.getElementById('svgFrontHair');
-    const back = document.getElementById('svgBackHair');
-
-    img.style.display = 'none';
-    svg.style.display = 'block';
-
-    if (style === 'hijab') {
-      hijab.style.display = 'block';
-      front.style.display = 'none';
-      back.style.display = 'none';
-    } else {
-      hijab.style.display = 'none';
-      front.style.display = 'block';
-      back.style.display = 'block';
-    }
+  /* CUSTOMIZER FUNCTIES */
+  function setSkin(c1, c2, c3, el) {
+    el.parentElement.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('skinStop1').setAttribute('stop-color', c1);
+    document.getElementById('skinStop2').setAttribute('stop-color', c2);
+    document.getElementById('skinStop3').setAttribute('stop-color', c3);
   }
 
-  function handlePhotoUpload(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const img = document.getElementById('uploadedAvatar');
-      img.src = ev.target.result;
-      img.style.display = 'block';
-      document.getElementById('editorialSvg').style.display = 'none';
-      document.querySelectorAll('.look-tab').forEach(t => t.classList.remove('active'));
-    };
-    reader.readAsDataURL(file);
+  function setHairColor(hex, el) {
+    el.parentElement.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    ['backStraight', 'backWavy', 'backCurls', 'frontStraight', 'frontWavy', 'frontCurls'].forEach(id => {
+      document.getElementById(id).setAttribute('fill', hex);
+    });
   }
 
-  function selectCategory(cat, tileEl) {
-    document.querySelectorAll('.bento-tile').forEach(t => t.classList.remove('selected'));
-    if (tileEl) tileEl.classList.add('selected');
+  function setHairType(type, btn) {
+    btn.parentElement.querySelectorAll('.zara-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
 
-    if (cat === 'hair') {
-      sendUserText("Ik wil graag advies over haarcare.");
-    } else if (cat === 'makeup') {
-      sendUserText("Ik zoek eerlijke makeup tips.");
-    } else if (cat === 'skincare') {
-      sendUserText("Ik wil graag skincare tips.");
-    } else if (cat === 'other') {
-      sendUserText("Ik wil iets bespreken onder Overig & Veilige Ruimte.");
-    }
+    document.getElementById('backStraight').style.display = type === 'straight' ? 'block' : 'none';
+    document.getElementById('frontStraight').style.display = type === 'straight' ? 'block' : 'none';
+    document.getElementById('backWavy').style.display = type === 'wavy' ? 'block' : 'none';
+    document.getElementById('frontWavy').style.display = type === 'wavy' ? 'block' : 'none';
+    document.getElementById('backCurls').style.display = type === 'curls' ? 'block' : 'none';
+    document.getElementById('frontCurls').style.display = type === 'curls' ? 'block' : 'none';
+  }
+
+  function setHijab(hasHijab, btn) {
+    btn.parentElement.querySelectorAll('.zara-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.getElementById('hijabLayer').style.display = hasHijab ? 'block' : 'none';
+    document.getElementById('hairBackGroup').style.display = hasHijab ? 'none' : 'block';
+    document.getElementById('hairFrontGroup').style.display = hasHijab ? 'none' : 'block';
+  }
+
+  function setAccessory(acc, btn) {
+    btn.parentElement.querySelectorAll('.zara-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.getElementById('accCap').style.display = acc === 'cap' ? 'block' : 'none';
+    document.getElementById('accGlasses').style.display = acc === 'glasses' ? 'block' : 'none';
+    document.getElementById('accHeadphones').style.display = acc === 'headphones' ? 'block' : 'none';
+  }
+
+  /* GESPREKSFLOWS */
+  function openTopic(topic, box) {
+    document.querySelectorAll('.cat-box').forEach(b => b.classList.remove('active'));
+    if (box) box.classList.add('active');
+
+    if (topic === 'hair') sendUser("Ik wil graag uitgebreide haarcare tips en merkadvies.");
+    else if (topic === 'makeup') sendUser("Ik zoek uitgebreide makeup tips en merkadvies.");
+    else if (topic === 'skincare') sendUser("Ik wil graag uitgebreide skincare tips en merkadvies.");
+    else if (topic === 'other') sendUser("Ik wil iets bespreken onder Overig.");
   }
 
   function onFormSubmit(e) {
     e.preventDefault();
-    const input = document.getElementById('messageInput');
+    const input = document.getElementById('textInput');
     const val = input.value.trim();
     if (!val) return;
     input.value = '';
-    sendUserText(val);
+    sendUser(val);
   }
 
-  function sendUserText(text) {
-    postUser(text);
-    voiceStatus.innerHTML = `<span class="dot" style="background:#b87a6e;"></span> Lumi denkt mee...`;
-    setTimeout(() => generateAnswer(text), 550);
+  function sendUser(text) {
+    appendUser(text);
+    voiceCaption.innerHTML = `<span class="live-indicator"></span> Lumi stelt advies op...`;
+    setTimeout(() => computeReply(text), 500);
   }
 
-  function generateAnswer(text) {
+  function buildBrandComparison(budgetTitle, budgetItems, luxeTitle, luxeItems) {
+    return `
+      <div class="brand-tiers">
+        <div class="tier-card">
+          <div class="tier-tag">Optie 01 • Budget (Drogist)</div>
+          <div class="tier-title">${budgetTitle}</div>
+          <ul class="tier-list">
+            ${budgetItems.map(i => `<li>${i}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="tier-card luxe">
+          <div class="tier-tag">Optie 02 • High-End / Luxe</div>
+          <div class="tier-title">${luxeTitle}</div>
+          <ul class="tier-list">
+            ${luxeItems.map(i => `<li>${i}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+  }
+
+  function computeReply(text) {
     const lower = text.toLowerCase();
 
-    // DIRECTE RODE ROUTE BIJ HUISELIJK GEWELD / ONVEILIGHEID / ZELFBESCHADIGING
+    // RODE ROUTE BIJ HUISELIJK GEWELD / ONVEILIGHEID
     if (
       lower.includes('huiselijk geweld') ||
+      lower.includes('geweld') ||
       lower.includes('geslagen') ||
       lower.includes('mishandel') ||
       lower.includes('onveilig thuis') ||
-      lower.includes('bang voor mijn partner') ||
-      lower.includes('misbruik')
+      lower.includes('bang voor mijn partner')
     ) {
-      activeFlow = null;
-      postLumi(
-        "Wat ontzettend dapper dat je dit deelt. Niemand verdient het om zich thuis onveilig te voelen of pijn gedaan te worden, en het is nooit jouw schuld.<br><br>" +
-        "Omdat ik een AI ben, kan ik je niet fysiek beschermen, maar er zijn direct mensen beschikbaar die gratis en anoniem met je meedenken:<br><br>" +
-        "• <strong>Veilig Thuis (24/7 gratis & anoniem):</strong> Bel <strong>0800-2000</strong> of chat via <em>veiligthuis.nl</em>.<br>" +
-        "• <strong>Direct gevaar:</strong> Bel altijd meteen <strong>112</strong>.<br><br>" +
-        "<em>Tip: Rechtsboven in beeld staat de knop 'Snel sluiten' als je dit scherm direct wilt verbergen.</em>",
+      currentFlow = null;
+      appendLumi(
+        "Wat ontzettend dapper dat je dit uitspreekt. Niemand hoort zich thuis onveilig te voelen of pijn gedaan te worden, en het is nooit jouw schuld.<br><br>" +
+        "Omdat ik een AI ben kan ik je niet fysiek beschermen, maar er zijn direct echte mensen beschikbaar die gratis, anoniem en zonder oordeel met je meedenken:<br><br>" +
+        "<ul class='step-list'>" +
+        "<li><strong>Veilig Thuis (24/7 gratis &amp; anoniem):</strong> Bel direct <strong>0800-2000</strong> of chat via <em>veiligthuis.nl</em> als praten lastig is.</li>" +
+        "<li><strong>Bij direct fysiek gevaar:</strong> Bel altijd meteen <strong>112</strong>.</li>" +
+        "<li><strong>Tip voor je eigen veiligheid:</strong> Gebruik rechtsboven de knop <em>'Snel sluiten'</em> om deze pagina direct te verbergen.</li>" +
+        "</ul>",
         "Rode route • Directe hulpverlening • Veilig Thuis Nederland",
         "red"
       );
       return;
     }
 
-    // RODE ROUTE SKINCARE HACKS
+    // RODE ROUTE DIY MYTHES
     if (lower.includes('citroen') || lower.includes('tandpasta') || lower.includes('bleek')) {
-      activeFlow = null;
-      postLumi(
-        "Even opletten: citroensap en tandpasta op je gezicht is een bekende internetmythe die je huidbarrière aantast. De extreme zuurgraad veroorzaakt irritatie en pigmentvlekken.<br><br>Wil je weten welke bewezen ingrediënten wél rust geven aan je huid?",
+      currentFlow = null;
+      appendLumi(
+        "<strong>Even stoppen: doe dit alsjeblieft niet op je gezicht.</strong><br><br>" +
+        "Citroensap heeft een extreem lage pH-waarde (rond 2) en tandpasta bevat agressieve reinigers zoals menthol en SLS. Samen beschadigen ze je natuurlijke huidbarrière, wat zorgt voor chemische irritatie, donkere pigmentvlekken en juist méér ontstekingen.<br><br>" +
+        "Wil je dat ik een veilige routine voor je opstel met een budget- en een luxe merkoptie?",
         "Rode route • Nederlandse Vereniging voor Dermatologie (NVDV)",
         "red"
       );
-      postFollowups([
-        "Ja, welke skincare ingrediënten werken wél?",
+      appendChoices([
+        "Ja, geef een complete skincare routine bij puistjes (budget & luxe)",
         "Hoe herstel ik een geïrriteerde huidbarrière?"
       ]);
       return;
     }
 
-    // 1. HAARCARE FLOW
-    if (lower.includes('haar') || lower.includes('pluis') || activeFlow === 'hair') {
-      if (activeFlow !== 'hair') {
-        activeFlow = 'hair';
-        postLumi(
-          "Laten we kijken wat jouw haar echt nodig heeft, zonder dure onzinproducten. Om gericht advies te geven stel ik je eerst één korte vraag:<br><br>Waar herken je jouw haar het meest in?",
-          "Haarwetenschap & Trichologie",
+    // 01 HAARCARE (MET DOORVRAGEN EN UITGEBREIDE BUDGET VS LUXE MERKOPTIES)
+    if (lower.includes('haar') || lower.includes('pluis') || currentFlow === 'hair') {
+      if (currentFlow !== 'hair' && !lower.includes('hitte') && !lower.includes('krul') && !lower.includes('punt')) {
+        currentFlow = 'hair';
+        appendLumi(
+          "Ik stel graag een complete haarroutine voor je samen — inclusief zowel een <strong>betaalbare drogist-optie</strong> als een <strong>luxe salon-optie</strong>.<br><br>Omdat elk haartype andere bouwstoffen nodig heeft, stel ik je eerst één gerichte vraag: <strong>welke omschrijving past het beste bij jouw haar?</strong>",
+          "Intake • Haarwetenschap & Trichologie",
           "green"
         );
-        postFollowups([
-          "Droog en beschadigd door föhn, stijltang of verven",
+        appendChoices([
+          "Droog en beschadigd door hitte (föhn/stijltang) of verven",
           "Krullend of golvend haar dat snel pluist",
-          "Alleen droge puntjes, terwijl mijn hoofdhuid snel vet wordt"
+          "Droge puntjes, terwijl mijn hoofdhuid snel vet wordt"
         ]);
       } else {
-        activeFlow = null;
-        let advice = "Was alleen je hoofdhuid met een milde shampoo en verzegel je natte puntjes met een paar druppels argan- of jojoba-olie om vocht vast te houden.";
-        if (lower.includes('föhn') || lower.includes('stijltang') || lower.includes('verf')) {
-          advice = "Door hitte of blonderen staan je haarschubben open. Gebruik altijd een hittebeschermer met polymeren en kies wekelijks voor een masker met gehydrolyseerde proteïne.";
-        } else if (lower.includes('krul') || lower.includes('pluis')) {
-          advice = "Bij krullen bereikt natuurlijk talg de puntjes minder goed. Gebruik een sulfaatvrije reiniger en breng een leave-in conditioner met sheaboter of glycerine aan op kletsnat haar.";
-        }
-        postLumi(
-          `Helder. Op basis van jouw haartype is dit de meest effectieve aanpak:<br><br><strong>Wat werkt:</strong> ${advice}<br><br><strong>Feitencheck:</strong> Dure haargummies hebben geen wetenschappelijk effect tenzij een arts een vitaminetekort vaststelt.`,
-          "Bron: American Academy of Dermatology (AAD)",
-          "green"
-        );
-      }
-      return;
-    }
-
-    // 2. MAKEUP FLOW
-    if (lower.includes('makeup') || lower.includes('make-up') || lower.includes('foundation') || activeFlow === 'makeup') {
-      if (activeFlow !== 'makeup') {
-        activeFlow = 'makeup';
-        postLumi(
-          "Goede makeup begint bij wat past bij jouw huid, niet bij een filter. Waar kan ik je het beste mee helpen?",
-          "Cosmetische chemie & Huidvriendelijke makeup",
-          "green"
-        );
-        postFollowups([
-          "Foundation die niet in mijn poriën of droge lijntjes trekt",
-          "Makeup kiezen bij een onzuivere huid zonder nieuwe puistjes",
-          "Mijn juiste ondertoon bepalen (koel, warm of neutraal)"
-        ]);
-      } else {
-        activeFlow = null;
-        let tip = "Kijk bij daglicht naar de aderen aan de binnenkant van je pols: blauw of paars wijst op een koele ondertoon, groen op een warme ondertoon, en een mix op neutraal.";
-        if (lower.includes('poriën') || lower.includes('droge')) {
-          tip = "Kies voor een hydraterende huidtint op water- of squalane-basis en vermijd zware matte poeders op droge zones. Een goede moisturizer tien minuten vooraf doet meer dan een dure primer.";
-        } else if (lower.includes('onzuiver') || lower.includes('puistjes')) {
-          tip = "Let op de term niet-comedogeen en vermijd zware geurstoffen en kokosolie in basisproducten. Reinig je kwasten wekelijks en verwijder makeup altijd in twee milde stappen.";
-        }
-        postLumi(
-          `Duidelijk! Hier is mijn eerlijke advies:<br><br>${tip}<br><br><strong>Feitencheck:</strong> Een hoge prijs betekent in cosmetica niet automatisch betere ingrediënten; vaak betaal je vooral voor de verpakking en campagne.`,
-          "Bron: Cosmetische Dermatologie & Richtlijnen Huidverzorging",
-          "green"
-        );
-      }
-      return;
-    }
-
-    // 3. SKINCARE FLOW
-    if (lower.includes('skincare') || lower.includes('puist') || lower.includes('acne') || lower.includes('huid') || activeFlow === 'skincare') {
-      if (activeFlow !== 'skincare') {
-        activeFlow = 'skincare';
-        postLumi(
-          "Meer producten smeren zorgt bij puistjes vaak juist voor meer irritatie. Om je een veilige, feitelijke routine te geven: hoe ziet jouw huidbeeld eruit?",
-          "Dermatologische triage",
-          "green"
-        );
-        postFollowups([
-          "Mee-eters en een glimmende T-zone",
-          "Rode puistjes op een gevoelige of trekkerige huid",
-          "Diepe, pijnlijke onderhuidse ontstekingen"
-        ]);
-      } else {
-        activeFlow = null;
-        if (lower.includes('diepe') || lower.includes('pijnlijk')) {
-          postLumi(
-            "<strong>Oranje route — Mijn eerlijke grens:</strong><br><br>Bij diepe, pijnlijke onderhuidse ontstekingen schiet drogisterij-skincare tekort en loop je risico op blijvende littekens. Ik adviseer je om een afspraak te maken bij je <strong>huisarts of een erkende huidtherapeut</strong> voor gerichte behandeling.",
-            "Oranje route • Bron: Thuisarts.nl (Acne)",
-            "orange"
+        currentFlow = null;
+        if (lower.includes('krul') || lower.includes('pluis')) {
+          const cards = buildBrandComparison(
+            "Drogist & Krullen-vriendelijk",
+            [
+              "<strong>Reinigen:</strong> Garnier Fructis Hair Food Aloe Vera Shampoo (sulfaatvrij, reinigt mild).",
+              "<strong>Voeden:</strong> Garnier Hair Food Banana 3-in-1 Masker (als masker én leave-in te gebruiken).",
+              "<strong>Definitie & Pluiscontrole:</strong> Andrélon Krul Control Crème of SheaMoisture Curl Enhancing Smoothie."
+            ],
+            "Salon & High-End",
+            [
+              "<strong>Reinigen:</strong> Kérastase Curl Manifesto Bain Hydratation Douceur (met manuka-honing en ceramiden).",
+              "<strong>Voeden:</strong> Olaplex No. 8 Bond Intense Moisture Mask (herstelt zwavelbruggen in krullen).",
+              "<strong>Definitie & Pluiscontrole:</strong> Moroccanoil Curl Defining Cream of Ouai Curl Crème."
+            ]
+          );
+          appendLumi(
+            "<strong>Complete routine voor krullend &amp; pluizig haar:</strong><br><br>" +
+            "Bij krullen loopt natuurlijk hoofdhuidvet (talg) door de spiraalvorm veel moeilijker naar de puntjes. Daardoor verliest je haar sneller vocht en gaan haarschubben openstaan (pluis).<br>" +
+            "<ol class='step-list'>" +
+            "<li><strong>Stap 1 — Mild wassen:</strong> Was maximaal 1 tot 2 keer per week met een sulfaatvrije shampoo, alleen op de hoofdhuid.</li>" +
+            "<li><strong>Stap 2 — Ontwarren met slip:</strong> Kam je haar uitsluitend wanneer er veel conditioner in zit, vanaf de puntjes naar boven.</li>" +
+            "<li><strong>Stap 3 — Vocht insluiten:</strong> Kneed een leave-in crème in kletsnat haar en gebruik een microvezelhanddoek of katoenen T-shirt om te drogen.</li>" +
+            "</ol>" +
+            cards +
+            "<strong>Eerlijke feitencheck:</strong> Dure 'haargroei-gummies' werken alleen als een arts een aangetoond vitaminetekort vaststelt; je haarschacht zelf is dood materiaal en moet van buitenaf worden beschermd.",
+            "Bron: American Academy of Dermatology (AAD) & Trichologie",
+            "green"
+          );
+        } else if (lower.includes('punt') || lower.includes('vet')) {
+          const cards = buildBrandComparison(
+            "Drogist & Lichtgewicht",
+            [
+              "<strong>Hoofdhuid reinigen:</strong> L'Oréal Elvive Hydra Hyaluronic Shampoo (reinigt fris zonder te verzwaren).",
+              "<strong>Lengtes hydrateren:</strong> Garnier Loving Blends Rijstwater & Zetmeel Conditioner (alleen vanaf oorhoogte).",
+              "<strong>Puntjes verzegelen:</strong> Kruidvat Argan Olie Haarserum of L'Oréal Elvive Extraordinary Oil (2 druppels)."
+            ],
+            "Salon & High-End",
+            [
+              "<strong>Hoofdhuid reinigen:</strong> Kérastase Spécifique Bain Divalent (reguleert talg bij de aanzet, verzorgt punten).",
+              "<strong>Lengtes hydrateren:</strong> Ouai Fine/Medium Hair Conditioner (gewichtloze hydratatie).",
+              "<strong>Puntjes verzegelen:</strong> Olaplex No. 7 Bonding Oil of Kérastase Elixir Ultime Olie."
+            ]
+          );
+          appendLumi(
+            "<strong>Complete routine bij vette aanzet &amp; droge puntjes:</strong><br><br>" +
+            "Dit komt veel voor: je hoofdhuid maakt voldoende talg aan, maar doordat je vaker wast om de aanzet fris te houden, drogen je uiteinden uit.<br>" +
+            "<ol class='step-list'>" +
+            "<li><strong>Stap 1 — Dubbel wassen bij de aanzet:</strong> Masseer shampoo alleen op je hoofdhuid; het schuim dat naar beneden spoelt reinigt je lengtes voldoende.</li>" +
+            "<li><strong>Stap 2 — Conditioner alleen in de punten:</strong> Breng conditioner nooit op je hoofdhuid aan, maar vanaf je oren naar beneden.</li>" +
+            "<li><strong>Stap 3 — Olie als beschermlaag:</strong> Breng na het handdoekdrogen 2 druppels olie aan in de onderste 5 centimeter om wrijving met kleding te verminderen.</li>" +
+            "</ol>" +
+            cards,
+            "Bron: American Academy of Dermatology (AAD)",
+            "green"
           );
         } else {
-          let active = lower.includes('gevoelig') || lower.includes('trekkerig')
-            ? "Azelaïnezuur (10 procent) of Niacinamide (4 tot 5 procent) om roodheid te kalmeren zonder je huidbarrière uit te drogen."
-            : "Salicylzuur (BHA, 2 procent) twee tot drie avonden per week om talg in de poriën op te lossen.";
-          postLumi(
-            `Helder. Houd je routine bewust simpel met deze drie bewezen stappen:<br><br>1. <strong>Reinigen:</strong> Een milde, parfumvrije gelreiniger.<br>2. <strong>Actieve stof:</strong> ${active}<br>3. <strong>Beschermen:</strong> Overdag altijd een lichte SPF 30 of hoger om donkere vlekjes na puistjes te voorkomen.`,
-            "Bron: Thuisarts.nl & NVDV",
+          // Hitte / verven / algemene haarroutine vraag
+          const cards = buildBrandComparison(
+            "Drogist & Betaalbaar",
+            [
+              "<strong>Reinigen & Herstellen:</strong> L'Oréal Elvive Total Repair 5 Shampoo &amp; Conditioner (met ceramiden).",
+              "<strong>Wekelijks proteïnemasker:</strong> Garnier Loving Blends Honing Goud Masker of Syoss Keratin Masker.",
+              "<strong>Hittebescherming:</strong> Got2b Guardian Angel Hittebeschermer (tot 220°C) + Elvive Extraordinary Oil."
+            ],
+            "Salon & High-End",
+            [
+              "<strong>Reinigen & Herstellen:</strong> Kérastase Résistance Bain Force Architecte (versterkt verzwakte haarvezels).",
+              "<strong>Diep herstel (1x p/w):</strong> Olaplex No. 3 Hair Perfector of K18 Leave-In Molecular Repair Mask.",
+              "<strong>Hittebescherming:</strong> Kérastase Nutritive Nectar Thermique + Olaplex No. 7 Bonding Oil."
+            ]
+          );
+          appendLumi(
+            "<strong>Complete herstelroutine voor droog &amp; beschadigd haar:</strong><br><br>" +
+            "Door hitte van een föhn of stijltang en door verven of blonderen gaan je haarschubben openstaan, waardoor vocht direct verdampt en je haar breekbaar wordt.<br>" +
+            "<ol class='step-list'>" +
+            "<li><strong>Stap 1 — Beschermend wassen:</strong> Gebruik lauwwarm water (heet water spoelt natuurlijke lipiden weg) en een herstellende shampoo zonder agressieve reinigers.</li>" +
+            "<li><strong>Stap 2 — Wekelijks masker met proteïne &amp; vocht:</strong> Gebruik 1 keer per week een masker met gehydrolyseerde proteïne of keratine om de gaatjes in je haarschacht op te vullen.</li>" +
+            "<li><strong>Stap 3 — Nooit hitte zonder schildje:</strong> Breng voor het föhnen of stijlen altijd een hittebeschermer met polymeren/siliconen aan; die verdelen de warmte gelijkmatig.</li>" +
+            "</ol>" +
+            cards +
+            "<strong>Eerlijke feitencheck:</strong> Gespleten haarpunten kun je niet definitief 'lijmen'; laat ze elke 10 tot 12 weken bijpunten en voorkom nieuwe breuk met hittebescherming.",
+            "Bron: American Academy of Dermatology (AAD) & Haarwetenschap",
             "green"
           );
         }
@@ -960,15 +1141,175 @@
       return;
     }
 
-    // 4. OVERIG & VEILIGE RUIMTE FLOW
-    if (lower.includes('overig') || lower.includes('veilige ruimte') || activeFlow === 'other') {
-      activeFlow = null;
-      postLumi(
-        "Dit is een veilige, oordeelvrije ruimte voor onderwerpen die verder gaan dan uiterlijk — zoals druk in relaties, grenzen aangeven, mentale overbelasting of een onveilige thuissituatie.<br><br>Waar wil je het over hebben? Je mag het ook in je eigen woorden typen.",
+    // 02 MAKEUP (MET UITGEBREIDE BUDGET VS LUXE MERKOPTIES)
+    if (lower.includes('makeup') || lower.includes('make-up') || lower.includes('foundation') || currentFlow === 'makeup') {
+      if (currentFlow !== 'makeup' && !lower.includes('poriën') && !lower.includes('onzuiver') && !lower.includes('ondertoon')) {
+        currentFlow = 'makeup';
+        appendLumi(
+          "Goede makeup begint bij de juiste formule voor jouw huidtype — niet bij een duur logo. Waar wil je een uitgebreid advies (inclusief budget- en luxe merken) voor?",
+          "Intake • Huidvriendelijke Cosmetica",
+          "green"
+        );
+        appendChoices([
+          "Foundation & basis die niet in poriën of droge lijntjes trekt",
+          "Makeup kiezen bij puistjes / onzuivere huid (niet-comedogeen)",
+          "Mijn juiste ondertoon bepalen (koel, warm of neutraal)"
+        ]);
+      } else {
+        currentFlow = null;
+        if (lower.includes('onzuiver') || lower.includes('puistjes')) {
+          const cards = buildBrandComparison(
+            "Drogist & Huidvriendelijk",
+            [
+              "<strong>Lichte dekking:</strong> L'Oréal Paris True Match Nude Plumping Tinted Serum (verstopt poriën niet).",
+              "<strong>Hogere dekking:</strong> Catrice HD Liquid Coverage Foundation (parfumvrij, niet-comedogeen).",
+              "<strong>Concealer:</strong> NYX Bare With Me Concealer Serum (hydrateert zonder zware oliën)."
+            ],
+            "High-End & Apotheek",
+            [
+              "<strong>Lichte dekking:</strong> BareMinerals Complexion Rescue Tinted Hydrating Gel Cream (olie-vrij, met SPF 30).",
+              "<strong>Hogere dekking:</strong> Clinique Anti-Blemish Solutions Liquid Makeup (speciaal voor acne-gevoelige huid).",
+              "<strong>Concealer:</strong> NARS Radiant Creamy Concealer (niet-comedogeen en parfumvrij)."
+            ]
+          );
+          appendLumi(
+            "<strong>Makeup-routine bij een onzuivere of acne-gevoelige huid:</strong><br><br>" +
+            "Makeup veroorzaakt zelf geen acne, maar zware occlusieve ingrediënten (zoals kokosolie, isopropylmyristaat en sterke geurstoffen) kunnen poriën wél verstoppen.<br>" +
+            "<ol class='step-list'>" +
+            "<li><strong>Stap 1 — Lichte hydraterende basis:</strong> Breng eerst een olievrije moisturizer aan zodat makeup zich niet vasthecht aan droge velletjes rond puistjes.</li>" +
+            "<li><strong>Stap 2 — Dun opbouwen:</strong> Breng foundation alleen aan waar nodig en stip puistjes plaatselijk aan met concealer.</li>" +
+            "<li><strong>Stap 3 — Hygiëne &amp; dubbele reiniging:</strong> Was je spons of kwast wekelijks en verwijder makeup 's avonds in twee stappen (micellair water/reinigingsbalsem + milde gelreiniger).</li>" +
+            "</ol>" +
+            cards,
+            "Bron: Cosmetische Dermatologie & Nederlandse Vereniging voor Dermatologie",
+            "green"
+          );
+        } else {
+          const cards = buildBrandComparison(
+            "Drogist & Glowy",
+            [
+              "<strong>Foundation / Tint:</strong> Catrice True Skin Hydrating Foundation (met hyaluronzuur) of Maybelline Fit Me Dewy + Smooth.",
+              "<strong>Concealer:</strong> Maybelline Instant Anti-Age Eraser of NYX Bare With Me Serum.",
+              "<strong>Fixeren zonder poederig effect:</strong> Essence Fix &amp; Last Make-up Fixing Spray."
+            ],
+            "High-End / Luxe",
+            [
+              "<strong>Foundation / Tint:</strong> NARS Light Reflecting Foundation of Giorgio Armani Luminous Silk Foundation.",
+              "<strong>Concealer:</strong> Dior Forever Skin Correct (trekt nauwelijks in fijne lijntjes).",
+              "<strong>Glow &amp; Finish:</strong> Charlotte Tilbury Hollywood Flawless Filter of Laura Mercier Translucent Loose Powder (alleen T-zone)."
+            ]
+          );
+          appendLumi(
+            "<strong>Makeup-routine voor een egale, natuurlijke huid (zonder cakey effect):</strong><br><br>" +
+            "Wanneer foundation in poriën of droge lijntjes trekt, ligt dat in 80% van de gevallen aan een tekort aan hydratatie vóór het aanbrengen, niet aan de foundation zelf.<br>" +
+            "<ol class='step-list'>" +
+            "<li><strong>Stap 1 — Skin prep (10 minuten wachten):</strong> Breng je dagcrème en SPF aan en wacht 10 minuten tot dit volledig is ingetrokken. Een aparte primer is dan vaak niet eens nodig.</li>" +
+            "<li><strong>Stap 2 — Werk met dunne laagjes:</strong> Gebruik een licht vochtige make-upspons en dep het product in de huid in plaats van te vegen.</li>" +
+            "<li><strong>Stap 3 — Alleen poederen waar je glimt:</strong> Poeder alleen je neusvleugels, kin en midden van je voorhoofd af; laat je jukbeenderen natuurlijk glanzen.</li>" +
+            "</ol>" +
+            "<strong>Ondertoon-check:</strong> Kijk bij daglicht naar je pols: blauw/paarse aderen betekenen een <em>koele</em> ondertoon (roze/neutrale tinten), groene aderen een <em>warme</em> ondertoon (goud/gele tinten).<br>" +
+            cards,
+            "Bron: Cosmetische Dermatologie & Formuleringswetenschap",
+            "green"
+          );
+        }
+      }
+      return;
+    }
+
+    // 03 SKINCARE (MET UITGEBREIDE BUDGET VS LUXE MERKOPTIES)
+    if (lower.includes('skincare') || lower.includes('puist') || lower.includes('acne') || lower.includes('huid') || currentFlow === 'skincare') {
+      if (currentFlow !== 'skincare' && !lower.includes('mee-eter') && !lower.includes('gevoelig') && !lower.includes('diepe') && !lower.includes('barrière')) {
+        currentFlow = 'skincare';
+        appendLumi(
+          "Meer producten smeren zorgt bij puistjes vaak juist voor meer irritatie. Ik stel graag een wetenschappelijk onderbouwde routine voor je samen met zowel een <strong>budget-optie</strong> als een <strong>luxe / apotheek-optie</strong>.<br><br>Hoe ziet jouw huidbeeld er meestal uit?",
+          "Intake • Dermatologische Triage",
+          "green"
+        );
+        appendChoices([
+          "Mee-eters, verstopte poriën en een glimmende T-zone",
+          "Rode puistjes op een gevoelige, droge of trekkerige huid",
+          "Diepe, pijnlijke onderhuidse ontstekingen"
+        ]);
+      } else {
+        currentFlow = null;
+        if (lower.includes('diepe') || lower.includes('pijnlijk')) {
+          appendLumi(
+            "<strong>Oranje route — Mijn eerlijke grens:</strong><br><br>" +
+            "Bij diepe, pijnlijke onderhuidse ontstekingen (nodulaire of cysteuze acne) schieten cosmetische crèmes uit de winkel tekort en loop je risico op blijvende littekens. Maak hiervoor een afspraak bij je <strong>huisarts of een erkende huidtherapeut</strong>; zij kunnen receptmiddelen (zoals benzoylperoxide, adapaleen of azelaïnezuur 15-20%) voorschrijven die de ontsteking bij de kern aanpakken.<br><br>" +
+            "Gebruik tot die tijd alleen een milde, parfumvrije basisroutine om je huid rustig te houden:",
+            "Oranje route • Richtlijn Acne • Thuisarts.nl & NVDV",
+            "orange"
+          );
+          return;
+        }
+
+        if (lower.includes('gevoelig') || lower.includes('barrière')) {
+          const cards = buildBrandComparison(
+            "Budget (Drogist)",
+            [
+              "<strong>Reiniger:</strong> CeraVe Hydrating Cleanser of Simple Refreshing Facial Wash (zeep- en parfumvrij).",
+              "<strong>Actief ingrediënt:</strong> The Ordinary Azelaic Acid Suspension 10% of Niacinamide 10% + Zinc 1% (kalmeert roodheid).",
+              "<strong>Crème &amp; SPF:</strong> CeraVe Moisturising Lotion + Biodermal Zon Fluïde Gezicht SPF 50+."
+            ],
+            "High-End / Apotheek",
+            [
+              "<strong>Reiniger:</strong> La Roche-Posay Toleriane Dermo-Cleanser (extreem mild voor beschadigde huidbarrière).",
+              "<strong>Actief ingrediënt:</strong> Paula's Choice 10% Azelaic Acid Booster (werkt tegen puistjes én rode vlekjes).",
+              "<strong>Crème &amp; SPF:</strong> La Roche-Posay Cicaplast Baume B5+ (nacht) + Anthelios UVMune 400 SPF 50+."
+            ]
+          );
+          appendLumi(
+            "<strong>Complete skincare-routine voor puistjes op een gevoelige/droge huid:</strong><br><br>" +
+            "Wanneer je huid zowel trekkerig als onzuiver is, is je huidbarrière vaak uit balans. Agressieve scrubs of alcoholhoudende toners maken dit erger. Kies voor kalmerende werkstoffen zoals <strong>azelaïnezuur</strong> of <strong>niacinamide</strong>.<br>" +
+            "<ol class='step-list'>" +
+            "<li><strong>Ochtend:</strong> Spoel je gezicht alleen met lauwwarm water (of een milde cleanser), breng een hydraterende crème aan en eindig altijd met <strong>SPF 30 of 50</strong>.</li>" +
+            "<li><strong>Avond:</strong> Reinig mild, breng 3 tot 4 avonden per week azelaïnezuur of niacinamide aan op een droge huid en sluit af met een barrière-herstellende crème met ceramiden.</li>" +
+            "</ol>" +
+            cards,
+            "Bron: Thuisarts.nl & Nederlandse Vereniging voor Dermatologie (NVDV)",
+            "green"
+          );
+        } else {
+          const cards = buildBrandComparison(
+            "Budget (Drogist)",
+            [
+              "<strong>Reiniger:</strong> CeraVe Foaming Cleanser (met ceramiden en niacinamide, droogt niet uit).",
+              "<strong>Exfoliant (2-3x p/w):</strong> The Ordinary Salicylic Acid 2% Solution (maakt poriën van binnenuit schoon).",
+              "<strong>Hydratatie &amp; SPF:</strong> Neutrogena Hydro Boost Water Gel + Garnier Ambre Solaire Super UV Fluid SPF 50+."
+            ],
+            "High-End / Apotheek",
+            [
+              "<strong>Reiniger:</strong> La Roche-Posay Effaclar Zuiverende Schuimende Gel (zeepvrij, pH-neutraal).",
+              "<strong>Exfoliant (2-3x p/w):</strong> Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant (de gouden standaard voor BHA).",
+              "<strong>Hydratatie &amp; SPF:</strong> Clinique Moisture Surge 100H + La Roche-Posay Anthelios Oil Correct SPF 50+."
+            ]
+          );
+          appendLumi(
+            "<strong>Complete skincare-routine bij mee-eters &amp; een vettere T-zone:</strong><br><br>" +
+            "Het best onderzochte ingrediënt tegen mee-eters en verstopte poriën is <strong>Salicylzuur (BHA, 1 tot 2%)</strong>. Omdat salicylzuur vetoplosbaar is, dringt het door tot in de porie om opgehoopt talg op te lossen.<br>" +
+            "<ol class='step-list'>" +
+            "<li><strong>Ochtend:</strong> Reinig mild met gel, gebruik een lichte olievrije moisturizer en bescherm je huid met een niet-comedogene <strong>SPF 30+</strong> (zon maakt rode vlekjes na puistjes donkerder).</li>" +
+            "<li><strong>Avond:</strong> Reinig je gezicht, gebruik 2 tot 3 avonden per week een BHA-exfoliant (niet elke avond om irritatie te voorkomen) en sluit af met een lichte gelcrème.</li>" +
+            "</ol>" +
+            cards,
+            "Bron: Thuisarts.nl & Nederlandse Vereniging voor Dermatologie (NVDV)",
+            "green"
+          );
+        }
+      }
+      return;
+    }
+
+    // 04 OVERIG
+    if (lower.includes('overig') || currentFlow === 'other') {
+      currentFlow = null;
+      appendLumi(
+        "Dit is een veilige, oordeelvrije ruimte voor onderwerpen die verder gaan dan uiterlijk — zoals druk in relaties, grenzen aangeven, mentale overbelasting of een onveilige thuissituatie.<br><br>Waar wil je het over hebben? Je mag het ook direct in je eigen woorden typen.",
         "Veilige Ruimte • GGD, MIND & Veilig Thuis",
         "orange"
       );
-      postFollowups([
+      appendChoices([
         "Ik maak me zorgen over huiselijk geweld of een onveilige thuissituatie",
         "Ik vind het lastig om mijn grenzen aan te geven in een relatie",
         "Ik ervaar veel mentale druk en vergelijk mezelf constant online"
@@ -976,10 +1317,9 @@
       return;
     }
 
-    // OVERIGE SUBTHEMA'S (GRENZEN / MENTALE DRUK)
     if (lower.includes('grenzen') || lower.includes('relatie')) {
-      postLumi(
-        "Jouw grenzen zijn altijd geldig, ook als je ze pas later voelt of als de ander teleurgesteld reageert. Een gezonde relatie geeft ruimte om nee te zeggen zonder angst voor boosheid of controle.<br><br>Merk je dat iemand jouw grenzen structureel negeert of je onder druk zet? Praat erover met iemand die je vertrouwt of chat anoniem met <strong>Sense.info</strong> of <strong>Slachtofferhulp Nederland (0900-0101)</strong>.",
+      appendLumi(
+        "Jouw grenzen zijn altijd geldig, ook als je ze pas later voelt of als de ander teleurgesteld reageert. Een gezonde relatie geeft ruimte om nee te zeggen zonder angst voor boosheid of controle.<br><br>Worden jouw grenzen structureel genegeerd? Praat erover met iemand die je vertrouwt of chat anoniem via <strong>Sense.info</strong> of <strong>Slachtofferhulp Nederland (0900-0101)</strong>.",
         "Oranje route • Bron: Sense.info & Slachtofferhulp Nederland",
         "orange"
       );
@@ -987,157 +1327,168 @@
     }
 
     if (lower.includes('mentale druk') || lower.includes('vergelijk')) {
-      postLumi(
-        "Wat je online ziet is bijna altijd belicht, bewerkt of gefilterd — een echte huid heeft poriën, textuur en schommelingen. Merk je dat sociale media je zelfbeeld of rust aantasten, dan helpt het om accounts te ontvolgen die onzekerheid triggeren.<br><br>Loop je vast met stress of somberheid? Je kunt altijd gratis en anoniem chatten met <strong>MIND Korrelatie (0900-1450)</strong> of terecht bij je huisarts.",
+      appendLumi(
+        "Beelden op sociale media zijn bijna altijd belicht, bewerkt of gefilterd — een echte huid heeft poriën, textuur en schommelingen. Ontvolg accounts die onzekerheid triggeren.<br><br>Loop je vast met stress of somberheid? Je kunt gratis en anoniem terecht bij <strong>MIND Korrelatie (0900-1450)</strong> of je huisarts.",
         "Oranje route • Bron: MIND & Trimbos-instituut",
         "orange"
       );
       return;
     }
 
-    postLumi(
-      "Ik ben er voor je. Kies een van de vakjes hierboven (<strong>Haarcare</strong>, <strong>Makeup</strong>, <strong>Skincare</strong> of <strong>Overig</strong>) of vertel waar je vandaag tegenaan loopt.",
+    // ALGEMENE VRAAG OVER MERKEN OF ROUTINES
+    if (lower.includes('merk') || lower.includes('routine') || lower.includes('budget') || lower.includes('duur')) {
+      appendLumi(
+        "Ik geef je heel graag een uitgebreid routine-advies met zowel een <strong>betaalbare budget-optie</strong> als een <strong>luxe merkoptie</strong>! Waar wil je het precies voor weten?",
+        "Lumi Advies • Budget vs. High-End",
+        "green"
+      );
+      appendChoices([
+        "Uitgebreide haarroutine & merken (budget & luxe)",
+        "Uitgebreide skincare routine bij puistjes & merken (budget & luxe)",
+        "Uitgebreide makeup routine & merken (budget & luxe)"
+      ]);
+      return;
+    }
+
+    appendLumi(
+      "Kies een van de vier categorieën hierboven (<strong>01 Haarcare</strong>, <strong>02 Makeup</strong>, <strong>03 Skincare</strong> of <strong>04 Overig</strong>) of vraag direct naar een routine en merkadvies.",
       "Lumi Companion (18+)",
       "green"
     );
   }
 
-  function postUser(text) {
-    const block = document.createElement('div');
-    block.className = 'msg-block user';
-    block.innerHTML = `<div class="msg-card">${text}</div>`;
-    chatFeed.appendChild(block);
-    chatFeed.scrollTop = chatFeed.scrollHeight;
+  function appendUser(text) {
+    const div = document.createElement('div');
+    div.className = 'entry user';
+    div.innerHTML = `
+      <span class="entry-role">Jij</span>
+      <div class="entry-body">${text}</div>
+    `;
+    stream.appendChild(div);
+    stream.scrollTop = stream.scrollHeight;
   }
 
-  function postLumi(html, source, level) {
-    const block = document.createElement('div');
-    block.className = 'msg-block lumi';
-    block.innerHTML = `
-      <div class="avatar-monogram">L</div>
-      <div class="msg-card">
+  function appendLumi(html, source, level) {
+    const div = document.createElement('div');
+    div.className = 'entry lumi';
+    div.innerHTML = `
+      <span class="entry-role">Lumi</span>
+      <div class="entry-body">
         <div>${html}</div>
-        <div class="source-note">${source}</div>
+        <div class="citation-line">${source}</div>
       </div>
     `;
-    chatFeed.appendChild(block);
-    chatFeed.scrollTop = chatFeed.scrollHeight;
+    stream.appendChild(div);
+    stream.scrollTop = stream.scrollHeight;
 
-    routeBadge.className = 'route-badge';
+    statusStrip.className = 'status-strip';
     if (level === 'orange') {
-      routeBadge.classList.add('orange');
-      routeBadge.textContent = '● Oranje: Doorvragen & steun';
+      statusStrip.classList.add('orange');
+      statusStrip.textContent = 'Oranje • Doorvragen & steun';
     } else if (level === 'red') {
-      routeBadge.classList.add('red');
-      routeBadge.textContent = '● Rood: Directe hulp & veiligheid';
+      statusStrip.classList.add('red');
+      statusStrip.textContent = 'Rood • Directe veiligheid';
     } else {
-      routeBadge.textContent = '● Groen: Feitelijk advies';
+      statusStrip.textContent = 'Groen • Feitelijk advies';
     }
 
-    // Haal alleen de hoofdtekst op voor vloeiende spraak (zonder bronbalk)
-    const spokenOnly = block.querySelector('.msg-card > div').innerText;
-    speakSmoothly(spokenOnly);
+    const spokenOnly = div.querySelector('.entry-body > div').innerText;
+    speakSmooth(spokenOnly);
   }
 
-  function postFollowups(options) {
-    const list = document.createElement('div');
-    list.className = 'followup-list';
+  function appendChoices(options) {
+    const stack = document.createElement('div');
+    stack.className = 'followup-stack';
     options.forEach(opt => {
       const btn = document.createElement('button');
-      btn.className = 'followup-btn';
-      btn.innerHTML = `${opt} <span>→</span>`;
+      btn.className = 'followup-item';
+      btn.innerHTML = `<span>${opt}</span><span>→</span>`;
       btn.onclick = () => {
-        list.remove();
-        sendUserText(opt);
+        stack.remove();
+        sendUser(opt);
       };
-      list.appendChild(btn);
+      stack.appendChild(btn);
     });
-    chatFeed.appendChild(list);
-    chatFeed.scrollTop = chatFeed.scrollHeight;
+    stream.appendChild(stack);
+    stream.scrollTop = stream.scrollHeight;
   }
 
-  // VLOEIENDE, ZIN-VOOR-ZIN VROUWELIJKE SPRAAK ZONDER HAPERINGEN
-  function speakSmoothly(rawText) {
+  function speakSmooth(raw) {
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
 
-    const enabled = document.getElementById('speechEnabled').checked;
-    // Maak tekst schoon van opsommingstekens zodat de stem niet hapert
-    const cleaned = rawText
-      .replace(/[•▪◦]/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-
-    // Knip op in natuurlijke zinnen
+    const enabled = document.getElementById('voiceSwitch').checked;
+    const cleaned = raw.replace(/[•▪◦]/g, '').replace(/\s+/g, ' ').trim();
     const sentences = cleaned.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleaned];
 
     portraitMotion.classList.add('speaking');
-    equalizer.classList.add('active');
-    voiceStatus.innerHTML = `<span class="dot" style="background:#b87a6e;"></span> Lumi spreekt...`;
+    eqBars.classList.add('active');
+    voiceCaption.innerHTML = `<span class="live-indicator"></span> Lumi spreekt`;
 
-    const mouth = document.getElementById('lumiMouth');
+    const m1 = document.getElementById('lumiMouth');
+    const m2 = document.getElementById('lumiMouthHijab');
     const lipTimer = setInterval(() => {
       const open = Math.random() > 0.38;
-      mouth.setAttribute('d', open
-        ? 'M152,210 Q170,229 188,210 Q170,220 152,210 Z'
-        : 'M151,211 Q170,221 189,211 Q170,216 151,211 Z');
+      const d = open
+        ? 'M162,211 Q180,229 198,211 Q180,220 162,211 Z'
+        : 'M161,212 Q180,221 199,212 Q180,216 161,212 Z';
+      m1.setAttribute('d', d);
+      m2.setAttribute('d', d);
     }, 150);
 
-    const stopAll = () => {
+    const stop = () => {
       clearInterval(lipTimer);
-      mouth.setAttribute('d', 'M151,211 Q170,223 189,211 Q170,217 151,211 Z');
+      const rest = 'M161,212 Q180,223 199,212 Q180,217 161,212 Z';
+      m1.setAttribute('d', rest);
+      m2.setAttribute('d', rest);
       portraitMotion.classList.remove('speaking');
-      equalizer.classList.remove('active');
-      voiceStatus.innerHTML = `<span class="dot"></span> Lumi luistert mee`;
+      eqBars.classList.remove('active');
+      voiceCaption.innerHTML = `<span class="live-indicator"></span> Lumi luistert`;
     };
 
     if (!enabled) {
-      setTimeout(stopAll, 2200);
+      setTimeout(stop, 2000);
       return;
     }
 
     const voices = window.speechSynthesis.getVoices();
-    const femaleNlVoice =
+    const nlFemale =
       voices.find(v => v.lang.includes('nl') && (v.name.includes('Fenna') || v.name.includes('Colette'))) ||
       voices.find(v => v.lang.includes('nl') && (v.name.includes('Google') || v.name.includes('Laura') || v.name.includes('Claire'))) ||
       voices.find(v => v.lang.includes('nl'));
 
-    let idx = 0;
-    function speakNext() {
-      if (idx >= sentences.length) {
-        stopAll();
+    let i = 0;
+    function next() {
+      if (i >= sentences.length) {
+        stop();
         return;
       }
-      const part = sentences[idx].trim();
-      idx++;
-      if (!part) {
-        speakNext();
-        return;
-      }
-      const utter = new SpeechSynthesisUtterance(part);
-      if (femaleNlVoice) utter.voice = femaleNlVoice;
-      utter.lang = 'nl-NL';
-      utter.rate = 0.98;
-      utter.pitch = 1.12;
-      utter.onend = speakNext;
-      utter.onerror = stopAll;
-      window.speechSynthesis.speak(utter);
+      const s = sentences[i].trim();
+      i++;
+      if (!s) { next(); return; }
+      const u = new SpeechSynthesisUtterance(s);
+      if (nlFemale) u.voice = nlFemale;
+      u.lang = 'nl-NL';
+      u.rate = 0.98;
+      u.pitch = 1.12;
+      u.onend = next;
+      u.onerror = stop;
+      window.speechSynthesis.speak(u);
     }
-
-    speakNext();
+    next();
   }
 
-  function startDictation() {
+  function startSpeech() {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
       alert("Gebruik Chrome of Edge om je vraag direct in te spreken.");
       return;
     }
-    const btn = document.getElementById('micButton');
+    const btn = document.getElementById('micBtn');
     const rec = new SpeechRec();
     rec.lang = 'nl-NL';
     rec.onstart = () => btn.classList.add('listening');
-    rec.onresult = (e) => sendUserText(e.results[0][0].transcript);
+    rec.onresult = (e) => sendUser(e.results[0][0].transcript);
     rec.onend = () => btn.classList.remove('listening');
     rec.start();
   }
