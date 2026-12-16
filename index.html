@@ -132,7 +132,7 @@
     .editorial-grid {
       flex: 1;
       display: grid;
-      grid-template-columns: 420px 1fr;
+      grid-template-columns: 430px 1fr;
       min-height: calc(100vh - 62px);
     }
 
@@ -152,7 +152,7 @@
 
     .portrait-canvas {
       position: relative;
-      height: 450px;
+      height: 440px;
       background: var(--canvas-bg);
       border-bottom: 1px solid var(--line);
       display: flex;
@@ -175,7 +175,7 @@
       right: 0;
       background: var(--overlay-bg);
       border-top: 1px solid var(--line);
-      padding: 10px 18px;
+      padding: 9px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -184,7 +184,7 @@
     .voice-caption {
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--ink);
       display: flex;
@@ -210,11 +210,11 @@
       width: 2px;
       height: 4px;
       background: var(--accent);
-      transition: height 0.12s;
+      transition: height 0.1s;
     }
 
     .eq-bars.active span {
-      animation: eqMove 0.45s infinite ease-in-out alternate;
+      animation: eqMove 0.42s infinite ease-in-out alternate;
     }
     .eq-bars.active span:nth-child(2) { animation-delay: 0.1s; }
     .eq-bars.active span:nth-child(3) { animation-delay: 0.22s; }
@@ -226,12 +226,57 @@
       100% { height: 14px; }
     }
 
+    /* LIP-SYNC KALIBRATIE BALK */
+    .calibration-strip {
+      background: var(--bg-off);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .calibration-strip label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .calibration-strip input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .mini-test-btn {
+      background: var(--card-bg);
+      color: var(--ink);
+      border: 1px solid var(--accent);
+      padding: 5px 9px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.18s;
+    }
+
+    .mini-test-btn:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
     /* CUSTOMIZER PANEL LINKS */
     .customizer-pane {
-      padding: 16px 20px;
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       background: var(--bg);
       flex: 1;
       overflow-y: auto;
@@ -241,7 +286,7 @@
     .custom-group {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .custom-label {
@@ -250,21 +295,24 @@
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .persona-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+      gap: 5px;
     }
 
     .persona-card {
       background: var(--card-bg);
       border: 1px solid var(--line);
-      padding: 8px 10px;
+      padding: 7px 9px;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       cursor: pointer;
       transition: 0.18s;
       text-align: left;
@@ -282,8 +330,8 @@
     }
 
     .persona-dot {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50% !important;
       border: 1px solid rgba(0,0,0,0.2);
       flex-shrink: 0;
@@ -306,40 +354,33 @@
     }
 
     .persona-sub {
-      font-size: 9.5px;
+      font-size: 9px;
       opacity: 0.78;
-      margin-top: 1px;
     }
 
     /* STEM & OPMAAK-WISSELAAR LINKS ONDERIN */
     .bottom-left-controls {
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 11px;
-    }
-
-    .voice-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--ink);
+      gap: 10px;
     }
 
     .voice-select {
       width: 100%;
       border: 1px solid var(--line);
       background: var(--bg-off);
-      padding: 7px 10px;
+      padding: 8px 10px;
       font-size: 11px;
       color: var(--ink);
       outline: none;
+    }
+
+    .voice-select:focus {
+      border-color: var(--accent);
+      background: var(--card-bg);
     }
 
     .theme-switch-grid {
@@ -353,10 +394,10 @@
       color: var(--ink);
       border: none;
       border-right: 1px solid var(--accent);
-      padding: 10px 8px;
+      padding: 9px 8px;
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
       display: flex;
@@ -704,6 +745,13 @@
         </div>
       </div>
 
+      <!-- MOND-HOOGTE KALIBRATIE + TESTKNOP -->
+      <div class="calibration-strip">
+        <label for="mouthYSlider">Mond-hoogte</label>
+        <input type="range" id="mouthYSlider" min="34" max="56" step="0.2" value="44.8" oninput="updateMouthPos(this.value)" />
+        <button type="button" class="mini-test-btn" onclick="testVoiceAndMouth()">Test stem</button>
+      </div>
+
       <div class="customizer-pane">
         <!-- 01 KIES JOUW LUMI MODEL -->
         <div class="custom-group">
@@ -767,18 +815,23 @@
           </div>
         </div>
 
-        <!-- 02 STEM & OPMAAK-OPTIES LINKS ONDERIN -->
+        <!-- 02 GRATIS ONLINE VROUWENSTEMMEN & OPMAAK-OPTIES LINKS ONDERIN -->
         <div class="bottom-left-controls">
           <div class="custom-group">
-            <div class="voice-row">
-              <span>Enthousiaste vrouwenstem &amp; lip-sync</span>
-              <input type="checkbox" id="voiceSwitch" checked style="width:15px; height:15px; accent-color:var(--accent); cursor:pointer;">
+            <div class="custom-label">
+              <span>02 / Vrouwenstem (Gratis Online TTS)</span>
+              <input type="checkbox" id="voiceSwitch" checked style="width:14px; height:14px; accent-color:var(--accent); cursor:pointer;" title="Stem aan/uit">
             </div>
-            <select id="voiceSelect" class="voice-select" title="Kies Nederlandse vrouwenstem"></select>
+            <select id="cloudVoiceSelect" class="voice-select" title="Kies een Nederlandse vrouwenstem">
+              <option value="Lotte">Lotte — Helder, warm &amp; natuurlijk (NL)</option>
+              <option value="Eva">Eva — Zacht, vriendelijk &amp; rustig (NL)</option>
+              <option value="Annemieke">Annemieke — Vlot &amp; enthousiast (NL)</option>
+              <option value="Verona">Verona — Volwassen &amp; betrokken (NL)</option>
+            </select>
           </div>
 
           <div class="custom-group">
-            <div class="custom-label"><span>02 / Opmaak stijl</span></div>
+            <div class="custom-label"><span>03 / Opmaak stijl</span></div>
             <div class="theme-switch-grid">
               <button type="button" class="theme-btn active" id="btnThemeWhite" onclick="setTheme('white', this)">
                 <span class="swatch-pill" style="background:#ffffff;"></span> Strak Wit
@@ -849,9 +902,12 @@
   const statusStrip = document.getElementById('statusStrip');
   const canvas = document.getElementById('lumiCanvas');
   const ctx = canvas.getContext('2d');
-  const voiceSelect = document.getElementById('voiceSelect');
+  const cloudVoiceSelect = document.getElementById('cloudVoiceSelect');
+  const mouthYSlider = document.getElementById('mouthYSlider');
 
   let currentFlow = null;
+  let currentAudio = null;
+  let speechSessionId = 0;
 
   // OPMAAK WISSELAAR (1: STRAK WIT, 2: ZACHTROZE MET BORDEAUXROOD)
   function setTheme(mode, btn) {
@@ -875,6 +931,12 @@
     'lumi-6.jpg.jpeg'
   ];
 
+  // PER PORTRET OPGESLAGEN MOND-HOOGTE (%)
+  const savedMouthHeights = JSON.parse(localStorage.getItem('lumi_mouth_heights') || '{}');
+  let activePortrait = 'lumi-base.jpg';
+  let mouthRatio = savedMouthHeights[activePortrait] || 0.448;
+  let showGuideUntil = 0;
+
   const portraits = {};
   portraitFiles.forEach(file => {
     const img = new Image();
@@ -882,7 +944,6 @@
     portraits[file] = img;
   });
 
-  let activePortrait = 'lumi-base.jpg';
   let isSpeaking = false;
   let mouthTarget = 0;
   let mouthCurrent = 0;
@@ -892,60 +953,93 @@
     document.querySelectorAll('.persona-card').forEach(c => c.classList.remove('active'));
     btn.classList.add('active');
     activePortrait = fileName;
+    mouthRatio = savedMouthHeights[fileName] || 0.448;
+    mouthYSlider.value = (mouthRatio * 100).toFixed(1);
+    showGuideUntil = performance.now() + 1400;
   }
 
-  // LIVE CANVAS PHOTO ENGINE MET NAUWKEURIGE LIP-SYNC OP DE MOND
+  function updateMouthPos(percentVal) {
+    mouthRatio = parseFloat(percentVal) / 100;
+    savedMouthHeights[activePortrait] = mouthRatio;
+    localStorage.setItem('lumi_mouth_heights', JSON.stringify(savedMouthHeights));
+    showGuideUntil = performance.now() + 1600;
+  }
+
+  function testVoiceAndMouth() {
+    speakOnlineFemale("Hoi! Wat leuk dat je er bent. Vertel maar, waarmee kan ik je vandaag helpen?", "green");
+  }
+
+  // LIVE CANVAS ENGINE MET LIP-SYNC OP DE MOND & RICHTKRUIS BIJ UITLIJNEN
   function drawLoop(now) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const img = portraits[activePortrait];
-    const breath = Math.sin(now / 950) * 1.4;
-    const speakTilt = isSpeaking ? Math.sin(now / 210) * 1.1 : 0;
+    const breath = Math.sin(now / 1000) * 1.1;
+    const speakNod = isSpeaking ? Math.sin(now / 240) * 0.9 : 0;
 
     if (img && img.complete && img.naturalWidth > 0) {
       if (isSpeaking) {
-        if (now - lastSyllable > 115) {
+        if (now - lastSyllable > 105) {
           mouthTarget = 0.25 + Math.random() * 0.75;
           lastSyllable = now;
         }
       } else {
         mouthTarget = 0;
       }
-      mouthCurrent += (mouthTarget - mouthCurrent) * 0.36;
+
+      mouthCurrent += (mouthTarget - mouthCurrent) * 0.42;
 
       ctx.save();
-      ctx.translate(canvas.width / 2, canvas.height / 2 + breath + speakTilt);
+      ctx.translate(canvas.width / 2, canvas.height / 2 + breath + speakNod);
 
       // 1. TEKEN VOLLEDIG PORTRET
       ctx.drawImage(img, -canvas.width / 2, -canvas.height / 2, canvas.width, canvas.height);
 
-      // 2. LIP-SYNC EXACT OP DE MOND (43.5% VAN DE AFBEELDINGSHOOGTE)
+      // 2. REALISTISCHE LIP-SYNC OP DE MOND
+      const mouthCenterY = (mouthRatio - 0.5) * canvas.height;
+
       if (mouthCurrent > 0.02) {
-        const mouthRatio = 0.435; // Exacte hoogte van de lipspleet
-        const mouthCenterY = (mouthRatio - 0.5) * canvas.height;
-        const dropPx = mouthCurrent * 5.2;
+        const dropPx = mouthCurrent * 6.5;
 
-        // Donkere mondopening tussen bovenlip en zakkende onderlip
-        ctx.save();
-        ctx.fillStyle = `rgba(38, 12, 14, ${0.58 * mouthCurrent})`;
-        ctx.beginPath();
-        ctx.ellipse(0, mouthCenterY + dropPx * 0.45, 22, 1.4 + mouthCurrent * 3.8, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        // Onderlip en kin zachtjes mee laten zakken zonder harde randen
+        // Zacht meebewegende onderlip & kin
         ctx.save();
         ctx.beginPath();
-        ctx.ellipse(0, mouthCenterY + canvas.height * 0.032 + dropPx, 64, canvas.height * 0.036, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, mouthCenterY + canvas.height * 0.036 + dropPx * 0.85, 58, canvas.height * 0.042, 0, 0, Math.PI * 2);
         ctx.clip();
 
         ctx.drawImage(
           img,
           0, img.naturalHeight * mouthRatio,
-          img.naturalWidth, img.naturalHeight * 0.075,
+          img.naturalWidth, img.naturalHeight * 0.09,
           -canvas.width / 2, mouthCenterY + dropPx,
-          canvas.width, canvas.height * 0.075
+          canvas.width, canvas.height * 0.09
         );
+        ctx.restore();
+
+        // Donkere mondopening tussen boven- en onderlip
+        ctx.save();
+        const grad = ctx.createRadialGradient(0, mouthCenterY + dropPx * 0.45, 2, 0, mouthCenterY + dropPx * 0.45, 24);
+        grad.addColorStop(0, `rgba(34, 10, 12, ${0.78 * mouthCurrent})`);
+        grad.addColorStop(0.75, `rgba(52, 16, 18, ${0.55 * mouthCurrent})`);
+        grad.addColorStop(1, 'rgba(52, 16, 18, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.ellipse(0, mouthCenterY + dropPx * 0.45, 23, 1.5 + mouthCurrent * 4.4, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Tijdelijk richtkruis tijdens het verschuiven van de Mond-hoogte slider
+      if (now < showGuideUntil) {
+        ctx.save();
+        ctx.strokeStyle = '#e11d48';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-34, mouthCenterY);
+        ctx.lineTo(34, mouthCenterY);
+        ctx.moveTo(0, mouthCenterY - 14);
+        ctx.lineTo(0, mouthCenterY + 14);
+        ctx.stroke();
         ctx.restore();
       }
 
@@ -963,49 +1057,7 @@
   }
   requestAnimationFrame(drawLoop);
 
-  // SELECTEER DE MEEST NATUURLIJKE VROUWELIJKE STEM
-  let availableVoices = [];
-  function loadFemaleVoices() {
-    if (!('speechSynthesis' in window)) return;
-    availableVoices = window.speechSynthesis.getVoices();
-    if (!availableVoices.length) return;
-
-    const femaleFiltered = availableVoices.filter(v => {
-      const n = v.name.toLowerCase();
-      return !n.includes('maarten') && !n.includes('xander') && !n.includes('ruben') && !n.includes('male') && !n.includes('david') && !n.includes('mark');
-    });
-
-    const nlVoices = femaleFiltered.filter(v => v.lang.toLowerCase().includes('nl'));
-    const listToShow = nlVoices.length ? nlVoices : femaleFiltered;
-
-    listToShow.sort((a, b) => {
-      const score = (v) => {
-        const n = v.name.toLowerCase();
-        if (n.includes('natural') || n.includes('online')) return 100;
-        if (n.includes('fenna') || n.includes('colette') || n.includes('ellen') || n.includes('claire')) return 90;
-        if (n.includes('google')) return 80;
-        return 10;
-      };
-      return score(b) - score(a);
-    });
-
-    voiceSelect.innerHTML = '';
-    listToShow.forEach((v, idx) => {
-      const opt = document.createElement('option');
-      opt.value = v.name;
-      opt.textContent = `${v.name} (${v.lang})`;
-      if (idx === 0) opt.selected = true;
-      voiceSelect.appendChild(opt);
-    });
-  }
-
-  if ('speechSynthesis' in window) {
-    loadFemaleVoices();
-    window.speechSynthesis.onvoiceschanged = loadFemaleVoices;
-  }
-
   window.onload = () => {
-    loadFemaleVoices();
     appendLumi(
       "Wat fijn dat je er bent! Ik ben Lumi, jouw digitale specialist voor beauty, selfcare en persoonlijke vragen waar je als jongvolwassen vrouw mee te maken krijgt.<br><br>Ik help je heel graag met heldere, wetenschappelijk onderbouwde routines en leg bij elk advies zowel een <strong>betaalbare drogist-optie</strong> als een <strong>luxe merkoptie</strong> overzichtelijk naast elkaar.<br><br>Kies gerust een van de vier categorieën hierboven of stel direct je vraag — ik denk graag met je mee!",
       "AI Digital Human (18+) • Bronnen: NVDV, Thuisarts.nl, AAD & Veilig Thuis",
@@ -1014,7 +1066,7 @@
   };
 
   function quickExit() {
-    window.speechSynthesis && window.speechSynthesis.cancel();
+    stopAllSpeech();
     window.location.replace("https://www.google.nl");
   }
 
@@ -1040,7 +1092,7 @@
   function sendUser(text) {
     appendUser(text);
     voiceCaption.innerHTML = `<span class="live-indicator"></span> Lumi stelt advies op...`;
-    setTimeout(() => computeReply(text), 420);
+    setTimeout(() => computeReply(text), 380);
   }
 
   function buildBrandComparison(budgetTitle, budgetItems, luxeTitle, luxeItems) {
@@ -1461,7 +1513,7 @@
     }
 
     const spokenOnly = div.querySelector('.entry-body > div').innerText;
-    speakSmooth(spokenOnly, level);
+    speakOnlineFemale(spokenOnly, level);
   }
 
   function appendChoices(options) {
@@ -1481,70 +1533,123 @@
     stream.scrollTop = stream.scrollHeight;
   }
 
-  function speakSmooth(raw, level = 'green') {
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
+  function stopAllSpeech() {
+    speechSessionId++;
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio.src = '';
+      currentAudio = null;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    isSpeaking = false;
+    mouthTarget = 0;
+    eqBars.classList.remove('active');
+    voiceCaption.innerHTML = `<span class="live-indicator"></span> Lumi luistert`;
+  }
+
+  // SPLITS TEKST IN KORTE ZINNEN VOOR DE ONLINE TTS STREAM
+  function splitIntoChunks(text, maxLen = 190) {
+    const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+    const chunks = [];
+    sentences.forEach(s => {
+      const trimmed = s.trim();
+      if (!trimmed) return;
+      if (trimmed.length <= maxLen) {
+        chunks.push(trimmed);
+      } else {
+        const parts = trimmed.split(/,\s+/);
+        let current = '';
+        parts.forEach(p => {
+          if ((current + ', ' + p).length <= maxLen) {
+            current = current ? current + ', ' + p : p;
+          } else {
+            if (current) chunks.push(current);
+            current = p;
+          }
+        });
+        if (current) chunks.push(current);
+      }
+    });
+    return chunks;
+  }
+
+  // GRATIS ONLINE NEDERLANDSE VROUWENSTEM (STREAMELEMENTS API + BROWSER FALLBACK)
+  function speakOnlineFemale(raw, level = 'green') {
+    stopAllSpeech();
+    const mySession = speechSessionId;
 
     const enabled = document.getElementById('voiceSwitch').checked;
     const cleaned = raw.replace(/[•▪◦]/g, '').replace(/\s+/g, ' ').trim();
-    const sentences = cleaned.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleaned];
+    if (!enabled || !cleaned) return;
+
+    const voiceName = cloudVoiceSelect.value || 'Lotte';
+    const chunks = splitIntoChunks(cleaned, 190);
+    let idx = 0;
+
+    function playNextChunk() {
+      if (mySession !== speechSessionId) return;
+      if (idx >= chunks.length) {
+        stopAllSpeech();
+        return;
+      }
+
+      const chunk = chunks[idx];
+      idx++;
+
+      const url = `https://api.streamelements.com/kappa/v2/speech?voice=${encodeURIComponent(voiceName)}&text=${encodeURIComponent(chunk)}`;
+      const audio = new Audio(url);
+      currentAudio = audio;
+
+      audio.onplay = () => {
+        if (mySession !== speechSessionId) return;
+        isSpeaking = true;
+        eqBars.classList.add('active');
+        voiceCaption.innerHTML = `<span class="live-indicator"></span> Lumi spreekt (${voiceName})`;
+      };
+
+      audio.onended = () => {
+        if (mySession !== speechSessionId) return;
+        playNextChunk();
+      };
+
+      audio.onerror = () => {
+        if (mySession !== speechSessionId) return;
+        fallbackBrowserVoice(chunks.slice(idx - 1).join(' '), level, mySession);
+      };
+
+      audio.play().catch(() => {
+        if (mySession !== speechSessionId) return;
+        fallbackBrowserVoice(chunks.slice(idx - 1).join(' '), level, mySession);
+      });
+    }
+
+    playNextChunk();
+  }
+
+  function fallbackBrowserVoice(text, level, session) {
+    if (!('speechSynthesis' in window) || session !== speechSessionId) {
+      stopAllSpeech();
+      return;
+    }
+    const voices = window.speechSynthesis.getVoices();
+    const femaleNl =
+      voices.find(v => v.lang.toLowerCase().includes('nl') && !v.name.toLowerCase().includes('maarten') && !v.name.toLowerCase().includes('xander')) ||
+      voices.find(v => v.lang.toLowerCase().includes('nl'));
 
     isSpeaking = true;
     eqBars.classList.add('active');
-    voiceCaption.innerHTML = `<span class="live-indicator"></span> Lumi spreekt (Lip-sync actief)`;
+    voiceCaption.innerHTML = `<span class="live-indicator"></span> Lumi spreekt`;
 
-    const stop = () => {
-      isSpeaking = false;
-      mouthTarget = 0;
-      eqBars.classList.remove('active');
-      voiceCaption.innerHTML = `<span class="live-indicator"></span> Lumi luistert`;
-    };
-
-    if (!enabled) {
-      setTimeout(stop, 2000);
-      return;
-    }
-
-    if (!availableVoices.length) {
-      availableVoices = window.speechSynthesis.getVoices();
-    }
-
-    const selectedName = voiceSelect.value;
-    const chosenVoice =
-      availableVoices.find(v => v.name === selectedName) ||
-      availableVoices.find(v => v.lang.toLowerCase().includes('nl') && (v.name.toLowerCase().includes('natural') || v.name.toLowerCase().includes('online') || v.name.toLowerCase().includes('fenna') || v.name.toLowerCase().includes('colette'))) ||
-      availableVoices.find(v => v.lang.toLowerCase().includes('nl'));
-
-    let i = 0;
-    function next() {
-      if (i >= sentences.length) {
-        stop();
-        return;
-      }
-      const s = sentences[i].trim();
-      i++;
-      if (!s) { next(); return; }
-      const u = new SpeechSynthesisUtterance(s);
-      if (chosenVoice) u.voice = chosenVoice;
-      u.lang = 'nl-NL';
-
-      if (level === 'red' || level === 'orange') {
-        u.rate = 0.97;
-        u.pitch = 1.04;
-      } else {
-        u.rate = 1.04;
-        u.pitch = s.endsWith('!') ? 1.13 : 1.08;
-      }
-
-      u.onboundary = () => {
-        mouthTarget = 0.55 + Math.random() * 0.45;
-        lastSyllable = performance.now();
-      };
-      u.onend = next;
-      u.onerror = stop;
-      window.speechSynthesis.speak(u);
-    }
-    next();
+    const u = new SpeechSynthesisUtterance(text);
+    if (femaleNl) u.voice = femaleNl;
+    u.lang = 'nl-NL';
+    u.rate = level === 'red' || level === 'orange' ? 0.96 : 1.02;
+    u.pitch = 1.06;
+    u.onend = () => { if (session === speechSessionId) stopAllSpeech(); };
+    u.onerror = () => { if (session === speechSessionId) stopAllSpeech(); };
+    window.speechSynthesis.speak(u);
   }
 
   function startSpeech() {
@@ -1564,3 +1669,4 @@
 </script>
 </body>
 </html>
+
